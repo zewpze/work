@@ -1,0 +1,184 @@
+/* 
+---------------------------------------------------------------------
+
+★ 파일 안내 ★
+
+[ grid 스타일 동일한 페이지 ]
+
+- 현장면접·작품발표(workPres.css),
+- 포트폴리오(portfolio.css)
+- 언론보도&뉴스(grnNews.css)
+
+  (페이지별로 설정에 차이가 있을 수는 있습니다.)
+
+
+	-line-height 설정으로 인해 gap, margin 등이 시안과 다르게 설정되어 있을 수 있습니다.
+
+---------------------------------------------------------------------
+*/
+
+
+/* ----- 현장면접·작품발표 목록 ----- */
+.workPresSec__lst{
+  display: grid; grid-template-columns: repeat(1, 1fr); row-gap: 30px;
+}
+.workPresSec__item{
+	width: 100%; margin: 0 auto; display: block;
+	border-radius: 9px;	overflow: hidden;
+	display: flex; flex-direction: column; align-items: stretch;
+}
+.workPresSec__dtl{
+	background-color: var(--clr_smGray); padding: 20px;
+	flex: 1; display: flex; flex-direction: column; align-items: stretch;
+}
+.workPresSec__dtlInner{flex: 1;}
+.workPresSec__dtlTop{
+	margin-bottom: 15px; color: var(--clr_black_mid);
+	display: flex; align-items: center; gap: 21px;
+}
+.workPresSec__dtlTop > p:first-child{font-weight: 700; position: relative;}
+.workPresSec__dtlTop > p:first-child::after{
+	content:''; width: 1px; background-color: var(--clr_black_exMid);
+	position: absolute; top: 50%; right: -11px; transform: translateY(-50%);
+}
+.workPresSec__dtlTop > p:last-child{font-weight: 500;}
+.workPresSec__dtlMid{
+	display: flex; flex-direction: column; row-gap: 17px;
+	margin-bottom: 18px;
+	font-feature-settings: normal;
+}
+.workPresSec__dtlTxt p{font-weight: 500; line-height: normal;}
+.workPresSec__dtlTxt p:first-child{color: var(--clr_black_mid); margin-bottom: 3px;}
+.workPresSec__dtlTxt p:last-child{color: var(--clr_black_exMid);}
+.workPresSec__dtlBott{font-weight: 700; color: var(--clr_black_mid); line-height: normal; text-align: right;}
+.workPresSec__apply{
+	width: 100%; line-height: normal;
+	display: flex; align-items: center; justify-content: space-between;
+	padding: 0 20px; background-color: var(--clr_blue_mn);
+}
+.workPresSec__apply span:first-child{font-weight: 500; color: #fff;}
+.workPresSec__apply span:last-child{width: 22px; display: flex; transform: rotate(180deg);}
+.workPresSec__apply img{filter: brightness(0) saturate(100%) invert(100%) sepia(82%) saturate(2%) hue-rotate(327deg) brightness(104%) contrast(101%);}
+/* --------------------------- */
+
+/* ----- 현장면접·작품발표 신청 완료 ----- */
+.workPresEndSec__cont{
+	display: flex; align-items: center; flex-direction: column; column-gap: 60px; row-gap: 30px;
+	padding: 30px; border-radius: 9px; border: var(--mix_brdr_btrDkr);
+	background-color: #fff;
+}
+.workPresEndSec__dtl{width: 100%; display: flex; flex-direction: column; row-gap: 20px; flex: 1;}
+.workPresEndSec__dtlTit{font-weight: 700; color: var(--clr_black_mid);}
+.workPresEndSec__dtlTxtGrp{display: flex; flex-direction: column; row-gap: 4px;}
+.workPresEndSec__dtlTxt{font-weight: 500; color: var(--clr_black_mid); line-height: normal;}
+.workPresEndSec__dtlTxt--gray{color: var(--clr_black_exMid);}
+.workPresEndSec__map{border-radius: 9px; width: 100%; height: 350px;}
+/* --------------------------- */
+
+@media (min-width: 580px) {
+	/* ----- 현장면접·작품발표 목록 ----- */
+  .workPresSec__lst{grid-template-columns: repeat(2, 1fr); column-gap: 15px;}
+}
+
+@media (max-width: 767px) {
+	/* ----- 현장면접·작품발표 목록 ----- */
+	.workPresSec__lst{column-gap: 3%;}
+	.workPresSec__dtl{padding: 15px 12px 12px 12px;}
+	.workPresSec__dtlTop{font-size: 14px; gap: 17px;}
+	.workPresSec__dtlTop > p:first-child::after{height: 13px; right:-10px; }
+	.workPresSec__dtlTxt p{font-size: 13px;}
+	.workPresSec__dtlTxt p:last-child{line-height: 19px;}
+	.workPresSec__dtlBott{font-size: 14px;}
+	.workPresSec__apply{height: 40px;}
+	.workPresSec__apply span:first-child{font-size: 14px;}
+	.workPresSec__apply span:last-child{width: 18px;}
+	/* --------------------------- */
+
+	/* ----- 현장면접·작품발표 신청 완료 ----- */
+	.workPresEndSec__cont{padding: 15px 12px 12px 12px; row-gap: 20px;}
+	.workPresEndSec__dtl{row-gap: 15px;}
+	.workPresEndSec__dtlTit{font-size: 15px; line-height: 19px;}
+	.workPresEndSec__dtlTxt{font-size: 13px;}
+	.workPresEndSec__dtlTxt--gray{line-height: 19px;}
+	/* --------------------------- */
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+	/* ----- 현장면접·작품발표 목록 ----- */
+	.workPresSec__lst{grid-template-columns: repeat(2, 1fr); column-gap: 3%;}
+	.workPresSec__dtl{padding: 15px;}
+	.workPresSec__dtlTop{font-size: 15px;}
+	.workPresSec__dtlTop > p:first-child::after{height: 14px;}
+	.workPresSec__dtlTxt p{font-size: 14px;}
+	.workPresSec__dtlTxt p:last-child{line-height: 21px;}
+	.workPresSec__dtlBott{font-size: 15px;}
+	.workPresSec__apply{height: 45px;}
+	.workPresSec__apply span:first-child{font-size: 15px;}
+	.workPresSec__apply span:last-child{width: 20px;}
+	/* --------------------------- */
+	
+	/* ----- 현장면접·작품발표 신청 완료 ----- */
+	.workPresEndSec__cont{padding: 20px; row-gap: 30px;}
+	.workPresEndSec__dtlTit{font-size: 17px; line-height: 21px;}
+	.workPresEndSec__dtlTxt{font-size: 15px;}
+	.workPresEndSec__dtlTxt--gray{line-height: 21px;}
+	/* --------------------------- */
+}
+
+@media (min-width: 900px) {
+	/* ----- 현장면접·작품발표 목록 ----- */
+	.workPresSec__lst{grid-template-columns: repeat(3, 1fr); column-gap: 15px; row-gap: 40px;}
+}
+
+
+@media (min-width: 1024px) {
+	/* ----- 현장면접·작품발표 목록 ----- */
+	.workPresSec__lst{row-gap: 50px;}
+	.workPresSec__dtl{padding: 15px;}
+	.workPresSec__dtlTop{font-size: 17px;}
+	.workPresSec__dtlTop > p:first-child::after{height: 16px;}
+	.workPresSec__dtlTxt p{font-size: 15px;}
+	.workPresSec__dtlTxt p:last-child{line-height: 23px;}
+	.workPresSec__dtlBott{font-size: 16px;}
+	.workPresSec__apply{height: 50px;}
+	.workPresSec__apply span:first-child{font-size: 17px;}
+	.workPresSec__apply span:last-child{width: 22px;}
+	/* --------------------------- */
+	
+	/* ----- 현장면접·작품발표 신청 완료 ----- */
+	.workPresEndSec__cont{flex-direction: row; align-items: flex-start; column-gap: 30px; padding: 25px;}
+	.workPresEndSec__dtl{width: auto;}
+	.workPresEndSec__dtlTit{font-size: 18px; line-height: 22px;}
+	.workPresEndSec__dtlTxt{font-size: 16px;}
+	.workPresEndSec__dtlTxt--gray{line-height: 23px;}
+	.workPresEndSec__map{width:441px; min-height:379px; height: -webkit-fill-available;}
+	/* --------------------------- */
+}
+
+@media all and (min-width: 1280px) {
+	/* ----- 현장면접·작품발표 목록 ----- */
+	.workPresSec__dtl{padding: 20px;}
+	.workPresSec__dtlTop{font-size: 19px;}
+	.workPresSec__dtlTop > p:first-child::after{height: 18px;}
+	.workPresSec__dtlTxt p{font-size: 16px;}
+	.workPresSec__dtlTxt p:last-child{line-height: 24px;}
+	.workPresSec__dtlBott{font-size: 18px;}
+	/* --------------------------- */
+
+	/* ----- 현장면접·작품발표 신청 완료 ----- */
+	.workPresEndSec__cont{column-gap: 40px; padding: 30px;}
+	.workPresEndSec__dtlTit{font-size: 20px; line-height: 24px;}
+	.workPresEndSec__dtlTxt{font-size: 18px;}
+	.workPresEndSec__dtlTxt--gray{line-height: 26px;}
+	/* --------------------------- */
+}
+
+@media all and (min-width: 1400px){
+	/* ----- 현장면접·작품발표 목록 ----- */
+	.workPresSec__lst{row-gap: 60px;}
+	/* --------------------------- */
+
+	/* ----- 현장면접·작품발표 신청 완료 ----- */
+	.workPresEndSec__cont{column-gap: 60px;}
+}
+

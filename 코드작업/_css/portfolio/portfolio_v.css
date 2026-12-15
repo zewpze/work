@@ -1,0 +1,59 @@
+.portViwSec{
+  padding-top: 35px; background-color: #fff;
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+}
+.portViwSec__dtl{flex: 1;}
+.portViwSec .comBoard__top--flex{
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 50px;
+}
+.portViwSec__thumb{border-radius: 9px;}
+.ratioBox.portViwSec__thumb{
+  --ratio: 55 / 32; 
+  max-width: 165px; max-height: 96px; 
+  min-width: 120px; width: 18%;
+}
+.portViwSec .comBoard__mid{border-bottom: unset; padding-bottom: unset; padding-top: 20px;}
+
+.portViwSec__water{position: relative;}
+.portViwSec__water::after{
+  content: '';
+  width: 100%; height: calc(100% - 20px); opacity: 30%;
+  background-image: url(../_img/com/watermark.png);
+  background-repeat: repeat;
+  background-position: top;
+  background-size: contain;
+  position: absolute; bottom: 0; left: 0;
+  pointer-events: none;
+}
+.portViwSec__water:has(video#pfViewer)::after{
+  content: none;
+}
+.portViwSec__water:has(iframe#pfViewer)::after{
+  content: none;
+}
+.portViwSec #pfViewer{width: 100%;}
+.portViwSec iframe#pfViewer {height: 85vh; border: 0;}
+
+.portViwSec__noti{
+  background-color: var(--clr_black_mid);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; row-gap: 15px;
+  min-height: 142px;
+  margin-top: 50px;
+}
+.portViwSec__noti p{
+  width: 91.5%; 
+  font-size: clamp(12px, 2vw, 18px); font-weight: 700;
+  color: #fff; line-height: 1.5; text-align: center;
+  word-break: keep-all;
+}
+.portViwSec__noti p span{display: block;}
+
+@media (max-width: 767px) {
+  .portViwSec__thumb{display: none;}
+  .portViwSec__noti{height: 132px;}
+}
+
+@media all and (min-width:1024px){.portViwSec__noti p span{display: inline;}}

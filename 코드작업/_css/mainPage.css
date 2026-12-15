@@ -1,0 +1,664 @@
+main{padding: unset;}
+.comMnpSec--gray{background-color:var(--clr_smWhite)}
+.comMnpSec--white{background-color: #fff;}
+
+/* ===== 공통 사용 ===== */
+.comMnpSec{padding: 40px 0;}
+.mnComTitWrap{display: flex; align-items: flex-end; justify-content: space-between;}
+.mnComTit{
+	font-weight: 700; color: var(--clr_black_mid);
+}
+.mnComTitWrap:not(:has(.mnComTit)) .mnComTit{margin-bottom: 20px;}
+
+.mnComMore{
+	font-weight: 500; color: var(--clr_black_exMid);
+	display: flex; align-items: center; column-gap: 6px;
+}
+.mnComMore__img{width: 6px; height: 11px; display: flex;}
+/* ---------------------------------------- */
+
+/* ===== 매인 배너 ===== */
+.swiper_mnBnr {position: relative; touch-action: pan-y;}
+.swiper_mnBnr{height: 325px;}
+.mnBnrSlide {position:relative; background-color: var(--mnBnrSlide-bg);}
+.mnBnrSlide--shadow::after {
+	content: ''; width: 100%; 
+	position: absolute; bottom: 0; left: 0; z-index: 1;
+	pointer-events: none;
+	background: linear-gradient(360deg, black, transparent);
+}
+.mnBnrSlide__img{
+	width: 100%; max-width: 1920px; height: 100%; overflow: hidden;
+	position: absolute; left: 50%; transform: translateX(-50%);
+}
+.mnBnrSlide__img img,
+.mnBnrSlide[data-img-ani="none"] .mnBnrSlide__img img{
+  display: block; width: 100%; height: 100%;
+  object-fit: cover; transform: scale(1);
+}
+.mnBnrSlide[data-img-ani="zoom-out"] .mnBnrSlide__img img{
+  transform: scale(1.28); transition: none;
+}
+.mnBnrSlide[data-img-ani="zoom-out"] .mnBnrSlide__img.isAni img{
+  transform: scale(1);
+  transition: transform 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mnBnrSlide__cont{
+	position:absolute; left: 4.25%; z-index: 2;
+	width: 91.5%; max-width: 860px;
+}
+.mnBnrSlide__txtGrp{width: 100%;}
+
+
+/* 버튼 애니 안 줄 경우 mnBnrSlide__txtGrp으로 변경 */
+.mnBnrSlide__cont,
+.mnBnrSlide[data-txt-ani="none"] .mnBnrSlide__cont {
+	opacity: 1; transform: none; transition: none;
+}
+.mnBnrSlide[data-txt-ani="fade-left"] .mnBnrSlide__cont {
+	opacity: 0; transform: translateX(-50px); transition: none;
+}
+
+.mnBnrSlide[data-txt-ani="fade-left"] .mnBnrSlide__cont.isAni {
+	opacity: 1;
+	transform: translateX(0);
+	transition:
+		opacity 1s ease,
+		transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mnBnrSlide[data-txt-ani="zoom-out"] .mnBnrSlide__cont {
+	opacity: 0;
+	transform: scale(1.12);
+	transform-origin: left center;
+	transition: none;
+}
+
+.mnBnrSlide[data-txt-ani="zoom-out"] .mnBnrSlide__cont.isAni {
+	opacity: 1;
+	transform: scale(1);
+	transition:
+		opacity 1s ease,
+		transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mnBnrSlide__sbTxt{font-weight: 700; color: var(--sbTxt-color); margin-bottom: 12px;}
+.mnBnrSlide__mnTit{font-weight: 700; color: var(--mnTit-color);}
+.mnBnrSlide .comRevealBtnGrp{
+	background-color:unset;
+	position:unset; top:unset; left:unset;
+	width: unset;
+	height: unset;
+	display: flex;
+	justify-content: flex-start;
+	width: fit-content;
+}
+
+.mnBnrSlide .comRevealBtn--type1{background-color: var(--btn-comColor); color: var(--btn-color1);}
+.mnBnrSlide .comRevealBtn--type2{background-color: transparent; color: var(--btn-color2);}
+
+.swiper_mnBnr__toolbar{
+	max-width: 1280px; width: 91.5%;
+	display: flex; align-items: center; justify-content: center; gap: 18px;
+	position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 2;
+}
+.swiper_mnBnr__pagi{
+	display: block !important; height: 1px !important;
+	position: relative; background-color: rgba(255 255 255 / 40%);
+}
+.swiper_mnBnr__pagi .swiper-pagination-progressbar-fill{background-color: #F5F5F5;}
+.swiper_mnBnr.mnBnrSingle .swiper_mnBnr__pagi,
+.swiper_mnBnr.mnBnrSingle .swiper_mnBnr__nvgBtn{display:none;}
+.swiper_mnBnr__nvg{display: none; align-items: center; column-gap: 12px; margin-left: 10px;}
+.swiper_mnBnr__nvgBtn span{
+	width: 6px; height: 11px; display: flex;
+	filter: brightness(0) saturate(100%) invert(100%) sepia(100%) saturate(0%) hue-rotate(125deg) brightness(103%) contrast(103%);
+	opacity: 40%;
+}
+.swiper_mnBnr__nvgBtn--prev{transform: rotate(180deg);}
+.swiper_mnBnr__pagiFract{
+	font-size: 18px; font-weight: 500;
+	color: rgba(255 255 255 / 40%); white-space: nowrap;
+	display: flex; align-items: center; justify-content: center; column-gap: 3px;
+}
+.swiper_mnBnr__pagiFract .fract-current{color: #fff;}
+.swiper_mnBnr__dtlBtn{
+	display: flex; align-items: center; column-gap: 10px; white-space: nowrap;
+	font-size: 15px; font-weight: 500; color: #fff; line-height: 18px;
+}
+.swiper_mnBnr__dtlBtn .dtlBtnTxt{display: none;}
+.swiper_mnBnr__dtlBtn .dtlBtnImg{
+	display: flex; align-items: center; justify-content: center;
+	border-radius: 5px; background-color: #ffffff30;
+	width: 20px; height: 20px;
+}
+.swiper_mnBnr__dtlBtn .dtlBtnImg img{width: 11px; height: 11px;}
+/* ---------------------------------------- */
+
+/* ===== 퀵 버튼, 공지사항 슬라이드 섹션 ===== */
+.mnInfoQkSec{padding: unset; position: relative;}
+.mnInfoQkSec .comWrap{
+	display: flex; flex-direction: column-reverse; align-items: center; justify-content: space-between; 
+	row-gap: 30px;
+}
+.mnInfoQk__quickGrp{
+	display: flex; flex-direction: row; justify-content: space-between;
+	margin-top: 68px;
+}
+.mnInfoQk__quick{display: flex; flex-direction: column; align-items: center; row-gap: 8px;}
+.mnInfoQk__quickImg{
+	background-color: var(--clr_smGray); border-radius: 18px;
+	display: flex; align-items: center; justify-content: center;
+}
+.mnInfoQk__quickTit{font-weight: 500; color: var(--clr_black_exMid); text-align: center;}
+
+.mnInfoQk__infoGrp{width: 100%; position: absolute; top: 0; left: 0;}
+
+/* 퀵 버튼 */
+.mnInfoQk__info{
+	display: none; align-items: flex-end; justify-content: flex-end; 
+	margin-bottom: 12px; column-gap: 12px;
+}
+.mnInfoQk__infoOper{
+	font-weight: 500; color: var(--clr_black_exMid);
+	display: flex; align-items: center; column-gap: 12px;
+}
+.mnInfoQk__infoOper span{position: relative;}
+.mnInfoQk__infoOper span:first-child::after{
+	content: '';
+	width: 1px; height: 10px; background-color: var(--clr_black_exMid);
+	position: absolute; top: 50%; right: -7px; transform: translateY(-50%);
+}
+.mnInfoQk__infoCall{font-weight: 700; color: var(--clr_blue_mn);}
+
+
+/* 공지사항 슬라이드 */
+.mnInfoQk__noti{
+	width: 100%; height: 38px;
+	display:flex; align-items:center; justify-content: flex-start;
+	background-color: var(--clr_smGray);
+	padding: 12px 18px;
+}
+.mnInfoQk__notiTit{font-weight: 700; color: var(--clr_blue_mn);}
+.swiper_notice {width: 100%; height: 38px; margin: unset;}
+.swiper_notice .swiper-slide {
+	position:relative;
+	font-weight: 500; color: var(--clr_black_mid); line-height: 38px; 
+	width:fit-content; max-width: 100%; padding-right:12px;
+	display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.swiper_notice .swiper-slide::after{
+	content: "";
+	background-image:url(../_img/com/chevron1.svg);
+	background-repeat: no-repeat;
+	background-size: contain;
+	width: 5px; height: 9px;
+	position:absolute; top:50%; right:0; transform:translateY(-50%);
+}
+/* ---------------------------------------- */
+
+/* ===== 인기 강의 섹션 ===== */
+/* .wrapper_popular{margin-bottom: 60px;} */
+
+.swiper_popular .swiper-slide{height: auto;}
+.slide_inner_popular{ display:flex; flex-direction:column; gap:12px; height: 100%;}
+.slide_inner_popular .cdCrsItem1{flex: 1;}
+.single_popular .slide_inner_popular{display: flex; align-items: center; flex-direction:row;}
+
+/* ===== 온라인 강의 섹션 ===== */
+.swiper_online .swiper-slide{height: auto;}
+/* .wrapper_online{margin-bottom: 60px;} */
+/* ---------------------------------------- */
+
+/* ===== 수강후기 섹션 ===== */
+/* .mnRvwSec .wrapper_rvw{margin-bottom: 30px;} */
+.slide_inner_rvw{display: flex; align-items: center; flex-direction: column; gap: 12px;}
+.mnRvwSec .rvwSlide{max-width: 500px; width: 100%;}
+.mnRvwSec .crsRvwItem__cont{
+	/* display: -webkit-box;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: normal;
+	margin-bottom: unset; */
+  /* line-height: 24px;  */
+	/* 줄간격이 명확해야 3줄 계산이 정확합니다 */
+  word-break: break-all;
+  margin: 0;
+
+}
+
+.mnRvwSec .crsRvwItem__contMore {
+  display: inline-block; font-weight: 500; color: #888888;      
+  text-decoration: none; white-space: nowrap; cursor: pointer;
+}
+.mnRvwSec .crsRvwItem__heart{
+	filter: brightness(0) saturate(100%) invert(44%) sepia(97%) saturate(4324%) hue-rotate(196deg) brightness(100%) contrast(105%);
+}
+/* ---------------------------------------- */
+
+/* ===== 취업 인터뷰 섹션 ===== */
+/* .mnIntervSec .wrapper_interv{margin-bottom: 60px;} */
+.slide_inner_interv{display: flex; align-items: center; flex-direction: column; gap: 12px;}
+.mnIntervSec .ratioBox.cdIntervItem{max-width: 500px; max-height: 400px;	--ratio: 1.58 / 1;}
+.mnIntervSec .ratioBox.cdIntervItem__img{--ratio: 2.86 / 1; max-height: 220px}
+.mnIntervSec .cdIntervItem__txt{-webkit-line-clamp: 3;}
+/* ---------------------------------------- */
+
+/* ===== 취업 현황 섹션 ===== */
+.mnEmpStatSec .mnComTit{text-align: center; margin-bottom: 20px;}
+.mnEmpStatSwiperGrp { 
+	width: 100%; height: auto; overflow: hidden;
+	display: flex; flex-direction: column;
+	padding: 20px 0;
+}
+.wrapper_empStat {display: flex; white-space: nowrap;}
+
+/* Swiper의 이동을 일정한 속도로 변경 */
+.swiper_empStat1 .swiper-wrapper,
+.swiper_empStat2 .swiper-wrapper {
+	transition-timing-function: linear !important;
+}
+/* 슬라이드가 줄어들지 않도록 설정 */
+.swiper_empStat1 .swiper-slide,
+.swiper_empStat2 .swiper-slide {
+	flex-shrink: 0;
+}
+
+.ratioBox.cdEmpStatItem.mnEmpStatSlide{--ratio: 9 / 4; min-width: 250px; min-height: 113px;}
+/* ---------------------------------------- */
+
+/* ===== 포트폴리오 섹션 ===== */
+.ratioBox.mnPort{--ratio: 13 / 12;}
+.ratioBox.mnPort:nth-child(5){--ratio: var(--ratio_banner); height: 100%;}
+/* ---------------------------------------- */
+
+/* ===== 그린 유튜브 섹션 ===== */
+.slide_inner_ytb{display: flex; align-items: center; flex-direction: column; gap: 20px;}
+.mnYtbSlide{max-width: 500px; display: flex; flex-direction: column; row-gap: 15px;}
+.mnYtbSlide__thumb{display: flex; position: relative;}
+.ratioBox.mnYtbSlide__thumb{max-width: 630px;	--ratio: 1.78 / 1;}
+.mnYtbSlide__thumbPlay{
+	position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+	display: flex;
+}
+.mnYtbSlide__txtGrp{display: flex; flex-direction: column;}
+.mnYtbSlide__vidTit{font-weight: 700; color: var(--clr_black_mid);}
+.mnYtbSlide__vidInfo{display: flex; align-items: center; justify-content: flex-start; column-gap: 10px;}
+.mnYtbSlide__vidChnTit{
+	position: relative;
+	font-weight: 500; color: var(--clr_black_mid); white-space: nowrap;
+	display: flex; align-items: center; gap: 4px;
+}
+.mnYtbSlide__vidChnTit::after{
+	content: '';
+	width: 1px; height: 16px; background-color: #d9d9d9;
+	position: absolute; top: 50%; transform: translateY(-50%);
+}
+.mnYtbSlide__vidChnTit span{width: 15px; height: 14px; display: flex;}
+.mnYtbSlide__vidMeta{
+	display: flex; align-items: center; column-gap: 10px;
+	font-weight: 500; color: var(--clr_black_exMid); white-space: nowrap;
+}
+/* ---------------------------------------- */
+
+/* ===== 그린 미디어 섹션 ===== */
+.mnMediaSec .cdChannelItem__tit{
+	overflow: hidden; 
+	text-overflow: ellipsis; 
+	display: -webkit-box;
+	-webkit-line-clamp: 3;/*  라인수 */
+	-webkit-box-orient: vertical;
+	word-wrap:break-word;
+}
+/* ---------------------------------------- */
+
+/* ===== 포트폴리오 섹션 ===== */
+.mnPortGrp{display: grid ; grid-template-columns: repeat(3, 1fr);}
+.mnPortGrp .mnPort:nth-child(5){grid-area: span 1 / span 2;}
+.mnPort{overflow: hidden; position: relative;}
+.mnPort:has(.mnPort__vid){
+	display: flex; align-items: flex-end; justify-content: flex-start;
+	container-type: inline-size;	
+}
+.mnPort .mnPort__vid{position: absolute; top: 0; left: 0; width: 100%;}
+.mnPort__txtBg{
+	width: 100%; height: 100%;
+	position: absolute; top: 0; left: 0; z-index: 10;
+	display: flex; flex-direction: column; align-items: flex-start;	justify-content: end;
+	background-image: linear-gradient(180deg, rgba(128, 128, 128, 0), rgba(0, 0, 0, 0.9));
+}
+.mnPort__txt{color: #fff; padding: 10px 5px; box-sizing: border-box; width: 100%;}
+.mnPort__txt p{font-weight: 500;}
+.mnPort__txt h3{font-weight: 700; margin-top: 6px;}
+.mnPort__arrowBg{
+	display: none; align-items: center; justify-content: center;
+	width: 40px; height: 40px; border-radius: 50%;
+	position: absolute; bottom: 20px; right: 20px;
+	background-color: rgba(255 255 255 / 10%);
+}
+.mnPort__arrow{
+	width: 11px; height: 20px; margin-left: 1px;
+	filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(7459%) hue-rotate(108deg) brightness(105%) contrast(93%);
+}
+.mnPort img{width: 100%; height: 100%; object-fit: cover;}
+/* ----------------------------------------------------------------------- */
+
+
+
+@media (max-width: 380px) {
+	/* ===== 퀵 버튼, 공지사항 슬라이드 섹션 ===== */
+	/* 퀵 버튼 */
+	.mnInfoQk__quickGrp{column-gap: 7px !important;}
+	.mnInfoQk__quickImg{width: 45px !important; height: 45px !important;}
+	.mnInfoQk__quickTit{width:55px !important;}
+}
+
+@media (max-width: 639px) {
+	/* ===== 수강후기 섹션 ===== */
+	/* .mnRvwSec .rvwSlide {max-width: 450px;} */
+	/* ---------------------------------------- */
+
+	/* ===== 수강후기 & 취업 인터뷰 & 그린 인터뷰 ===== */
+	.mnRvwSec .rvwSlide,
+	.mnIntervSec .ratioBox.cdIntervItem,
+	.mnYtbSlide{--ratio: unset; max-width: 450px;}
+	/* ---------------------------------------- */
+}
+
+@media (max-width: 767px) {
+	/* ===== 공통 사용 ===== */
+	footer{padding-top: 40px;}
+	.mnComTitWrap{margin-bottom: 12px;}
+	.mnComTit{font-size: 18px; line-height: 21px;}
+	.mnComMore{font-size: 12px; line-height: 14px;}
+	.mnComMore__img{width: 5px; height: 9.3px;}
+	/* ---------------------------------------- */
+
+	/* ===== 매인 배너 ===== */
+	.swiper_mnBnr{height: 325px;}
+	.mnBnrSlide--shadow::after {height: 235px;}
+	.mnBnrSlide__cont{bottom: 41px;}
+	.mnBnrSlide__sbTxt{font-size: 13px; line-height: 16px; margin-bottom: 6px;}
+	.mnBnrSlide__mnTit{font-size: 18px; line-height: 28px; margin-bottom: 12px;}
+	.mnBnrSlide__btn{font-size: 11px; line-height: 13px; padding: 7px 15px;}
+	.mnBnrSlide[data-img-ani="zoom-out"] .mnBnrSlide__img img{
+		transform: scale(1.2);
+	}
+	.mnBnrSlide[data-img-ani="zoom-out"] .mnBnrSlide__img.isAni img{transform: scale(1); transition: transform 1.8s cubic-bezier(0.22, 1, 0.36, 1);}
+	/* ---------------------------------------- */
+
+	/* ===== 퀵 버튼, 공지사항 슬라이드 섹션 ===== */
+	/* 공지사항 슬라이드 */
+	.mnInfoQk__noti{column-gap: 12px;}
+	.mnInfoQk__notiTit,
+	.swiper_notice .swiper-slide{font-size: 12px;}
+
+	/* 퀵 버튼 */
+	.mnInfoQk__quickGrp{column-gap: 16px;}
+	.mnInfoQk__quickImg{width: 47px; height: 47px; border-radius: 12px;}
+	.mnInfoQk__quickTit{width: 57px; font-size: 12px; line-height: 14px;}
+	/* ---------------------------------------- */
+
+	/* ===== 인기 강의 섹션 ===== */
+	.slide_inner_popular{row-gap: 20px;}
+	.slide_inner_popular .cdCrsItem1{ height: 100%;}
+	.slide_inner_popular .cdCrsItem1__dtlType{min-height: 40px;}
+	/* .cdCrsItem1__dtl{
+		display: flex; flex-direction: column; align-items: stretch; flex: 1;
+	}
+	.cdCrsItem1__dtlType{flex: 1; align-items: flex-start !important; min-height: 40px;} */
+	/* .slide_inner_popular .cdCrsItem1__dtlType{margin-top: auto;} */
+	/* ---------------------------------------- */
+
+
+	/* ===== 취업 현황 섹션 ===== */
+	.mnEmpStatSwiperGrp{row-gap: 12px;}
+	.ratioBox.cdEmpStatItem.mnEmpStatSlide{height: 113px; width: 250px;}
+	/* ---------------------------------------- */
+
+	/* ===== 포트폴리오 섹션 ===== */
+	.mnPortGrp{column-gap: 12px; row-gap: 12px; grid-template-columns: repeat(2, 1fr);}
+	.ratioBox.mnPort:nth-child(5){height: auto;}
+	.mnPort{border-radius: 9px;}
+	.mnPort__txt{padding: 20px 12px;}
+	.mnPort__txt p{font-size: clamp(11px, 6.64cqw, 23px); line-height: clamp(13px, 7.85cqw, 27px);}
+	.mnPort__txt h3{margin-top: 4px; font-size: clamp(15px, 9.06cqw, 31px); line-height: clamp(20px, 12.08cqw, 41px);}
+	/* ---------------------------------------- */
+	
+
+	/* ===== 그린 유튜브 섹션 ===== */
+	.swiper_ytb{max-width: 500px;}
+	.mnYtbSlide{row-gap: 8px;}
+	.mnYtbSlide__thumb{border-radius: 9px;}
+	.mnYtbSlide__thumbPlay{width: 50px; height: 36px;}
+	.mnYtbSlide__txtGrp{row-gap: 8px;}
+	.mnYtbSlide__vidTit{font-size: 14px; line-height: 20px;}
+	.mnYtbSlide__vidInfo{row-gap: 6px; flex-wrap: wrap;}
+	.mnYtbSlide__vidChnTit{font-size: 12px; line-height: 14px;}
+	.mnYtbSlide__vidChnTit::after{height: 10px; right: -6px;}
+	.mnYtbSlide__vidMeta{font-size: 12px; line-height: 14px;}
+	.mnYtbSlide__vidMeta:nth-of-type(2){padding-left: 2px;}
+	/* ---------------------------------------- */
+}
+
+@media (min-width: 900px){
+	/* ===== 수강후기 & 취업 인터뷰 & 그린 유튜브 ===== */
+	.mnRvwSec .rvwSlide,
+	.mnIntervSec .ratioBox.cdIntervItem,
+	.mnYtbSlide {max-width: 630px;}
+	.slide_inner_interv,
+	.slide_inner_ytb{flex-direction: row;}
+
+	.wrapper_rvw:has(> .swiper-slide:only-child .rvwSlide:nth-child(2):last-child) .slide_inner_rvw{flex-direction: row !important;}
+
+	.mnYtbSlide__vidInfo{display: grid; grid-template-columns: repeat(2, auto); row-gap: 6px;}
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+	/* ===== 공통 사용 ===== */
+	footer{padding-top: 60px;}
+	.mnComTitWrap{margin-bottom: 16px;}
+	.mnComTit{font-size: 22px; line-height: 25px;}
+	.mnComMore{font-size: 13px; line-height: 16px;}
+	/* ---------------------------------------- */
+
+	/* ===== 매인 배너 ===== */
+	.swiper_mnBnr{height: 450px;}
+	.mnBnrSlide--shadow::after {height: 350px;}
+	.mnBnrSlide__cont{bottom: 61px;}
+	.mnBnrSlide__sbTxt{font-size: 14px; line-height: 17px;}
+	.mnBnrSlide__mnTit{font-size: 28px; line-height: 40px; margin-bottom: 25px;}
+	.mnBnrSlide__btn{font-size: 14px; line-height: 17px; padding: 10px 20px;}
+	/* ---------------------------------------- */
+
+	/* ===== 퀵 버튼, 공지사항 슬라이드 섹션 ===== */
+	/* 공지사항 슬라이드 */
+	.mnInfoQk__noti{column-gap: 18px;}
+	.mnInfoQk__notiTit,
+	.swiper_notice .swiper-slide{font-size: 13px;}
+
+	/* 퀵 버튼 */
+	.mnInfoQk__quickGrp{column-gap: 50px;}
+	.mnInfoQk__quickImg{width: 57px; height: 57px;}
+	.mnInfoQk__quickTit{width: auto; font-size: 13px; line-height: 15px;}
+
+	/* ===== 인기강의 섹션 ===== */
+	.slide_inner_popular{row-gap: 30px;}
+	
+	/* ===== 수강후기 & 취업 인터뷰 & 그린 유튜브 ===== */
+	.slide_inner_rvw,
+	.slide_inner_interv,
+	.slide_inner_interv{column-gap: 15px;}
+	/* ---------------------------------------- */
+
+	/* ===== 취업 현황 섹션 ===== */
+	.mnEmpStatSwiperGrp{row-gap: 20px;}
+	.ratioBox.cdEmpStatItem.mnEmpStatSlide{height: 123px; width: 276.75px;}
+	/* ---------------------------------------- */
+
+	/* ===== 포트폴리오 섹션 ===== */
+	.mnPortGrp{column-gap: 15px; row-gap: 15px;}
+	.mnPort{border-radius: 15px;}
+	.mnPort__txt{padding: 20px 15px;}
+	.mnPort__txt p{font-size: clamp(12px, 6.64cqw, 14px); line-height: clamp(15px, 7.85cqw, 16px);}
+	.mnPort__txt h3{font-size: clamp(18px, 9.06cqw, 24px); line-height: clamp(20px, 12.08cqw, 32px);}
+	/* ---------------------------------------- */
+
+	/* ===== 그린 유튜브 섹션 ===== */
+	.mnYtbSlide{border-radius: 15px;}
+	.mnYtbSlide__thumb{border-radius: 15px;}
+	.mnYtbSlide__thumbPlay{width: 65px; height: 47px;}
+	.mnYtbSlide__txtGrp{row-gap: 12px;}
+	.mnYtbSlide__vidTit{font-size: 16px; line-height: 24px;}
+	.mnYtbSlide__vidChnTit{font-size: 14px; line-height: 17px;}
+	.mnYtbSlide__vidChnTit::after{height: 14px; right: -8px;}
+	.mnYtbSlide__vidMeta{font-size: 14px; line-height: 17px;}
+	.mnYtbSlide__vidMeta:nth-of-type(2){padding-left: 4px;}
+	/* ---------------------------------------- */
+}
+
+@media all and (min-width: 1024px){
+	/* ===== 공통 사용 ===== */
+	footer{padding-top: 80px;}
+	.comMnpSec{padding: 80px 0;}
+	.mnComTitWrap{margin-bottom: 20px;}
+	.mnComTit{font-size: 26px; line-height: 30px;}
+	.mnComMore{font-size: 14px; line-height: 17px;}
+
+	/* ===== 매인 배너 ===== */
+	.swiper_mnBnr{height: 600px;}
+	.mnBnrSlide--shadow::after{
+		height: 57%;
+		background:
+		linear-gradient(
+			to bottom,
+			rgb(0 0 0 / 0%) 0%,
+			rgb(0 0 0 / 5%) 7%,
+			rgb(0 0 0 / 8%) 10%,
+			rgb(0 0 0 / 29%) 30%,
+			rgb(0 0 0 / 48%) 50%,
+			rgb(0 0 0 / 68%) 70%,
+			rgb(0 0 0 / 91%) 100%);
+	}
+	.swiper_mnBnr__toolbar{bottom: 30px; gap:20px;}
+	.swiper_mnBnr__pagi{width: calc(100% - 192px) !important;}
+	.swiper_mnBnr__nvg{display: flex;}
+	.swiper_mnBnr__nvgBtn{display: block;}
+	.swiper_mnBnr__dtlBtn .dtlBtnTxt{display: inline-block;}
+	.swiper_mnBnr__dtlBtn .dtlBtnImg{
+		background-color: unset; width: auto; height: auto;
+	}
+	.mnBnrSlide__cont{--left:calc(calc(100% - 1280px) / 2); bottom: 91px; left: max(4.25%, var(--left));}
+	.mnBnrSlide__sbTxt{font-size: 16px; line-height: 19px;}
+	.mnBnrSlide__mnTit{font-size: 32px; line-height: 50px; margin-bottom: 40px;}
+	.mnBnrSlide__btn{font-size: 16px; line-height: 19px; padding: 11px 23.2px;}
+	/* ---------------------------------------- */
+
+	/* ===== 퀵 버튼, 공지사항 슬라이드 섹션 ===== */
+	.mnInfoQk__quickGrp, .mnInfoQk__infoGrp{flex: 1; max-width: 605px;}
+
+	/* 공지사항 슬라이드 */
+	.comMnpSec.mnInfoQkSec{padding: 60px 0 0px;}
+	.mnInfoQkSec .comWrap{flex-direction: row; column-gap: 50px;}
+	.mnInfoQk__infoGrp{position: unset; width: unset;}
+	.mnInfoQk__noti{height: 46px; padding: 14px 25px; column-gap: 25px; 	border-radius: 40px;}
+	.mnInfoQk__notiTit,
+	.swiper_notice .swiper-slide{font-size: 14px; line-height: 45px;}
+	.swiper_notice .swiper-slide::after{width: 6px; height: 11px;}
+	.swiper_notice{width: fit-content; height: 45px;}
+
+	/* 퀵 버튼 */
+	.mnInfoQk__quickGrp{column-gap: unset; margin-top: unset;}
+	.mnInfoQk__quickImg{width: 60px; height: 60px;}
+	.mnInfoQk__quickTit{width: 60px; font-size: 13px; line-height: 16px;}
+	.mnInfoQk__info{display: flex;}
+	.mnInfoQk__infoOper{font-size: 12px; line-height: 15px;}
+	.mnInfoQk__infoOper span:first-child::after{height: 9px;}
+	.mnInfoQk__infoCall{font-size: 18px; line-height: 22px;}
+	/* ---------------------------------------- */
+	
+	/* ===== 인기 강의 섹션 ===== */
+	.comMnpSec.mnCrsSec--popular{padding: 70px 0 80px;}
+	.slide_inner_popular{row-gap: 40px;}
+
+	/* ---------------------------------------- */
+
+	/* ===== 수강후기 섹션 ===== */
+	.slide_inner_rvw{column-gap: 20px; row-gap: 30px; flex-direction: column;}
+	.mnRvwSec .crsRvwItem{margin-top: unset !important; min-height: 269px;}
+	.mnRvwSec .crsRvwItem__contMore {font-size: 15px; line-height: 18px;}
+	/* ---------------------------------------- */
+
+	/* ===== 취업 인터뷰 섹션 ===== */
+	.mnIntervSec .cdIntervItem__txtGrp{min-height: 150px;}
+	.slide_inner_interv{column-gap: 20px;}
+	/* ---------------------------------------- */
+
+	/* ===== 취업 현황 섹션 ===== */
+	.mnEmpStatSwiperGrp{row-gap: 30px;}
+	.cdEmpStatItem{gap: 15px;}
+	.ratioBox.cdEmpStatItem.mnEmpStatSlide{height: 153px; width: 345px;}
+	.swiper_empStat .swiper-wrapper {
+		transition-timing-function: linear !important;
+	}
+	/* ---------------------------------------- */
+	
+	/* ===== 포트폴리오 섹션 ===== */
+	.mnPortGrp{column-gap: 20px; row-gap: 20px;}
+	.mnPort{border-radius: 18px;}
+	.mnPort__txt{padding: 40px 20px;}
+	.mnPort__txt p{font-size: 14px; line-height: 16px;}
+	.mnPort__txt h3{font-size: 24px; line-height: 32px;}
+	.mnPort__arrowBg{display: flex;}
+	/* ---------------------------------------- */
+
+	/* ===== 그린 유튜브 섹션 ===== */
+	.mnYtbSlide{border-radius: 18px;}
+	.mnYtbSlide__thumb{border-radius: 18px;}
+	.mnYtbSlide__thumbPlay{width: 80px; height: 58px;}
+	.mnYtbSlide__txtGrp{row-gap: 15px;}
+	.mnYtbSlide__vidTit{font-size: 18px; line-height: 26px;}
+	.mnYtbSlide__vidChnTit{font-size: 16px; line-height: 19px;}
+	.mnYtbSlide__vidChnTit::after{height: 16px; right: -11px;}
+	.mnYtbSlide__vidChnTit span{width: 20px; height: 19px;}
+	.mnYtbSlide__vidMeta{font-size: 16px; line-height: 19px;}
+	.mnYtbSlide__vidMeta:nth-of-type(2){padding-left: 10px;}
+	/* ---------------------------------------- */
+}
+
+@media all and (min-width: 1200px){
+	/* ===== 공통 사용 ===== */
+	.mnComTit{font-size: 28px; line-height: 33px;}
+	/* ---------------------------------------- */
+
+	/* ===== 퀵 버튼, 공지사항 슬라이드 섹션 ===== */
+	.mnInfoQk__notiTit,
+	.swiper_notice .swiper-slide{font-size: 15px;}
+	
+	/* 퀵 버튼 */
+	.mnInfoQk__quickImg{width: 65px; height: 65px;}
+	.mnInfoQk__quickTit{width: 65px; font-size: 14px;}
+	.mnInfoQk__infoOper{font-size: 13px; line-height: 16px;}
+	.mnInfoQk__infoCall{font-size: 22px; line-height: 28px;}
+	/* ---------------------------------------- */
+
+	/* ===== 취업 인터뷰 섹션 ===== */
+	.mnIntervSec .cdIntervItem__txtGrp{min-height: 180px;}
+	/* ---------------------------------------- */
+
+	/* ===== 포트폴리오 섹션 ===== */
+	.mnPort{height: 380px;}
+	.mnPort__txt p{font-size: 15px; line-height: 18px;}
+	.mnPort__txt h3{font-size: 28px; line-height: 40px;}
+	/* ---------------------------------------- */
+
+	.mnYtbSlide__vidInfo{display: flex;}
+}
+
+@media all and (min-width: 1400px){
+	/* ===== 퀵 버튼, 공지사항 슬라이드 섹션 ===== */
+	/* 퀵 버튼 */
+	.mnInfoQk__infoOper{font-size: 14px; line-height: 17px;}
+	.mnInfoQk__infoCall{font-size: 26px; line-height: 31px;}
+}

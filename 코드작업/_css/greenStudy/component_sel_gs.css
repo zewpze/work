@@ -1,0 +1,241 @@
+
+/* 
+---------------------------------------------------------------------
+
+★ 파일 안내 ★
+
+select box의 '컴포넌트 스타일'을 설정하는 곳 입니다.
+나머지 컴포넌트 스타일은 'component_gs.css'에 설정합니다.
+
+---------------------------------------------------------------------
+*/
+
+/* ===== 공통 (type1, type2) ===== */
+.selBox input[type="text"], .selBox input[type="search"]{border: none;}
+
+.selBox .liSel{width:100%; height:100%; position: relative;}
+.selBox .liSel *{box-sizing: border-box; }
+
+.selBox .liSel__btn--flex{width: 100%;}
+.selBox .liSel__btn p{
+  text-align: left; width: 100%; padding-top: 1px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  word-wrap: break-word;
+}
+.selBox .liSel__btn p span{font-weight: 400; color: var(--clr_black_ex); margin-left: 12px;}
+.selBox .liSel__btn--arrow{
+  transform:rotate(180deg);
+  display: flex; align-items: center; justify-content: center;
+  margin-top: 3px;
+}
+.selBox.active .liSel__btn--arrow{transform:rotate(0deg);}
+
+.selBox .liSel__btn--arrow img{width: 100%; height: 100%; object-fit: cover;}
+
+.selBox .liSel__opt {
+  position: absolute; left: 0; z-index: 100;
+  max-height: 0px; width: 100%;
+  list-style-type: none; 
+  overflow: hidden;
+}
+.selBox.active .liSel__optWrap{overflow-y: auto; overflow-x: hidden;}
+.selBox.active .liSel__opt {
+  max-height: fit-content;
+  border: var(--mix_brdr_btrDkr);
+  box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.08);
+}
+.selBox .liSel__optLi {
+  display: flex; align-items: center;
+  cursor: pointer; 
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+.selBox .liSel__optLi:first-child{padding-top: 0;}
+.selBox .liSel__optLi:last-child{padding-top: 0;}
+
+.selBox .liSel__optLi.selected,
+.selBox.active .liSel__optLi:hover{color: var(--clr_blue_mn) !important;}
+
+@-moz-document url-prefix() {
+  /* firefox 브라우져 css 별도 적용 */
+  .selBox.active .liSel__optWrap{
+    scrollbar-color: rgba(0, 0, 0, 0.5) transparent; /* 스크롤바 색상 (thumb, track) */
+    scrollbar-width: thin; /* 스크롤바 너비 (auto, thin, none) */
+  }
+}
+.selBox.active .liSel__optWrap::-webkit-scrollbar{width: 2px;}
+.selBox.active .liSel__optWrap::-webkit-scrollbar-track {
+  background: var(--mix_clr_dkr);
+}
+.selBox.active .liSel__optWrap::-webkit-scrollbar-thumb {
+  background-color: var(--clr_black_ex);
+}
+/* ------------------------------------------------ */
+
+/* ===== 기본형 + 혼합형 공통 (type2) ===== */
+.selBox-tp2 .liSel__btn,
+.selBox-tp2-cplx .liSel__btn{
+  color: var(--clr_black_mid); 
+  background: var(--clr_smWhite); border: var(--mix_brdr_btrDkr); border-radius: 8px;
+  display: flex; align-items: center; justify-content: space-between; gap: 15px;
+  outline: none;  padding: 0 18px; width: 100%; 
+}
+.selBox-tp2 .liSel__opt,
+.selBox-tp2-cplx .liSel__opt {
+  background:#fff; border-radius: 8px; color: var(--clr_black_mid);
+  min-width: 100%; width: fit-content;
+}
+.selBox-tp2.active .liSel__optLi,
+.selBox-tp2-cplx.active .liSel__optLi{font-weight: 400; color: var(--clr_black_mid);}
+.selBox-tp2.active .liSel__optWrap{max-height: 308px;}
+.selBox-tp2-cplx.active .liSel__optWrap{max-height: 308px;}
+.selBox-tp2.active .liSel__optLi:first-child{padding-top: 0;}
+.selBox-tp2-cplx.active .liSel__optLi:first-child{padding-top: 0;}
+.selBox-tp2.active .liSel__optLi:last-child{padding-bottom: 0;}
+.selBox-tp2-cplx.active .liSel__optLi:last-child{padding-bottom: 0;}
+.selBox-tp2.active .liSel__optLi:only-child{padding: 0;}
+.selBox-tp2-cplx.active .liSel__optLi:only-child{padding: 0;}
+/* ------------------------------------------------ */
+
+/* ===== 기본 (type2) ===== */
+.selBox-tp2{width: 100%; max-width: 300px; height: fit-content;}
+.selBox-tp2 .liSel__btn p{font-weight: 500; color: var(--clr_black_mid)}
+
+.selBox-tp2.active .liSel__opt:has(.liSel__optLi:only-child){padding: 12px 18px;}
+.selBox-tp2.active:has(.liSel__optWrap--scroll) .liSel__opt{padding: 15px 8px 15px 0px;}
+.selBox-tp2.active:has(.liSel__optWrap--scroll) .liSel__optLi{padding-right: 18px;}
+/* ------------------------------------------------ */
+
+/* ===== 혼합형 (type2) ===== */
+.selBox-tp2-cplx .liSel__btn{
+  border: unset !important; background-color: unset !important;
+}
+.selBox-tp2-cplx .liSel__opt{top: 38px;}
+.selBox-tp2-cplx.active .liSel__opt{padding: 14px 0;}
+.selBox-tp2-cplx.active .liSel__opt:has(.liSel__optLi:only-child){padding: 12px 14px;}
+.selBox-tp2-cplx.active:has(.liSel__optWrap--scroll) .liSel__optLi{padding-right: 14px;}
+/* ------------------------------------------------ */
+
+/* 그린스터디 */
+/* .selBox--gs{ width:fit-content; max-width: 100%;}
+.selBox--gs .liSel__btn{gap: 15px;}
+.selBox--gs .liSel__btn--flex{
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.selBox--gs .liSel__optLi{
+  white-space: wrap; overflow: unset; text-overflow: unset;
+  line-height: 1.5; padding: 6px 0;
+} */
+
+/* 셀렉트 혼합형 검색 박스 */
+/* .selBox-tp2-cplx .liSel__btn{
+  border: unset !important; background-color: unset !important;
+} */
+
+
+/* ---------- 스마트폰용 스타일 ---------- */
+@media (max-width: 767px) {
+  .selBox{max-width: unset;}
+
+  /* ===== 기본형 + 혼합형 공통 (type2) ===== */
+  .selBox-tp2 .liSel__btn,
+  .selBox-tp2-cplx .liSel__btn{height: 36px; padding: 0 12px;}
+  .selBox-tp2 .liSel__btn p,
+  .selBox-tp2-cplx .liSel__btn p{width: calc(100% - 27px); font-size: 13px;}
+  .selBox-tp2 .liSel__btn--arrow,
+  .selBox-tp2-cplx .liSel__btn--arrow{width: 12px;}
+  .selBox-tp2.active .liSel__optLi,
+  .selBox-tp2-cplx.active .liSel__optLi{font-size: 13px; padding: 9px 12px;}
+  /* ------------------------------------------------ */
+  
+  /* ===== 기본형 (type2) ===== */
+  .selBox-tp2 .liSel__opt{top: 38px;}
+  .selBox-tp2.active .liSel__opt{padding: 14px 0;}
+  .selBox-tp2.active .liSel__opt:has(.liSel__optLi:only-child){padding: 10px 12px;}
+  .selBox-tp2.active:has(.liSel__optWrap--scroll) .liSel__opt{padding: 14px 6px 14px 0;}
+  /* ------------------------------------------------ */
+
+  /* ===== 혼합형 (type2) ===== */
+  .selBox-tp2-cplx.active .liSel__opt{padding: 12px 0;}
+  .selBox-tp2-cplx.active .liSel__opt:has(.liSel__optLi:only-child){padding: 9px 12px;}
+  .selBox-tp2-cplx.active:has(.liSel__optWrap--scroll) .liSel__opt{padding: 12px 6px 12px 0;}
+  /* ------------------------------------------------ */
+}
+
+/* ----------- 태블릿용 스타일 ----------- */
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* ===== 기본형 + 혼합형 공통 (type2) ===== */
+  .selBox-tp2 .liSel__btn p,
+  .selBox-tp2-cplx .liSel__btn p{width: calc(100% - 28px); font-size: 14px;}
+  .selBox-tp2 .liSel__btn--arrow,
+  .selBox-tp2-cplx .liSel__btn--arrow{width: 13px;}
+  .selBox-tp2.active .liSel__optLi,
+  .selBox-tp2-cplx.active .liSel__optLi{font-size: 14px;}
+  /* ------------------------------------------------ */
+
+  /* ===== 기본형 (type2) ===== */
+  .selBox-tp2 .liSel__btn{height: 38px; padding: 0 15px;}
+  .selBox-tp2 .liSel__opt{top: 40px;}
+  .selBox-tp2.active .liSel__opt{padding:15px 0;}
+  .selBox-tp2.active .liSel__optLi{padding: 9px 15px;}
+  .selBox-tp2.active .liSel__opt:has(.liSel__optLi:only-child){padding: 10px 15px;}
+  /* ------------------------------------------------ */
+  
+  /* ===== 혼합형 (type2) ===== */
+  .selBox-tp2-cplx .liSel__btn{height: 36px; padding: 0 13px;}
+  .selBox-tp2-cplx.active .liSel__opt{padding: 13px 0;}
+  .selBox-tp2-cplx.active .liSel__optLi{padding: 9px 13px;}
+  .selBox-tp2-cplx.active .liSel__opt:has(.liSel__optLi:only-child){padding: 10px 14px;}
+  .selBox-tp2-cplx.active:has(.liSel__optWrap--scroll) .liSel__opt{padding: 13px 8px 13px 0;}
+  /* ------------------------------------------------ */
+}
+
+
+/* ---------- 데스크탑용 스타일 ---------- */
+@media (min-width: 1024px) {
+  /* ===== 기본형 + 혼합형 공통 (type2) ===== */
+  .selBox-tp2 .liSel__btn,
+  .selBox-tp2-cplx .liSel__btn{height: 40px; gap: 18px;}
+  .selBox-tp2 .liSel__btn--arrow,
+  .selBox-tp2-cplx .liSel__btn--arrow{width: 15px;}
+  .selBox-tp2 .liSel__btn--big p,
+  .selBox-tp2-cplx .liSel__btn--big p{font-weight: 700; color: var(--clr_black_mid);}
+  .selBox-tp2 .liSel__opt,
+  .selBox-tp2-cplx .liSel__opt{top: 42px;}
+  .selBox-tp2.active .liSel__opt,
+  .selBox-tp2-cplx.active .liSel__opt{padding: 16px 0;}
+  /* ------------------------------------------------ */
+
+  /* ===== 기본형 (type2) ===== */
+  .selBox-tp2 .liSel__btn p{width: calc(100% - 33px); font-size: 16px;}
+  .selBox-tp2 .liSel__btn--big p{font-size: 16px; line-height: 19px;}
+  .selBox-tp2.active .liSel__optLi{font-size: 16px; padding: 9px 18px;}
+  .selBox-tp2.active .liSel__opt:has(.liSel__optLi:only-child){padding: 12px 18px;}
+  /* ------------------------------------------------ */
+  
+  /* ===== 혼합형 (type2) ===== */
+  .selBox-tp2-cplx .liSel__btn{padding: 0 14px;}
+  .selBox-tp2-cplx .liSel__btn p{width: calc(100% - 30px); font-size: 15px;}
+  .selBox-tp2-cplx .liSel__btn--big p{font-size: 15px;}
+  .selBox-tp2-cplx.active .liSel__optLi{font-size: 15px; padding: 9px 14px;}
+  .selBox-tp2-cplx.active .liSel__opt:has(.liSel__optLi:only-child){padding: 12px 14px;}
+  .selBox-tp2-cplx.active:has(.liSel__optWrap--scroll) .liSel__opt{padding: 14px 8px 14px 0;}
+  /* ------------------------------------------------ */
+
+  /* 그린스터디 */
+  /* .selBox--gs .liSel__btn{padding: 0 15px;}
+  .selBox--gs .liSel__btn p{font-size: 14px;}
+  .selBox--gs .liSel__optLi{font-size: 14px;}
+  .selBox--gs.active .liSel__opt{padding: 10px 10px 10px 15px;} */
+}
+
+
+

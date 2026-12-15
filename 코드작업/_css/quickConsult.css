@@ -1,0 +1,302 @@
+/* 
+---------------------------------------------------------------------
+★ 파일 안내 ★
+
+grnSeminar.css에 동일 설정 되어있습니다.
+(*수정 시 위 파일과 동일하게 수정되어야 함)
+
+[기타]
+max-width:1080px; → 박스 최대 너비 : 530px / max-width:1280px; → 박스 최대 너비 : 630px 
+---------------------------------------------------------------------
+*/
+
+.comQckcnsltSec{margin-top: 100px; padding-bottom: unset; padding-top: unset;}
+.comQckcnsltSec .comWrap{display:grid; grid-template-columns: auto; row-gap: 40px;}
+
+/* 타이틀 배너 부분 */
+.comQckcnsltSec__titBg {margin: 0 auto;}
+.comQckcnsltSec__titGrp h2,
+.comQckcnsltSec__titGrp p{text-align: center; word-break: keep-all;}
+.comQckcnsltSec__titGrp h2{
+  font-weight: 700; color:var(--clr_black_mid); margin-bottom: 15px;
+}
+.comQckcnsltSec__titGrp p{font-weight: 500; color:var(--clr_black_exMid);}
+
+#quickFrm{padding: 25px; background-color: var(--clr_smWhite); border-radius: 18px;}
+
+.comQckcnsltSec__frmWrap{display: flex; flex-direction: column; gap: 20px;}
+
+/* ----- 공통 title ----- */
+.comQckcnsltSec__frmTit{font-weight: 700; color: var(--clr_black_mid); margin-bottom: 12px; display: block;}
+
+
+/* ----- 작성란(지점,이름,전화번호,이메일,문의내용,동의) ------ */
+.comQckcnsltSec__frmIpt,
+.selBox--vQC,
+.comQckcnsltSec__frmWrtBox, .comQckcnsltSec__agrGrp{
+  border: var(--mix_brdr_btrDkr); border-radius: 9px; background-color: #FFFFFF;
+  outline: none; font-family: inherit; width: 100%;
+}
+
+/* ----- 폰트 설정 공통 ----- */
+.comQckcnsltSec__frmIpt,
+.selBox--vQC .liSel__btn ,
+.selBox--vQC .liSel__optLi ,
+.comQckcnsltSec__frmWrt {font-weight:700; color: var(--clr_black_mid);}
+
+.comQckcnsltSec__frmWrt::placeholder,
+.comQckcnsltSec__frmIpt::placeholder{font-weight: 500; color: var(--clr_black_exMid);}
+
+/* ----- 지점,이름,전화,이메일 width 지정 ----- */
+.frm-name .comQckcnsltSec__frmIpt,
+.frm-phone .comQckcnsltSec__frmIpt,
+.frm-email .comQckcnsltSec__frmIpt,
+.frm-email .selBox--vQC{width: 100%;}
+
+/* ----- 이름,전화,문의,동의체크 공통 width ----- */
+.frm-name,
+.frm-phone,
+.frm-inquiry,
+.frm-agree{width: 100%;}
+
+/* ----- 지점 셀렉트( custom ) ----- */
+.selBox--vQC{position: relative;}
+
+.selBox--vQC.active .liSel__opt{padding: 13px 0;}
+.selBox--vQC.active:has(.liSel__optWrap--scroll) .liSel__opt{padding: 13px 10px 13px 0;}
+.selBox--vQC .liSel__btn {border: 0 none; outline: 0 none; background: #fff;}
+.selBox--vQC .liSel__btn p{font-weight: 700;}
+.selBox--vQC .liSel__btn--arrow{filter: brightness(0) saturate(100%) invert(48%) sepia(0%) saturate(663%) hue-rotate(162deg) brightness(95%) contrast(87%);}
+.selBox--vQC .liSel__btn--gray{font-weight: 500 !important; color: var(--clr_black_exMid) !important; }
+
+/* ----- 문의 , 동의체크 공통 ----- */
+.comQckcnsltSec__frmWrtBox{height: 160px;}
+
+textarea.comQckcnsltSec__frmWrt{resize: none; width: 100%;}
+textarea.comQckcnsltSec__frmWrt::-webkit-scrollbar{width: 2px;}
+textarea.comQckcnsltSec__frmWrt::-webkit-scrollbar-track {background: var(--mix_clr_dkr);}
+textarea.comQckcnsltSec__frmWrt::-webkit-scrollbar-thumb {background-color: var(--clr_black_exMid);}
+
+/* ----- 문의 ----- */
+.comQckcnsltSec__frmWrt{
+  word-break: keep-all; width: 100%; height: 100%; 
+  box-sizing: border-box; border: none;
+}
+
+/* ----- 약관동의 ----- */
+.comQckcnsltSec__agrGrp{
+  display: flex; align-items: center; justify-content: space-between;
+  position: relative;
+}
+.comQckcnsltSec__agrLabel span{color: var(--clr_blue_mn);}
+
+.comQckcnsltSec__cheinp{display: none;}
+.comQckcnsltSec__cheinp + .comQckcnsltSec__agrLabel{
+  cursor: pointer;
+  position: absolute; top: 50%; transform: translateY(-50%);
+  background-image: url(../_img/com/check_icon_gray.svg);
+  background-repeat: no-repeat; background-position: center; background-size:cover;
+}
+.comQckcnsltSec__cheinp:checked + .comQckcnsltSec__agrLabel::after{
+  content:''; width: 22px; height: 22px;
+  background-image: url(../_img/com/check_icon_blue.svg);
+  position: absolute; left: 0; top:0;
+  background-repeat: no-repeat; background-position: center; background-size: cover;
+}
+/* #modal_agrDtl{max-width: 630px;} */
+/* .comQckcnsltSec__dtlTxtGrp{font-weight: 500; color: var(--clr_black_exMid);} */
+.comQckcnsltSec__dtlTxt{font-weight: 500; color: var(--clr_black_exMid); margin-bottom: 12px;}
+.comQckcnsltSec__dtlTxt:last-child{margin-bottom: unset;}
+.comQckcnsltSec__dtlTxt span{font-weight: 700;}
+.comQckcnsltSec__agrDtl{position: absolute; right: 62px; text-decoration: underline; color: var(--clr_black_exMid);}
+/* ----------------- */
+
+/* ----- 문의 등록 버튼 ----- */
+.inquiryBtn{
+  display: flex; justify-content: center; align-items: center;
+  background-color:var(--clr_blue_mn); color: white;
+  font-family: inherit; font-weight: 700;
+  border-radius: 50px; margin:0 auto; margin-top: 30px; padding: 11px 39px;
+}
+/* ----------------------------- */
+
+
+@media (max-width: 767px) {
+  /* .comQckcnsltSec{margin-top: 70px;} */
+  .comQckcnsltSec .comWrap{row-gap: 30px;}
+
+  /* 타이틀 배너 부분 */
+  .comQckcnsltSec__titGrp h2{font-size: 24px; line-height: 32px; margin-bottom: 12px;}
+  .comQckcnsltSec__titGrp p{font-size: 15px; line-height: 23px;}
+
+  #quickFrm{padding: 5% 4%; border-radius: 9px;}
+  .comQckcnsltSec__frmWrap {gap: 25px;}
+
+  /* ----- 공통 title ----- */
+  .comQckcnsltSec__frmTit{font-size: 15px; line-height: 19px; margin-bottom: 10px;}
+
+  /* ----- 인풋, 셀렉트, 약관 동의 공통 height ---- */
+  .comQckcnsltSec__frmIpt, .selBox--vQC .liSel__btn, .comQckcnsltSec__agrGrp {height: 36px;}
+
+  /* ----- 폰트 설정 공통 ----- */
+  .comQckcnsltSec__frmIpt,
+  .comQckcnsltSec__frmIpt::placeholder,
+  .selBox--vQC .liSel__btn ,
+  .selBox--vQC .liSel__optLi ,
+  .comQckcnsltSec__frmWrt,
+  .comQckcnsltSec__frmWrt::placeholder,
+  .comQckcnsltSec__agrGrp,
+  .comQckcnsltSec__agrLabel {font-size: 14px; line-height: 21px;}
+
+  /* ----- padding 공통 ----- */
+  .comQckcnsltSec__frmIpt,
+  .selBox--vQC .liSel__btn,
+  .comQckcnsltSec__agrGrp {padding:0 12px;}
+  .comQckcnsltSec__frmWrtBox,
+  .comQckcnsltSec__frmWrt{padding: 6px;}
+
+  /* ----- 지점 셀렉트 ( custom )  ----- */
+  .selBox--vQC{max-width: unset;}
+  .selBox--vQC .liSel__opt{top: 38px;}
+  .selBox--vQC.active .liSel__opt{padding: 12px 0;}
+  .selBox--vQC.active .liSel__optLi{padding: 8px 12px;}
+  .selBox--vQC.active:has(.liSel__optWrap--scroll) .liSel__opt{padding: 12px 9px 12px 0;}
+  .selBox--vQC.active:has(.liSel__optWrap--scroll) .liSel__optLi{padding-right: 12px;}
+
+  /* ----- 문의 , 동의체크 공통 ----- */
+  .comQckcnsltSec__frmWrtBox{height: 210px;}
+
+  /* ----- 약관동의 ----- */
+  .comQckcnsltSec__cheinp + .comQckcnsltSec__agrLabel{width: 18px; height: 18px; right: 12px;}
+  .comQckcnsltSec__cheinp:checked + .comQckcnsltSec__agrLabel::after{width: 18px; height: 18px;}
+  .comQckcnsltSec__agrDtl{font-size: 12px; right: 45px;}
+  .comQckcnsltSec__dtlTxt{font-size: 13px; line-height: 17px; margin-bottom: 10px;}
+
+  /* ----- 문의 등록 버튼 ----- */
+  .inquiryBtn{font-size: 13px;}
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* .comQckcnsltSec{margin-top: 80px;} */
+  
+  /* 타이틀 배너 부분 */
+  .comQckcnsltSec__titGrp h2{font-size: 28px; line-height: 36px;}
+  .comQckcnsltSec__titGrp p{font-size: 17px; line-height: 25px;}
+
+  /* ----- 공통 title ----- */
+  .comQckcnsltSec__frmTit{font-size: 17px; line-height: 20px;}
+
+  /* ----- 폰트 설정 공통 ----- */
+  .comQckcnsltSec__frmIpt,
+  .comQckcnsltSec__frmIpt::placeholder,
+  .selBox--vQC .liSel__btn,
+  .selBox--vQC .liSel__optLi,
+  .comQckcnsltSec__frmWrt,
+  .comQckcnsltSec__frmWrt::placeholder,
+  .comQckcnsltSec__agrGrp,
+  .comQckcnsltSec__agrLabel {font-size: 15px; line-height: 23px;}
+
+  /* ----- padding 공통 ----- */
+  .comQckcnsltSec__frmIpt, .selBox--vQC .liSel__btn, .comQckcnsltSec__agrGrp {padding:0 16px;}
+  .comQckcnsltSec__frmWrtBox{padding: 8px;}
+  .comQckcnsltSec__frmWrt{padding: 5px 8px;}
+  
+  /* ----- 지점 셀렉트( custom ) ----- */
+  .selBox--vQC{max-width: 350px;}
+  .selBox--vQC .liSel__opt{top: 42px;}
+  .selBox--vQC.active .liSel__optLi{padding: 9px 16px;}
+  .selBox--vQC.active:has(.liSel__optWrap--scroll) .liSel__optLi{padding-right: 16px;}
+
+  /* ----- 약관동의 ----- */
+  .comQckcnsltSec__agrDtl{font-size: 13px;}
+  .comQckcnsltSec__cheinp + .comQckcnsltSec__agrLabel{right: 16px; width: 20px; height: 20px;}
+  .comQckcnsltSec__cheinp:checked + .comQckcnsltSec__agrLabel::after{width: 20px; height: 20px;}
+  .comQckcnsltSec__dtlTxt{font-size: 14px; line-height: 21px;}
+
+  /* ----- 인풋, 셀렉트, 약관동의 공통 height ---- */
+  .comQckcnsltSec__frmIpt, .selBox--vQC .liSel__btn, .comQckcnsltSec__agrGrp{height: 40px;}
+
+  /* ----- 문의 등록 버튼 ----- */
+  .inquiryBtn{font-size: 14px;}
+}
+
+@media all and (min-width:1024px){
+  .comQckcnsltSec{margin-top: 160px;}
+  .comQckcnsltSec .comWrap{grid-template-columns: calc(40% - 10px) calc(60% - 10px); column-gap:20px;}
+
+  /* 타이틀 배너 부분 */
+  .comQckcnsltSec__titBg {margin: unset; background-image: url(../_img/com/quickConsult.png); background-size: cover; border-radius: 18px; overflow: hidden; max-width: 520px; height: 100%;  }
+  .comQckcnsltSec__titGrp{padding: 25px; height: 58%; background-image: linear-gradient(0deg, rgba(255, 255, 255, 0), #0080FF);}
+  .comQckcnsltSec__titGrp h2,
+  .comQckcnsltSec__titGrp p{text-align: left;}
+
+  .comQckcnsltSec__titGrp h2{font-size: 28px; line-height: 36px; color: #fff;}
+  .comQckcnsltSec__titGrp p{font-size: 17px; line-height: 25px; color: #fff;}
+
+  /* ----- 공통 title ----- */
+  .comQckcnsltSec__frmTit{font-size: 18px; line-height: 21px;}
+
+  /* ----- 인풋, 셀렉트 공통 height  ---- */
+  .comQckcnsltSec__frmIpt, .selBox--vQC .liSel__btn, .comQckcnsltSec__agrGrp{height: 42px;}
+
+  /* ----- 폰트 설정 공통 ----- */
+  .comQckcnsltSec__frmIpt,
+  .comQckcnsltSec__frmIpt::placeholder,
+  .selBox--vQC .liSel__btn,
+  .selBox--vQC .liSel__optLi,
+  .comQckcnsltSec__frmWrt,
+  .comQckcnsltSec__frmWrt::placeholder,
+  .comQckcnsltSec__agrGrp,
+  .comQckcnsltSec__agrLabel {font-size: 16px; line-height: 25px;}
+
+  /* ----- padding 공통 ----- */
+  .comQckcnsltSec__frmIpt, .selBox--vQC .liSel__btn, .comQckcnsltSec__agrGrp {padding:0 18px;}
+  .comQckcnsltSec__frmWrtBox{padding: 9px;}
+  .comQckcnsltSec__frmWrt{padding: 5px 9px;}
+
+  /* ----- 지점 셀렉트 ( custom )  ----- */
+  .selBox--vQC{max-width: 250px;}
+  .selBox--vQC.active .liSel__optLi{padding: 9px 18px;}
+  .selBox--vQC.active:has(.liSel__optWrap--scroll) .liSel__optLi{padding-right: 18px;}
+  
+  .selBox--vQC .liSel__opt{top:44px;}
+
+  /* ----- 약관동의 ----- */
+  .comQckcnsltSec__agrDtl{font-size: 14px;}
+  .comQckcnsltSec__cheinp + .comQckcnsltSec__agrLabel{width:22px; height: 22px; right: 18px;}
+  .comQckcnsltSec__cheinp:checked + .comQckcnsltSec__agrLabel::after{width:22px; height: 22px;}
+  .comQckcnsltSec__dtlTxt{font-size: 16px; line-height: 25px;}
+
+  /* ----- 문의 등록 버튼 ----- */
+  .inquiryBtn{font-size: 15px;}
+}
+
+
+@media all and (min-width:1280px){
+  .comQckcnsltSec .comWrap{grid-template-columns: calc(41.9% - 15px) calc(58.1% - 15px); column-gap:30px;}
+
+  /* 타이틀 배너 부분 */
+  .comQckcnsltSec__titGrp{padding: 35px;}
+  .comQckcnsltSec__titGrp h2{font-size: 30px; line-height: 40px;}
+  .comQckcnsltSec__titGrp p{font-size: 18px; line-height: 27px;}
+  
+  #quickFrm{padding: 30px;}
+
+  /* ----- padding 공통 ----- */
+  .comQckcnsltSec__frmIpt, .selBox--vQC .liSel__btn, .comQckcnsltSec__agrGrp {padding:0 20px;}
+  .comQckcnsltSec__frmWrtBox{padding: 10px;}
+  .comQckcnsltSec__frmWrt{padding: 5px 10px;}
+
+  /* ----- 지점 셀렉트 ( custom )  ----- */
+  .selBox--vQC.active .liSel__optLi{padding: 9px 20px;}
+  .selBox--vQC.active:has(.liSel__optWrap--scroll) .liSel__optLi{padding-right: 20px;}
+
+  /* ----- 약관동의 ----- */
+  .comQckcnsltSec__cheinp + .comQckcnsltSec__agrLabel{right: 20px;}
+}
+
+
+@media all and (min-width:1400px){
+  #quickFrm{padding: 35px;}
+  .comQckcnsltSec__titGrp h2{font-size: 34px; line-height: 44px;}
+}

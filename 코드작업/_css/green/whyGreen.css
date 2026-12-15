@@ -1,0 +1,63 @@
+/* 
+---------------------------------------------------------------------
+
+★ 파일 안내 ★
+
+[ 동일 코드 적용 ]
+- 취업지원 스텝 부분 (공통) → com_sprtStep.css
+
+---------------------------------------------------------------------
+*/
+
+/* 왜 그린 */
+
+.whyGrnSec {padding: 80px 0;}
+.whyGrnSec:has(.comSprtStep__lst) {padding-bottom:unset;}
+.whyGrnSec:has(.comLogoSldGrp){padding: 100px 0; background-color: var(--clr_smGray);}
+.whyGrnSec__btn{margin: 0 auto; margin-top: 60px;} 
+
+.whyGrnSec__lst{display: grid; row-gap: 30px;}
+.whyGrnSec__item{display: flex; flex-direction: column; row-gap: 15px;}
+.ratioBox.whyGrnSec__itemImg{--ratio:  var(--ratio_course);}
+.whyGrnSec__itemImg{border-radius: 9px; overflow: hidden;}
+
+.whyGrnSec__itemNum,
+.whyGrnSec__itemTit{font-weight: 700; color: var(--clr_black_mid); margin-bottom: 12px; word-break: keep-all;}
+.whyGrnSec__itemNum{margin-bottom: 10px;}
+.whyGrnSec__itemTxt{font-weight: 500; color: var(--clr_black_exMid); word-break: keep-all;}
+
+@media (max-width: 767px) {
+  .whyGrnSec__btn{margin-top: 40px;} 
+  .whyGrnSec__lst{grid-template-columns: repeat(2, 1fr); column-gap: max(12px, 3%);}
+  .whyGrnSec__itemNum{font-size: 14px; margin-bottom: 8px;}
+  .whyGrnSec__itemTit{font-size: 16px; line-height: 24px;}
+  .whyGrnSec__itemTxt{font-size: 13px; line-height: 19px;}
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .whyGrnSec__lst{grid-template-columns: repeat(3, 1fr); column-gap: 15px;}
+  .whyGrnSec__itemNum{font-size: 15px;}
+  .whyGrnSec__itemTit{font-size: 17px; line-height: 25px;}
+  .whyGrnSec__itemTxt{font-size: 14px; line-height: 21px;}
+}
+
+@media all and (min-width:1024px){
+  .whyGrnSec__lst{grid-template-columns: repeat(3, 1fr); column-gap: 20px;}
+  .whyGrnSec__item{row-gap: 20px;}
+  /* .ratioBox.whyGrnSec__itemImg{max-width: 305px;} */
+  .whyGrnSec__itemNum{font-size: 16px;}
+  .whyGrnSec__itemTit{font-size: 18px; line-height: 25px; margin-bottom: 15px;}
+  .whyGrnSec__itemTxt{font-size: 15px; line-height: 22px;}
+}
+
+@media all and (min-width:1280px){
+  .whyGrnSec__lst{grid-template-columns: repeat(4, 1fr);}
+  .whyGrnSec__item{row-gap: 25px;}
+  .whyGrnSec__itemNum{font-size: 18px;}
+  .whyGrnSec__itemTit{font-size: 20px; margin-bottom: 20px;}
+  .whyGrnSec__itemTxt{font-size: 16px; line-height: 27px;}
+}
+
+@media all and (min-width:1400px){.whyGrnSec__itemTit{font-size: 23px;}}
+
+

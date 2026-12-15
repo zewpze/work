@@ -1,0 +1,891 @@
+/*
+[ 테이블 공통 클래스 ]
+= ctTable, ctTableRow, ctTableRow__th, ctTableRow__td,
+ctTableRow__input, ctTableRow__txt
+
+---------------------------------------------
+
+[ 테이블 개별 클래스 ]
+top 헤드           = ctTable__topHead
+top 헤드 col N개   = ctTable__topHead--colN
+
+left 헤드          = ctTable__leftHead
+left 헤드 col N개  = ctTable__leftHead--colN
+*/
+
+
+
+/* ----- 테이블 공통 클래스 ----- */
+*{font-family: inherit;}
+
+.ctTable {width: 100%; box-sizing: border-box;}
+
+.ctTableRow{display: flex; }
+
+.ctTableRow__td:has(.ctTable__subTxt){column-gap: 30px;}
+.ctTableRow__td label:has(input[type="radio"]){display: flex; align-items: center; justify-content: center; gap: 10px;}
+.ctTableRow__td--colSt{flex-direction: column; align-items: flex-start;}
+.ctTableRow__td--flex{display: flex; align-items: center; flex-wrap: wrap; column-gap: 30px; row-gap: 15px;}
+
+
+.ctTable__topHead a.ctTableRow__txt,
+.ctTable__topHead button.ctTableRow__txt{width: 100%;}
+.ctTableRow__input--flex{display: flex; align-items: center; gap: 10px;}
+.ctTable__subTxt{color: var(--clr_blue_mn);}
+/* --------------------------- */
+
+/* ----- 테이블 공통 클래스 type1 ----- */
+.ctTable-tp1 .ctTableRow__th,
+.ctTable-tp1 .ctTableRow__td,
+.ctTable-tp1 .ctTableRow__input,
+.ctTable-tp1 .ctTableRow__txt{font-weight:500; color: var(--clr_black_mid);}
+.ctTable-tp1 .ctTableRow__txt--mark-blue{font-weight: 700; color: var(--clr_blue_mn); margin-right: 12px;}
+.ctTable-tp1 .ctTableRow__td:first-child .ctTableRow__txt--mark-blue{margin-right: unset;}
+
+
+/* ----- 테이블 공통 클래스 type2 ----- */
+.ctTable-tp2 .ctTableRow .btnRed{color: --clr_red_soft;}
+.ctTable-tp2 .ctTableRow .btnblue{color: --clr_red_soft;}
+.ctTable-tp2 .ctTableRow__th{
+  background-color: var(--clr_smWhite);
+  border: 1px solid var(--clr_smWhite);
+  font-weight: 600; text-align: left; 
+  /* word-break: keep-all; */
+  display: flex; align-items: center; justify-content: flex-start;
+}
+.ctTable-tp2 .ctTableRow__th:has(.mustFill){gap: 3px;}
+
+.ctTable-tp2 .ctTableRow__td{
+  height: 100%;
+  border:var(--mix_brdr_btrDkr); background-color: #fff;
+  flex: 1; display: flex; align-items: center; column-gap: 10px; row-gap: 14px; flex-wrap: wrap;
+}
+.ctTable-tp2 .ctTableRow__td--grid label{width: 125px;}
+.ctTable-tp2 .ctTableRow__td .comBtn-tp3-4{padding: 0 15px; min-width: unset;}
+/* --------------------------- */
+
+/* ----- 테이블 개별 구조 (top 헤드) ----- */
+.ctTable__topHead{
+  display: grid;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.ctTable__topHead::-webkit-scrollbar{height: 1.5px; cursor: pointer;}
+.ctTable__topHead::-webkit-scrollbar-thumb{
+  background-color: var(--clr_black_exMid); border-radius: 10px; cursor: pointer;
+}
+.ctTable__topHead::-webkit-scrollbar-track{background-color: var(--mix_clr_dkr);}
+
+.ctTable__topHead .ctTableRow{display:contents !important;}
+
+@-moz-document url-prefix() {
+  /* firefox 브라우져 css 별도 적용 */
+  .ctTable__topHead{
+    scrollbar-color: #cacaca; /* 스크롤바 색상 (thumb, track) */
+    scrollbar-width: thin; /* 스크롤바 너비 (auto, thin, none) */
+  }
+}
+
+.ctTable__topHead .ctTableRow__th,
+.ctTable__topHead .ctTableRow__td{justify-content: center; text-align: center; white-space: nowrap;}
+.ctTable__topHead .ctTableRow__td:has(.ctTableRow__txt.txt_l){justify-content: flex-start;}
+
+
+/* --------------------------- */
+
+/* ----- 테이블 개별 구조 type1 (top 헤드) ----- */
+.ctTable-tp1.ctTable__topHead .ctTableRow__th{border-bottom: 1px solid #999;}
+.ctTable-tp1.ctTable__topHead .ctTableRow__td{border-bottom: var(--mix_brdr_btrDkr);}
+.ctTable-tp1.ctTable__topHead .ctTableRow__th:last-child,
+.ctTable-tp1.ctTable__topHead .ctTableRow__td:last-child{padding-right: unset;}
+.ctTable-tp1.ctTable__topHead .ctTableRow:last-child:has(.ctTableRow__td:only-child) .ctTableRow__td{grid-column: 1 / -1; width: 100%;}
+
+/* --------------------------- */
+
+/* ----- 테이블 개별 구조 type2 (top 헤드) ----- */
+/* top 헤드 */
+.ctTable-tp2 .ctTable__topHead{
+
+  margin-top: 20px;
+  /* 스크롤 때문에 설정 */
+  padding-bottom: 10px; margin-bottom: 10px;
+}
+.ctTable-tp2.ctTable__topHead .ctTableRow--flex1 {white-space: normal; flex: 1; min-width:250px;}/* 현재 적용 X */
+
+
+.ctTable-tp2.ctTable__topHead .ctTableRow__th,
+.ctTable-tp2.ctTable__topHead .ctTableRow__td{padding-top: 5px; padding-bottom: 5px;}
+
+
+.ctTable-tp2.ctTable__topHead .ctTableRow:not(:last-child) .ctTableRow__td{border-bottom: unset;}
+
+
+.ctTable-tp2.ctTable__topHead .ctTableRow__td{border-right: unset; border-left: unset;}
+.ctTable-tp2.ctTable__topHead .ctTableRow__td:first-child{border-left: var(--mix_brdr_btrDkr);}
+.ctTable-tp2.ctTable__topHead .ctTableRow__td:last-child{border-right: var(--mix_brdr_btrDkr);}
+
+/* .ctTable-tp2.ctTable__topHead .ctTableRow__th:first-child{border-radius: 12px 0 0 0;}
+.ctTable-tp2.ctTable__topHead .ctTableRow__th:last-child{border-radius: 0 12px 0 0;}
+.ctTable-tp2.ctTable__topHead .ctTableRow__td:first-child{border-radius: 0 0 0 12px;}
+.ctTable-tp2.ctTable__topHead .ctTableRow__td:last-child{border-radius: 0 0 12px 0;} */
+
+
+.ctTable-tp2.ctTable__topHead .ctTableRow:first-child .ctTableRow__th:first-child{border-radius: 12px 0 0 0;}
+.ctTable-tp2.ctTable__topHead .ctTableRow:first-child .ctTableRow__th:last-child{border-radius: 0 12px 0 0;}
+.ctTable-tp2.ctTable__topHead .ctTableRow:last-child .ctTableRow__td:first-child{border-radius: 0 0 0 12px;}
+.ctTable-tp2.ctTable__topHead .ctTableRow:last-child .ctTableRow__td:last-child{border-radius: 0 0 12px 0;}
+
+.ctTable-tp2.ctTable__topHead .ctTableRow:last-child:has(.ctTableRow__td:only-child) .ctTableRow__td{border-radius: 0 0 12px 12px; grid-column: 1 / -1; width: 100%;}
+/* --------------------------- */
+
+
+/* ----- 페이지 별도 설정 type2 ----- */
+/* 회원가입, 회원정보 */
+.ctTable-tp2 .ctTableRow__td:has(>.gap5 #m_year){gap: 14px;}
+.ctTable-tp2 label:has(#m_year) input,
+.ctTable-tp2 label:has(#m_month) input,
+.ctTable-tp2 label:has(#m_day) input{padding: unset;}
+.ctTable-tp2 label:has(#m_year){width: 40%;}
+.ctTable-tp2 label:has(#m_month),
+.ctTable-tp2 label:has(#m_day){width: 30%;}
+
+
+/* 온라인 결제 */
+.ctTable-tp2 .ctTableRow__td:has(.amountUnitGrp){
+  flex-direction: column; align-items: flex-start;
+}
+
+/* 일반 후기 */
+/* .crsRvwSec--stu .ctTable{
+  margin-top: 30px;
+} */
+/* --------------------------- */
+
+
+/* ---------------------------------- */
+
+/* ----- 테이블 개별 구조 (left 헤드) ----- */
+.ctTable__leftHead .ctTableRow {flex-wrap: wrap; align-items: stretch;}
+.ctTable__leftHead .ctTableRow__th,
+.ctTable__leftHead .ctTableRow__td{justify-content: flex-start;}
+.ctTable__leftHead .ctTableRow__td{height: auto;}
+.ctTable__leftHead .ctTableRow__th{width: 22%;}
+.ctTable__leftHead:not(.ctTableRowWrap) >  .ctTableRow:not(:last-child) .ctTableRow__td{border-bottom: none;}
+.ctTable__leftHead .ctTableRowWrap:not(:last-child) .ctTableRow__td{border-bottom: none;}
+/* 조회수 */
+.ctTableFlds:has(.ctTable__leftHead):has(.viewsNum){position: relative;}
+.ctTableFlds:has(.ctTable__leftHead) .viewsNum{
+  font-size: 14px; font-weight: 400; color: var(--clr_black_ex);
+  position: absolute; right: 10px; top: -25px;
+}
+.ctTableFlds:has(.ctTable__leftHead) .viewsNum:before{
+  content: url(../_img/fontawesome/eye-solid.svg); width: 12px;
+  filter: brightness(0) saturate(100%) invert(32%) sepia(7%) saturate(22%) hue-rotate(43deg) brightness(97%) contrast(89%);
+  position: absolute; left: -20px; top: 1px;
+}
+
+/* ----- 테이블 개별 구조 col2 (left 헤드) ----- */
+.ctTable__leftHead--col2 .ctTableRow:only-child .ctTableRow__th{border-radius: 12px 0 0 12px !important;}
+.ctTable__leftHead--col2 .ctTableRow:only-child .ctTableRow__td{border-radius: 0 12px 12px 0 !important;}
+
+.ctTable__leftHead--col2 .ctTableRow:first-child .ctTableRow__th{border-radius: 12px 0 0 0;}
+.ctTable__leftHead--col2 .ctTableRow:first-child .ctTableRow__td{border-radius: 0 12px 0 0;}
+.ctTable__leftHead--col2 .ctTableRow:last-child .ctTableRow__th{border-radius: 0 0 0 12px;}
+.ctTable__leftHead--col2 .ctTableRow:last-child .ctTableRow__td{border-radius: 0 0 12px 0;}
+
+
+/* ----- 테이블 개별 구조 col4 (left 헤드) ----- */
+.ctTable__leftHead--col4 .ctTableRowWrap {display: grid; grid-template-columns: repeat(2, 1fr);}
+.ctTable__leftHead.ctTable__leftHead--col4 .ctTableRow__th{width: 16%;}
+.ctTable__leftHead--col4 .ctTableRowWrap .ctTableRow__th{width: 32%;}
+/* .ctTable__leftHead--col4 .ctTableRowWrap .ctTableRow__th{width: 44%;} */
+.ctTable__leftHead--col4 .ctTableRow:only-child > :nth-child(1) {border-radius: 12px 0 0 12px !important;}
+.ctTable__leftHead--col4 .ctTableRow:only-child > :nth-child(2) {border-radius: 0 12px 12px 0 !important;}
+.ctTable__leftHead--col4 .ctTableRowWrap:only-child > :nth-child(1) .ctTableRow__th {border-radius: 12px 0 0 12px !important;}
+.ctTable__leftHead--col4 .ctTableRowWrap:only-child > :nth-child(2) .ctTableRow__td {border-radius: 0 12px 12px 0 !important;}
+
+.ctTable__leftHead--col4 .ctTableRowWrap:first-child .ctTableRow:first-child .ctTableRow__th {border-radius: 12px 0 0 0;}
+.ctTable__leftHead--col4 .ctTableRowWrap:first-child .ctTableRow:last-child .ctTableRow__td {border-radius: 0 12px 0 0; border-bottom: unset;}
+.ctTable__leftHead--col4 .ctTableRowWrap:last-child .ctTableRow:first-child .ctTableRow__th {border-radius: 0 0 0 12px;}
+.ctTable__leftHead--col4 .ctTableRowWrap:last-child .ctTableRow:last-child .ctTableRow__td {border-radius: 0 0 12px 0; border: var(--mix_brdr_btrDkr);}
+
+.ctTable__leftHead--col4:not(.ctTableRowWrap) > .ctTableRow:first-child:has(:nth-child(2):last-child) .ctTableRow__th {border-radius: 12px 0 0 0;}
+.ctTable__leftHead--col4:not(.ctTableRowWrap) > .ctTableRow:first-child:has(> :nth-child(2):last-child) .ctTableRow__td { border-radius: 0 12px 0 0;}
+.ctTable__leftHead--col4:not(.ctTableRowWrap) > .ctTableRow:last-child:has(:nth-child(2):last-child) .ctTableRow__th {border-radius: 0 0 0 12px;}
+.ctTable__leftHead--col4:not(.ctTableRowWrap) > .ctTableRow:last-child:has(> :nth-child(2):last-child:nth-child(2)) .ctTableRow__td {border-radius: 0 0 12px 0;}
+/* --------------------------- */
+
+/* ----- 이용약관 ----- */
+.ctTable__consent{color: var(--clr_black_ex); font-weight: 400; width: 100%;}
+.ctTable__consent--bold{font-weight: 700; margin-bottom: 6px !important;}
+.ctTable__consent div{margin-bottom: 2px;}
+.ctTable__consent div:last-child{margin-bottom: unset;}
+.ctTable__consent div span{font-weight: 500;}
+.ctTable__consent button{color: inherit; text-decoration: underline;}
+.ctTableRow__td:has(.ctTable__consent label){position: relative;}
+.ctTable__consent label{position: relative; cursor: pointer;}
+.ctTable__consent--agrChk{margin-top: 8px; display: flex; justify-content: flex-end; gap: 8px;}
+.ctTable__consent input{display: none;}
+.ctTable__consent input + label{
+  cursor: pointer;
+  background-image: url(../_img/com/check_icon_gray.svg);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  width: 20px; height: 20px;
+}
+.ctTable__consent:has(input:checked) .agrChk__txt {font-weight: 500;}
+
+.ctTable__consent input:checked + label::after{
+  content: '';
+  background-image: url(../_img/com/check_icon_blue.svg);
+  position: absolute; left: 0; top: 0;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  width: 20px; height: 20px;
+}
+.ctTable__consent .agrChk__box{font-size: 15px;}
+/* --------------------------- */
+
+/* ----- 추가 테스트 영역 (form 과 형제, 등록 버튼 아래 보여짐) ----- */
+.ctTableExtCont{
+  margin-top: 100px;
+  font-weight: 400; color: var(--clr_black_ex);
+  background-color: var(--clr_smWhite);
+  border-radius: 9px;
+}
+.ctTableExtCont__tit {color: #161616; font-weight: 600; margin-bottom: 10px;}
+.ctTableExtCont__tit span{font-weight: 400;}
+.ctTableExtCont__txt {
+  color: #555; font-weight: 400; font-size: 14px; line-height: 19px;
+  padding-left:10px; text-indent:-10px; margin-bottom:4px;
+}
+.ctTableExtCont__txt:last-child{margin-bottom:unset;}
+/* --------------------------- */
+
+/* ----- 테이블 하단에 포함된 텍스트 ----- */
+.ctTableCont{
+  margin-top: 50px;
+  /* margin-top: 30px;
+  padding-top: 30px; */
+  /* border-top: var(--mix_brdr_btrDkr); */
+  display: flex; flex-direction: column; align-items: flex-start;
+  row-gap: 30px;
+}
+.ctTableCont__tit{font-weight: 500; margin-bottom: 10px; text-indent: -12px; padding-left: 12px; }
+.ctTableCont__txt{color: var(--clr_black_ex); margin-left: 12px;}
+/* --------------------------- */
+
+/* -------------------- 페이지 별도 적용 -------------------- */
+/* 대학 맞춤교육 신청 */
+#a_number.ctTableRow__input{flex: unset;}
+
+/* 기관소개 */
+.newsSec .ctTable-tp1.ctTable__topHead .ctTableRow:first-child .ctTableRow__td{border-top: var(--mix_brdr_btrDkr);}
+
+/* FAQ */
+.faqSec .ctTable-tp1.ctTable__topHead--col4{
+  grid-template-columns:
+  minmax(auto, auto) minmax(auto, 185px) minmax(auto, auto) minmax(180px, 1fr);
+}
+.faqSec .ctTableRow__txt--mark-blue{margin-right: 0; font-weight: 500;}
+.faqSec .ctTableRow__txt--toggle{display: flex; justify-content: space-between; align-items: center;}
+.faqSec .ctTableRow__txt--img{width: 9px; transform: rotate(90deg); margin-right: 30px; transition: transform .3s ease;}
+.faqSec .ctTableRow__txt--toggle.on{display: flex; justify-content: space-between; align-items: center;}
+.faqSec .ctTableRow__txt--toggle.on .ctTableRow__txt--img{transform: rotate(-90deg);}
+.faqSec .ctTableRow__td--answer{display: block; width: 100vw;}
+/* --------------------------- */
+
+
+@media (max-width: 767px) {
+  /* ----- 페이지 별도 설정 type1 (top 헤드) ----- */
+  /* 공지사항, 동영상 강의, 기관소개 */
+  .noticeSec .ctTable-tp1.ctTable__topHead--col3,
+  .vidCourseViwSec .ctTable-tp1.ctTable__topHead--col3,
+  .newsSec .ctTable-tp1.ctTable__topHead--col3{
+    grid-template-columns:
+    minmax(auto, auto) minmax(115px, 1fr) minmax(auto, auto);
+  }
+
+  /* 방특 사전예약 */
+  .vacaCrsSec .ctTable-tp1.ctTable__topHead--col3{
+    grid-template-columns:
+    minmax(70px, 75px) minmax(140px, 1fr) minmax(auto, auto);
+  }
+
+  /* 일반 후기, 취업후기, 1:1 문의 */
+  .crsRvwSec--stu .ctTable-tp1.ctTable__topHead--col5,
+  .jobReviewSec .ctTable-tp1.ctTable__topHead--col5,
+  .qnaSec .ctTable-tp1.ctTable__topHead--col5 {
+    grid-template-columns:
+    minmax(auto, auto) minmax(auto, auto) minmax(180px, 1fr) minmax(auto, auto) minmax(auto, auto);
+  }
+  /* 지점 행사, 공지사항 */
+  .campEventSec .ctTable-tp1.ctTable__topHead--col4,
+  .noticeSec .ctTable-tp1.ctTable__topHead--col4 {
+    grid-template-columns:
+    minmax(auto, auto) minmax(auto, auto) minmax(180px, 1fr) minmax(auto, auto);
+  }
+
+  /* 관리자 등록 설문조사 */
+  .customSurvSec .ctTable-tp1.ctTable__topHead--col5 {
+    grid-template-columns:
+    minmax(auto, auto) minmax(auto, auto) minmax(180px, 1fr) minmax(auto, auto) minmax(auto, auto);
+  }
+
+
+  /* --------------------------- */
+
+  /* ----- 페이지 별도 설정 type2 (top 헤드) ----- */
+  /* 공지사항, 동영상 강의, 기관소개 */
+  /* .noticeSec .ctTable-tp2.ctTable__topHead--col3{
+    grid-template-columns:
+    minmax(60px, 10%) minmax(115px, 1fr) minmax(105px, 12%)
+  } */
+
+  /* 1:1 문의 */
+  /* .qnaSec .ctTable-tp2.ctTable__topHead--col5 {
+    grid-template-columns:
+    minmax(75px, 10%) minmax(95px, 12%) minmax(250px, 1fr) minmax(95px, 12%) minmax(75px, 10%);
+  } */
+
+  /* 지점 행사 */
+  /* .campEventSec .ctTable-tp2.ctTable__topHead--col4 {
+    grid-template-columns:
+    minmax(65px, 10%) minmax(110px, 12%) minmax(250px, 1fr) minmax(110px, 12%);
+  } */
+
+  /* 관리자 등록 설문조사 */
+  /* .customSurvSec .ctTable-tp2.ctTable__topHead--col5 {
+    grid-template-columns:
+    minmax(65px, 10%) minmax(110px, 12%) minmax(250px, 1fr) minmax(110px, 12%) minmax(200px, 12%);
+  } */
+
+
+  /* 일반 후기 */
+  /* .crsRvwSec--stu .ctTable-tp2.ctTable__topHead--col7{
+    grid-template-columns: 
+    minmax(65px, 6%) minmax(85px, 8%) minmax(65px, 6%) minmax(250px, 1fr) minmax(65px, 6%) minmax(145px, 8%) minmax(90px, 5%)
+  } */
+
+
+  /* 수강생 만족도 설문조사 */
+  /* .stuSatSurvSec .ctTable-tp2.ctTable__topHead--col2{
+    grid-template-columns:
+    minmax(65px, 10%) minmax(110px, 12%)
+  } */
+  /* ---------------------------- */
+
+  /* ----- 테이블 개별 구조 (left 헤드) ----- */
+  /* 채용정보 등록 */
+  .recruitmentWrtSec .ctTable__topHead--col4 {
+    grid-template-columns:
+    minmax(55px, 6%) minmax(115px, 1fr) minmax(85px, 12%) minmax(65px, 12%);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* ----- 페이지 별도 설정 type1 (top 헤드) ----- */
+  /* 공지사항, 동영상 강의, 기관소개, 방특 사전예약 */
+  .noticeSec .ctTable-tp1.ctTable__topHead--col3,
+  .vidCourseViwSec .ctTable-tp1.ctTable__topHead--col3,
+  .newsSec .ctTable-tp1.ctTable__topHead--col3,
+  .vacaCrsSec .ctTable-tp1.ctTable__topHead--col3{
+    grid-template-columns:
+    minmax(auto, auto) minmax(115px, 1fr) minmax(auto, auto);
+  }
+
+  /* 일반 후기, 취업후기, 1:1 문의 */
+  .crsRvwSec--stu .ctTable-tp1.ctTable__topHead--col5,
+  .jobReviewSec .ctTable-tp1.ctTable__topHead--col5,
+  .qnaSec .ctTable-tp1.ctTable__topHead--col5 {
+    grid-template-columns:
+    minmax(auto, auto) minmax(auto, auto) minmax(280px, 1fr) minmax(auto, auto) minmax(auto, auto);
+  }
+  
+  /* 지점 행사, 공지사항 */
+  .campEventSec .ctTable-tp1.ctTable__topHead--col4,
+  .noticeSec .ctTable-tp1.ctTable__topHead--col4 {
+    grid-template-columns:
+    minmax(auto, auto) minmax(auto, auto) minmax(350px, 1fr) minmax(auto, auto);
+  }
+
+  
+  /* 관리자 등록 설문조사 */
+  .customSurvSec .ctTable-tp1.ctTable__topHead--col5 {
+    grid-template-columns:
+    minmax(auto, auto) minmax(auto, auto) minmax(350px, 1fr) minmax(auto, auto) minmax(auto, auto);
+  }
+
+
+  /* ---------------------------- */
+
+  /* ----- 페이지 별도 설정 type2 (top 헤드) ----- */
+
+  /* 공지사항, 동영상 강의, 기관소개 */
+  /* .noticeSec .ctTable-tp2.ctTable__topHead--col3{
+    grid-template-columns:
+    minmax(80px, 12%) minmax(115px, 1fr) minmax(120px, 12%);
+  } */
+
+  /* 1:1 문의 */
+  /* .qnaSec .ctTable-tp2.ctTable__topHead--col5 {
+    grid-template-columns:
+    minmax(85px, 10%) minmax(95px, 12%) minmax(350px, 1fr) minmax(105px, 12%) minmax(85px, 10%);
+  } */
+
+  /* 지점 행사 */
+  /* .campEventSec .ctTable-tp2.ctTable__topHead--col4 {
+    grid-template-columns:
+    minmax(85px, 10%) minmax(110px, 12%) minmax(350px, 1fr) minmax(120px, 12%);
+  } */
+
+  /* 관리자 등록 설문조사 */
+  /* .customSurvSec .ctTable-tp2.ctTable__topHead--col5 {
+    grid-template-columns:
+    minmax(85px, 10%) minmax(110px, 12%) minmax(350px, 1fr) minmax(110px, 12%) minmax(210px, 12%);
+  } */
+
+  /* 일반 후기 */
+  /* .crsRvwSec--stu .ctTable-tp2.ctTable__topHead--col7{
+    grid-template-columns: 
+    minmax(65px, 5%) minmax(95px, 7%) minmax(65px, 7%) minmax(350px, 1fr) minmax(65px, 8%) minmax(170px, 8%) minmax(110px, 5%)
+  } */
+
+  /* 수강생 만족도 설문조사 */
+  /* .stuSatSurvSec .ctTable-tp2.ctTable__topHead--col2{
+    grid-template-columns:
+    minmax(65px, 10%) minmax(110px, 12%)
+  } */
+  /* ---------------------------- */
+
+  /* ----- 테이블 개별 구조 (left 헤드) ----- */
+  /* 채용정보 등록 */
+  .recruitmentWrtSec .ctTable__topHead--col4 {
+    grid-template-columns:
+    minmax(80px, 10%) minmax(350px, 1fr) minmax(110px, 12%) minmax(80px, 12%);
+  }
+}
+
+@media (min-width: 1024px) {
+  /* ----- 페이지 별도 설정 type1 (top 헤드) ----- */
+  /* 공지사항, 동영상 강의, 기관소개, 방특 사전예약 */
+  .noticeSec .ctTable-tp1.ctTable__topHead--col3,
+  .vidCourseViwSec .ctTable-tp1.ctTable__topHead--col3,
+  .newsSec .ctTable-tp1.ctTable__topHead--col3,
+  .vacaCrsSec .ctTable-tp1.ctTable__topHead--col3{
+    grid-template-columns:
+    minmax(auto, auto) minmax(115px, 1fr) minmax(auto, auto);
+  }
+
+  /* 일반 후기, 취업후기, 1:1 문의 */
+  .crsRvwSec--stu .ctTable-tp1.ctTable__topHead--col5,
+  .jobReviewSec .ctTable-tp1.ctTable__topHead--col5,
+  .qnaSec .ctTable-tp1.ctTable__topHead--col5 {
+    grid-template-columns:
+    minmax(auto, auto) minmax(auto, auto) minmax(350px, 1fr) minmax(auto, auto) minmax(auto, auto);
+  }
+
+  /* 지점 행사, 공지사항 */
+  .campEventSec .ctTable-tp1.ctTable__topHead--col4,
+  .noticeSec .ctTable-tp1.ctTable__topHead--col4 {
+    grid-template-columns:
+    minmax(auto, auto) minmax(auto, auto) minmax(350px, 1fr) minmax(auto, auto);
+  }
+
+  /* 관리자 등록 설문조사 */
+  .customSurvSec .ctTable-tp1.ctTable__topHead--col5 {
+    grid-template-columns:
+    minmax(auto, auto) minmax(auto, auto) minmax(350px, 1fr) minmax(auto, auto) minmax(auto, auto);
+  }
+
+
+  /* ---------------------------- */
+
+  /* ----- 페이지 별도 설정 type2 (top 헤드) ----- */
+  /* 공지사항, 동영상 강의, 기관소개 */
+  /* .noticeSec .ctTable-tp2.ctTable__topHead--col3{
+    grid-template-columns:
+    minmax(80px, 10%) minmax(115px, 1fr) minmax(120px, 15%);
+  } */
+
+  /* 1:1 문의 */
+  /* .qnaSec .ctTable-tp2.ctTable__topHead--col5 {
+    grid-template-columns:
+    minmax(95px, 10%) minmax(95px, 12%) minmax(350px, 1fr) minmax(95px, 12%) minmax(95px, 10%);
+  } */
+
+  /* 지점 행사 */
+  /* .campEventSec .ctTable-tp2.ctTable__topHead--col4 {
+    grid-template-columns:
+    minmax(95px, 10%) minmax(120px, 12%) minmax(350px, 1fr) minmax(120px, 12%);
+  } */
+
+  /* 관리자 등록 설문조사 */
+  /* .customSurvSec .ctTable-tp2.ctTable__topHead--col5 {
+    grid-template-columns:
+    minmax(80px, 10%) minmax(120px, 12%) minmax(350px, 1fr) minmax(120px, 12%) minmax(240px, 12%);
+  } */
+
+  /* 일반 후기 */
+  /* .crsRvwSec--stu .ctTable-tp2.ctTable__topHead--col7{
+    grid-template-columns: 
+    minmax(70px, 6%) minmax(105px, 8%) minmax(70px, 6%) minmax(350px, 1fr) minmax(70px, 8%) minmax(175px, 8%) minmax(110px, 7%);
+  } */
+  /* 수강생 만족도 설문조사 */
+  /* .stuSatSurvSec .ctTable-tp2.ctTable__topHead--col2{
+    grid-template-columns:
+    minmax(65px, 10%) minmax(110px, 12%)
+  } */
+  /* ---------------------------- */
+
+  /* ----- 테이블 개별 구조 (left 헤드) ----- */
+  /* 채용정보 등록 */
+  .recruitmentWrtSec .ctTable__topHead--col4 {
+    grid-template-columns:
+    minmax(85px, 9%) minmax(350px, 1fr) minmax(120px, 12%) minmax(90px, 12%);
+  }
+}
+
+
+
+@media (min-width: 540px) {
+  /* ----- 페이지 별도 설정 type2 ----- */
+  /* 회원가입, 회원정보 */
+  .ctTable-tp2 label:has(#m_year){max-width: 90px;}
+  .ctTable-tp2 label:has(#m_month),
+  .ctTable-tp2 label:has(#m_day){max-width: 70px;}
+  .ctTable-tp2 label:has(#m_year) input,
+  .ctTable-tp2 label:has(#m_month) input,
+  .ctTable-tp2 label:has(#m_day) input{width: calc(100% - 20px);}
+}
+
+
+@media (max-width: 767px) {
+  /* ----- 테이블 공통 클래스 ----- */
+  .ctTable input[type="text"],
+  .ctTable input[type="password"],
+  .ctTable input[type="email"],
+  .ctTable input[type="tel"]{width: 100%; flex: 1;}
+
+  
+
+  /* .ctTableRow__th{font-size:14px; line-height: 19px;} */
+  .ctTableRow__th .mustFill{position: unset;}
+
+  .ctTableRow__td:has(.msgType){position: relative;}
+  .ctTableRow__td .msgType,
+  .ctTableRow__td .msgType .msgType_invalid,
+  .ctTableRow__td .msgType .msgType_success{margin-left: auto; text-align: right; word-break: keep-all;}
+
+  .ctTableRow__td:has(.msgType),
+  .ctTableRow__td:has(.ctTable__subTxt){flex-direction: column; align-items: flex-start; row-gap: 10px;}
+  .ctTableRow__td:has(.msgType) input,
+  .ctTableRow__td:has(.ctTable__subTxt) input{flex: unset;}
+
+  .ctTableRow__td--flex{flex-direction: column; align-items: flex-start; }
+  
+
+  /* .ctTableRow__txt{font-size: 14px; line-height:19px; flex: 1;} */
+  .ctTable__subTxt{font-size: 11px; line-height: 14px;}
+
+  .ctTable__consent .agrChk__box{font-size: 14px;}
+  /* ---------------------------- */
+
+  /* ----- 테이블 공통 클래스 type1 ----- */
+  .ctTable-tp1 .ctTableRow__th{font-size:13px; line-height: 16px;}
+  .ctTable-tp1 .ctTableRow__td,
+  .ctTable-tp1 .ctTableRow__input,
+  .ctTable-tp1 .ctTableRow__txt{font-size: 13px; line-height:16px;}
+  .ctTable-tp1 .ctTableRow__txt--mark-blue{margin-right: 5px;}
+  /* ---------------------------- */
+  
+  /* ----- 테이블 공통 클래스 type2 ----- */
+  .ctTable-tp2 .ctTableRow__th,
+  .ctTable-tp2 .ctTableRow__td{font-size:13px; line-height: 19px;}
+  .ctTable-tp2 .ctTableRow__txt{font-size: 13px; line-height:19px; flex: 1;}
+  .ctTable-tp2 .ctTableRow__td .comBtn-tp3-4{padding: 0 12px; height: 32px; line-height: 32px; font-size: 12px;}
+  /* ---------------------------- */
+  
+  /* ----- 테이블 개별 구조 (top 헤드) ----- */
+  .ctTable__topHead {padding-bottom: 5px;}
+  /* ---------------------------- */
+  
+  /* ----- 테이블 개별 구조 type1 (top 헤드) ----- */
+  .ctTable-tp1{margin-top: 12px;}
+  .ctTable-tp1.ctTable__topHead .ctTableRow__th{padding-bottom: 12px;}
+  .ctTable-tp1.ctTable__topHead .ctTableRow__td{padding-top: 20px; padding-bottom: 20px;}
+  .ctTable-tp1.ctTable__topHead .ctTableRow__th,
+  .ctTable-tp1.ctTable__topHead .ctTableRow__td{padding-right: 12px;}
+  /* ---------------------------- */
+
+  /* ----- 테이블 개별 구조 type2 (top 헤드) ----- */
+  .ctTable-tp2.ctTable__topHead .ctTableRow > div {min-height:55px;}
+  .ctTable-tp2.ctTable__topHead .ctTableRow__th,
+  .ctTable-tp2.ctTable__topHead .ctTableRow__td{padding-right: 5px; padding-left: 5px;}
+  .ctTable-tp2.ctTable__topHead .ctTableRow__th:first-child,
+  .ctTable-tp2.ctTable__topHead .ctTableRow__td:first-child{padding-left: 10px;}
+  .ctTable-tp2.ctTable__topHead .ctTableRow__th:last-child,
+  .ctTable-tp2.ctTable__topHead .ctTableRow__td:last-child{padding-right: 10px;}
+
+  .ctTable-tp2.ctTable__topHead .ctTableRow:first-child .ctTableRow__th:first-child{border-radius: 8px 0 0 0;}
+  .ctTable-tp2.ctTable__topHead .ctTableRow:first-child .ctTableRow__th:last-child{border-radius: 0 8px 0 0;}
+  .ctTable-tp2.ctTable__topHead .ctTableRow:last-child .ctTableRow__td:first-child{border-radius: 0 0 0 8px;}
+  .ctTable-tp2.ctTable__topHead .ctTableRow:last-child .ctTableRow__td:last-child{border-radius: 0 0 8px 0;}
+
+  .ctTable-tp2.ctTable__topHead .ctTableRow:last-child:has(.ctTableRow__td:only-child) .ctTableRow__td{border-radius: 0 0 8px 8px;}
+
+
+  /* ----- 페이지 별도 설정 type2 ----- */
+  /* 회원가입, 회원정보 */
+  .ctTable-tp2 .ctTableRow__td:has(>.gap5 #m_year){gap: 8px;}
+  .ctTable-tp2 label:has(#m_year){max-width: 80px;}
+  .ctTable-tp2 label:has(#m_month),
+  .ctTable-tp2 label:has(#m_day){max-width: 60px;}
+  .ctTable-tp2 label:has(#m_year) input,
+  .ctTable-tp2 label:has(#m_month) input,
+  .ctTable-tp2 label:has(#m_day) input{width: calc(100% - 17px);}
+  /* ---------------------------- */
+
+
+  /* ----- 테이블 개별 구조 (left 헤드) ----- */
+  .ctTable__leftHead .ctTableRow{min-height: 55px;}
+  .ctTable__leftHead .ctTableRow__th{width: 25%; padding: 10px 2.5%;}
+  .ctTable__leftHead .ctTableRow__td{padding: 10px 10px; min-height: 55px;}
+
+  /* 조회수 */
+  .ctTable__leftHead .viewsNum{font-size: 12px;}
+
+  /* ----- 테이블 개별 구조 col2 (left 헤드) ----- */
+  .ctTable__leftHead--col2 .ctTableRow:only-child .ctTableRow__th{border-radius: 8px 0 0 8px !important;}
+  .ctTable__leftHead--col2 .ctTableRow:only-child .ctTableRow__td{border-radius: 0 8px 8px 0 !important;}
+
+  .ctTable__leftHead--col2 .ctTableRow:first-child .ctTableRow__th{border-radius: 8px 0 0 0;}
+  .ctTable__leftHead--col2 .ctTableRow:first-child .ctTableRow__td{border-radius: 0 8px 0 0;}
+  .ctTable__leftHead--col2 .ctTableRow:last-child .ctTableRow__th{border-radius: 0 0 0 8px;}
+  .ctTable__leftHead--col2 .ctTableRow:last-child .ctTableRow__td{border-radius: 0 0 8px 0;}
+
+  /* ----- 테이블 개별 구조 col4 (left 헤드) ----- */
+  .ctTable__leftHead--col4 .ctTableRowWrap{grid-template-columns: repeat(1, 1fr);}
+  .ctTable__leftHead--col4 .ctTableRowWrap .ctTableRow__th{width: 22%;}
+  .ctTable__leftHead.ctTable__leftHead--col4 .ctTableRow__th{width: 22%;}
+  /* .ctTable__leftHead--col4 .ctTableRow__th{width: 20%;} */
+  /* .ctTable__leftHead--col4 .ctTableRowWrap .ctTableRow__th{width: 25%;} */
+  .ctTable__leftHead--col4 .ctTableRowWrap .ctTableRow__td{border-bottom: none;}
+
+  .ctTable__leftHead--col4 .ctTableRow:only-child > :nth-child(1) {border-radius: 8px 0 0 8px !important;}
+  .ctTable__leftHead--col4 .ctTableRow:only-child > :nth-child(2) {border-radius: 0 8px 8px 0 !important;}
+
+  .ctTable__leftHead--col4 .ctTableRowWrap:only-child > :nth-child(1) .ctTableRow__th {border-radius: 8px 0 0 0 !important;}
+  .ctTable__leftHead--col4 .ctTableRowWrap:only-child > :nth-child(1) .ctTableRow__td {border-radius: 0 8px 0 0 !important; border-bottom:unset;}
+  .ctTable__leftHead--col4 .ctTableRowWrap:only-child > :nth-child(2) .ctTableRow__th {border-radius: 0 0 0 8px !important;}
+  .ctTable__leftHead--col4 .ctTableRowWrap:only-child > :nth-child(2) .ctTableRow__td {border-radius: 0 0 8px 0 !important;}
+
+  .ctTable__leftHead--col4 .ctTableRowWrap:first-child .ctTableRow:first-child .ctTableRow__th {border-radius: 8px 0 0 0;}
+  .ctTable__leftHead--col4 .ctTableRowWrap:first-child .ctTableRow:first-child .ctTableRow__td {border-radius: 0 8px 0 0;}
+  .ctTable__leftHead--col4 .ctTableRowWrap:first-child .ctTableRow:last-child .ctTableRow__td {border-radius: unset;}
+
+  .ctTable__leftHead--col4 .ctTableRowWrap:last-child .ctTableRow:first-child .ctTableRow__th{border-radius: unset;}
+  .ctTable__leftHead--col4 .ctTableRowWrap:last-child .ctTableRow:last-child .ctTableRow__th {border-radius: 0 0 0 8px;}
+  .ctTable__leftHead--col4 .ctTableRowWrap:last-child .ctTableRow:last-child .ctTableRow__td {border-radius: 0 0 8px 0;}
+
+  .ctTable__leftHead--col4:not(.ctTableRowWrap) > .ctTableRow:first-child:has(:nth-child(2):last-child) > :nth-child(1) {border-radius: 8px 0 0 0;}
+  .ctTable__leftHead--col4:not(.ctTableRowWrap) > .ctTableRow:first-child:has(> :nth-child(2):last-child) > :nth-child(2) { border-radius: 0 8px 0 0;}
+  .ctTable__leftHead--col4:not(.ctTableRowWrap) > .ctTableRow:last-child:has(:nth-child(2):last-child) > :nth-child(1) {border-radius: 0 0 0 8px;}
+  .ctTable__leftHead--col4:not(.ctTableRowWrap) > .ctTableRow:last-child:has(> :nth-child(2):last-child:nth-child(2)) > :nth-child(2) {border-radius: 0 0 8px 0;}
+  /* --------------------------- */
+
+  /* 테이블 하단에 포함된 텍스트 */
+  .ctTableCont__tit{font-size: 14px; line-height: 21px;}
+  .ctTableCont__txt{font-size: 14px; line-height: 21px;}
+  /* --------------------------- */
+
+  /* 이용약관 */
+  .ctTable__consent{font-size: 14px; line-height: 19px;}
+  .ctTable__consent--agrChk{margin-top: 15px;}
+  .ctTable__consent div{margin-bottom: 4px;}
+  /* --------------------------- */
+
+  /* 추가 테스트 영역 */
+  .ctTableExtCont{padding: 12px; margin-top: 80px;}
+  .ctTableExtCont__tit{font-size: 14px;}
+  .ctTableExtCont__tit span{font-size: 16px;}
+  /* --------------------------- */
+
+  /* -- 페이지 별도 적용 -- */
+  /* 프랜차이즈 신청 */
+  .frcApplySec .application{padding: 0 10px; gap: 6px;}
+  .frcApplySec .application span{width: 12px; height: 12px;}
+}
+
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* ----- 테이블 공통 클래스 ----- */
+  .ctTable input[type="text"],
+  .ctTable input[type="password"],
+  .ctTable input[type="email"],
+  .ctTable input[type="tel"]{width: 240px;}
+
+  /* .ctTableRow__th{font-size: 15px; line-height: 21px;} */
+
+  
+  
+  /* .ctTableRow__txt{font-size: 15px; line-height: 21px;} */
+  .ctTable__subTxt{font-size: 13px; line-height: 16px;}
+  /* --------------------------- */
+  
+  /* ----- 테이블 공통 클래스 type1 ----- */
+  .ctTable-tp1 .ctTableRow__th,
+  .ctTable-tp1 .ctTableRow__td,
+  .ctTable-tp1 .ctTableRow__input,
+  .ctTable-tp1 .ctTableRow__txt{font-size: 14px; line-height:19px;}
+  /* --------------------------- */
+  
+  /* ----- 테이블 공통 클래스 type2 ----- */
+  .ctTable-tp2 .ctTableRow__th,
+  .ctTable-tp2 .ctTableRow__td,
+  .ctTable-tp2 .ctTableRow__txt{font-size: 14px; line-height: 21px;}
+  .ctTable-tp2 .ctTableRow__td--grid label{width: 140px;}
+  .ctTable-tp2 .ctTableRow__td .comBtn-tp3-4{
+    height: 34px; line-height: 34px; padding: 0 12px; font-size: 13px;
+  }
+  /* --------------------------- */
+
+  /* ----- 테이블 개별 구조 type1 (top 헤드) ----- */
+  .ctTable-tp1{margin-top: 20px;}
+  .ctTable-tp1.ctTable__topHead .ctTableRow__th{padding-bottom: 15px;}
+  .ctTable-tp1.ctTable__topHead .ctTableRow__td{padding-top: 24px; padding-bottom: 24px;}
+  .ctTable-tp1.ctTable__topHead .ctTableRow__th,
+  .ctTable-tp1.ctTable__topHead .ctTableRow__td{padding-right: 25px;}
+  /* ---------------------------- */
+
+  /* ----- 테이블 개별 구조 type2 (top 헤드) ----- */
+  .ctTable-tp2.ctTable__topHead .ctTableRow > div {min-height:65px;}
+  .ctTable-tp2.ctTable__topHead .ctTableRow__th,
+  .ctTable-tp2.ctTable__topHead .ctTableRow__td{padding-right: 8px; padding-left: 8px;}
+  .ctTable-tp2.ctTable__topHead .ctTableRow__th:first-child,
+  .ctTable-tp2.ctTable__topHead .ctTableRow__td:first-child{padding-left: 12px;}
+  .ctTable-tp2.ctTable__topHead .ctTableRow__th:last-child,
+  .ctTable-tp2.ctTable__topHead .ctTableRow__td:last-child{padding-right: 12px;}
+  
+
+
+  /* .ctTable-tp2.ctTable__topHead .ctTableRow--camp{min-width: 120px !important;}
+  .ctTable-tp2.ctTable__topHead .ctTableRow--date{min-width: 120px !important;}
+  .ctTable-tp2.ctTable__topHead .ctTableRow--name{min-width: 80px !important;} */
+  /* --------------------------- */
+
+  /* ----- 테이블 개별 구조 (left 헤드) ----- */
+  .ctTable__leftHead .ctTableRow{min-height: 65px;}
+  .ctTable__leftHead .ctTableRow__th{padding: 10px 3.5%;}
+  .ctTable__leftHead .ctTableRow__td{padding: 12px 15px; min-height: 65px;}
+  /* --------------------------- */
+
+  /* 테이블 하단에 포함된 텍스트 */
+  .ctTableCont {row-gap: 25px;}
+  .ctTableCont__tit{font-size: 15px; line-height: 23px;}
+  .ctTableCont__txt{font-size: 14px; line-height: 21px;}
+  /* --------------------------- */
+
+  /* 이용약관 */
+  .ctTable__consent{font-size: 15px; line-height: 21px;}
+  /* --------------------------- */
+
+  /* 추가 테스트 영역 */
+  .ctTableExtCont{padding: 15px;}
+  .ctTableExtCont__tit{font-size: 15px;}
+  .ctTableExtCont__tit span{font-size: 17px;}
+
+  /* -- 페이지 별도 적용 -- */
+  /* 프랜차이즈 신청 */
+  /* .frcApplySec .application{gap: 6px;}
+  .frcApplySec .application span{width: 12px; height: 12px;} */
+}
+
+
+@media all and (min-width:1024px){
+  /* ----- 테이블 공통 클래스 ----- */
+  .ctTable input[type="text"],
+  .ctTable input[type="password"],
+  .ctTable input[type="email"],
+  .ctTable input[type="tel"]{width: 300px;}
+
+
+
+  /* .ctTableRow__th{font-size: 16px; line-height: 24px;} */
+  /* .ctTableRow__td--grid label{width: 150px;} */
+
+
+  .ctTable__subTxt{font-size: 14px; line-height: 18px;}
+  /* --------------------------- */
+  
+  /* ----- 테이블 공통 클래스 type1 ----- */
+  .ctTable-tp1 .ctTableRow__th,
+  .ctTable-tp1 .ctTableRow__td,
+  .ctTable-tp1 .ctTableRow__input,
+  .ctTable-tp1 .ctTableRow__txt{font-size: 16px; line-height: 19px;}
+  /* --------------------------- */
+
+
+  /* ----- 테이블 공통 클래스 type2 ----- */
+  .ctTable-tp2 .ctTableRow__th,
+  .ctTable-tp2 .ctTableRow__td,
+  .ctTable-tp2 .ctTableRow__input,
+  .ctTable-tp2 .ctTableRow__txt{font-size: 16px; line-height: 24px;}
+  .ctTable-tp2 .ctTableRow__td--grid label{width: 150px;}
+  /* --------------------------- */
+  
+  
+  /* ----- 테이블 개별 구조 type1 (top 헤드) ----- */
+  .ctTable-tp1{margin-top: 30px;}
+  .ctTable-tp1.ctTable__topHead .ctTableRow__th{padding-bottom: 20px;}
+  .ctTable-tp1.ctTable__topHead .ctTableRow__td{padding-top: 26px; padding-bottom: 26px;}
+  .ctTable-tp1.ctTable__topHead .ctTableRow__th,
+  .ctTable-tp1.ctTable__topHead .ctTableRow__td{padding-right: 40px;}
+  /* --------------------------- */
+  
+  /* ----- 테이블 개별 구조 type2 (top 헤드) ----- */
+  .ctTable-tp2.ctTable__topHead .ctTableRow > div {min-height:70px;}
+  .ctTable-tp2.ctTable__topHead .ctTableRow__th,
+  .ctTable-tp2.ctTable__topHead .ctTableRow__td{padding-right: 10px; padding-left: 10px;}
+  .ctTable-tp2.ctTable__topHead .ctTableRow__th:first-child,
+  .ctTable-tp2.ctTable__topHead .ctTableRow__td:first-child{padding-left: 15px;}
+  .ctTable-tp2.ctTable__topHead .ctTableRow__th:last-child,
+  .ctTable-tp2.ctTable__topHead .ctTableRow__td:last-child{padding-right: 15px;}
+
+  /* .ctTable-tp2.ctTable__topHead .ctTableRow--date{min-width: 130px !important;} */
+
+  /* --------------------------- */
+  
+  /* ----- 페이지 별도 설정 type2 ----- */
+  /* 회원가입, 회원정보 */
+  .ctTable-tp2 label:has(#m_year){max-width: 100px;}
+  .ctTable-tp2 label:has(#m_month),
+  .ctTable-tp2 label:has(#m_day){max-width: 80px;}
+  /* --------------------------- */
+
+
+  /* ----- 테이블 개별 구조 (left 헤드) ----- */
+  .ctTable__leftHead .ctTableRow{min-height: 70px;}
+  .ctTable__leftHead .ctTableRow__th{padding: 12px 25px;}
+  .ctTable__leftHead .ctTableRow__td{padding: 14px 18px; min-height: 70px;}
+
+  /* --------------------------- */
+
+  /* 테이블 하단에 포함된 텍스트 */
+  .ctTableCont__tit{font-size: 16px; line-height: 24px;}
+  .ctTableCont__txt{font-size: 15px; line-height:23px;}
+  /* --------------------------- */
+
+  /* 이용약관 */
+  .ctTable__consent{font-size: 15px; line-height: 23px;}
+  .ctTable__consent input + label{margin-top: 1px;}
+  /* --------------------------- */
+
+  /* 추가 테스트 영역 */
+  .ctTableExtCont{padding: 18px;}
+  .ctTableExtCont__tit{font-size: 16px;}
+  .ctTableExtCont__tit span{font-size: 18px;}
+  .ctTableExtCont__txt{font-size:15px; line-height: 22px;}
+}

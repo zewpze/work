@@ -1,0 +1,28 @@
+<?php
+include("../common.lib_.php");
+?>
+<?php include($g5_path['path'] . '/config/agree.php');?>
+<?php include('../inc/_top_kdp.php') ?>
+<?php include('./_inc/header.php');?>
+
+<div class="subpage_banner">
+	<div class="wrap mapwrap">
+		<h1>이용약관</h1>
+		<p>
+			KDP 이용약관 입니다.
+		</p>
+	</div>
+</div>
+<div id="section">
+	<div class="sub_banner">
+		<!-- <?php include('../inc/sub_banner_custom.php') ?> -->
+		<h3>이용약관</h3>
+	</div><!-- class="sub_banner" -->
+
+	<div class="sub_content">
+		<div class="article_box">
+			<?=nl2br(htmlchars($AGREE['agreement']));?>
+		</div>
+	</div><!-- class="sub_content" -->
+</div><!-- id="section" -->
+<?php include('./_inc/footer.php');?>

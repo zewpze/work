@@ -1,0 +1,189 @@
+/*  개강안내 css */
+
+
+
+/* 상단 필터 */
+.monthCrsSec__panelGrp{
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; flex-direction: row; row-gap: 35px;
+  background-color: #F7F9FE; border: var(--mix_brdr_btrDkr); border-radius: 9px;
+  margin-bottom: 25px; 
+}
+.monthCrsSec__panelMth{
+  display: flex; align-items: center; gap: 61px;
+  width: 100%; max-width: fit-content;
+}
+.monthCrsSec__mthTxt{display: none; font-weight: 500; color: var(--clr_blue_mn); position: relative; white-space: nowrap;}
+.monthCrsSec__mthTxt::after{
+  content: none;
+  width: 1px; background-color: #d9d9d9;
+  position: absolute; top: 50%; transform: translateY(-50%);
+}
+
+
+.monthCrsSec__mth{
+  border-radius: 30px;
+  display: flex; align-items: center; justify-content: center; 
+  font-weight: 500; color: var(--clr_black_mid); white-space: nowrap;
+}
+.monthCrsSec__mth--selected{color: #fff; background-color: var(--clr_blue_mn);}
+.monthCrsSec__panelSel{
+  display: flex; align-items: center; gap: 8px;
+}
+.monthCrsSec__panelSel .selBox-tp1 .liSel__btn{min-width: 120px;}
+
+.monthCrsSec .comTab03{gap: 8px;}
+.monthCrsSec .comTab03Scroll.mnuScrollWrap:has(.mnuScroll){padding-right: 35px;}
+.monthCrsSec .comTab03Wrap .comTabScrollWrap:has(.mnuScroll)::before{background-image: linear-gradient(90deg, transparent, #F7F9FE 50%);}
+.monthCrsSec .comTabScrollWrap{width: 100%;}
+.monthCrsSec .comTab03Wrap{background-color: transparent !important; padding: unset !important; border-radius: unset !important;}
+/* .monthCrsSec__panelSel .selBox-tp1 .liSel__btn{min-width: 132px;} */
+/* ----------------------------------------------------------- */
+
+
+
+/* 개강일정 과정 리스트 */
+.monthCrsSec__lst{
+  display: grid; grid-template-columns: repeat(1, 1fr);
+  /* display: flex; justify-content: center; flex-wrap: wrap; */
+  column-gap: 20px; row-gap: 20px;
+}
+.monthCrsSec__item{
+  max-width: 300px; position: relative; overflow: hidden;
+  border-radius: 9px; background-color: var(--clr_smWhite);
+  display: flex; align-items: center; flex-direction: column;
+  margin: 0 auto;
+}
+.monthCrsSec__thumb{position: relative; border-radius: 9px;}
+.ratioBox.monthCrsSec__thumb{--ratio: var(--ratio_course);}
+.monthCrsSec__status{
+  font-weight: 500; color: #fff; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  position:absolute; top: 8px; left: 8px;
+  padding:4px 10px;
+}
+.monthCrsSec__status--red{background-color: #F24C3D;}
+.monthCrsSec__status--bk{background-color:var(--clr_black_mid);}
+.monthCrsSec__date{font-weight: 700; color: var(--clr_black_mid); margin-bottom: 12px;}
+.monthCrsSec__crsN{
+  font-weight: 500; color: var(--clr_black_mid);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;/*  라인수 */
+  -webkit-box-orient: vertical;
+  word-wrap:break-word;
+}
+.monthCrsSec__infoGrp{display: flex; align-items: center; gap: 6px; flex-wrap: wrap;}
+.monthCrsSec__info{
+  font-weight: 500; color: var(--clr_black_mid); white-space: nowrap;
+  border-radius: 15px; background-color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 4px 9px;
+}
+.monthCrsSec__info span{font-weight: 700;}
+
+/* 숨겨진 버튼 */
+.monthCrsSec__item:hover .monthCrsSec__btnGrp,
+.monthCrsSec__item.show-hidden .monthCrsSec__btnGrp{opacity: 1;}
+/* .monthCrsSec__btnGrp{
+  background-color:rgba(0 0 0 / 65%);
+  position:absolute; top:0; left:0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  display: flex; align-items:center; justify-content:center; gap:15px; 
+  color:#fff; opacity: 0;
+} */
+
+
+
+@media (min-width: 580px) {
+  /* 개강일정 과정 리스트 */
+  .monthCrsSec__item{flex-direction: row; flex: 1; min-width: 100%; max-width: unset;}
+  .ratioBox.monthCrsSec__thumb{ max-width: 210.45px; max-height: 138px;}
+} 
+
+@media (max-width: 767px) {
+  /* 상단 필터 */
+  .monthCrsSec__panelGrp{flex-direction: column; row-gap: 20px; justify-content:center; margin-bottom: 20px; padding: 20px;} 
+  .monthCrsSec__mth{font-size: 13px; padding: 5px 13px;}
+
+  /* 개강일정 과정 리스트 */
+  .monthCrsSec__item{padding: 14px; gap: 14px;}
+  .monthCrsSec__status{font-size: 12px; line-height: 16px; padding: 4px 8px; border-radius: 5px;}
+  .monthCrsSec__date{font-size: 15px; line-height: 19px; margin-bottom: 10px;}
+  .monthCrsSec__crsN{font-size: 13px; line-height: 21px; margin-bottom: 12px;}
+  .monthCrsSec__infoGrp{column-gap: 4px; row-gap: 6px;}
+  .monthCrsSec__info{font-size: 12px; line-height: 15px; gap: 4px; padding: 4px 8px;}
+}
+
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* 상단 필터 */
+  .monthCrsSec__panelGrp{padding: 14px;}
+  .monthCrsSec__mth{font-size: 14px; padding: 6px 14px;}
+
+  /* 개강일정 과정 리스트 */
+  .monthCrsSec__item{padding: 16px; gap: 16px;}
+  .monthCrsSec__status{font-size: 13px; line-height: 17px;}
+  .monthCrsSec__date{font-size: 16px; line-height: 21px;}
+  .monthCrsSec__crsN{font-size: 14px; line-height: 22px; margin-bottom: 15px;}
+  .monthCrsSec__info{font-size: 13px; line-height: 16px;}
+}
+
+
+@media all and (min-width: 980px){
+  /* 상단 필터 */
+  .monthCrsSec__panelGrp{padding: 14px 18px 14px 22px;}
+  .monthCrsSec__panelMth{gap: 41px;}
+  .monthCrsSec__mthTxt{display: block; font-size: 14px;}
+  .monthCrsSec__mthTxt::after{content: ''; height: 30px; right: -21px;}
+  .monthCrsSec__mth{font-size: 15px; padding: 6px 18px;}
+
+  .monthCrsSec .comTab03{gap: 12px;}
+}
+
+
+@media all and (min-width: 1024px){
+  /* 상단 필터 */
+  .monthCrsSec__mth{font-size: 16px;}
+  
+  /* 개강일정 과정 리스트 */
+  .monthCrsSec__lst{grid-template-columns: repeat(2, 1fr);}
+  .monthCrsSec__item{padding: 18px; gap: 18px;}
+  .monthCrsSec__status{font-size: 14px; line-height: 18px;}
+  .monthCrsSec__date{font-size: 17px; line-height: 22px;}
+  .monthCrsSec__crsN{font-size: 15px; line-height: 23px; margin-bottom: 20px;}
+  .monthCrsSec__info{font-size: 14px; line-height: 17px;}
+}
+
+
+
+@media all and (min-width: 1280px){
+  /* 상단 필터 */
+  .monthCrsSec__panelGrp{column-gap: 30px; padding: 14px 20px 14px 30px;}
+  .monthCrsSec__panelMth{gap: 61px;}
+  .monthCrsSec__mthTxt{font-size: 16px; line-height: 19px;}
+  .monthCrsSec__mthTxt::after{height: 35px; right: -31px;}
+  .monthCrsSec__mth{font-size: 17px; line-height: 23px; padding: 7px 22px;}
+
+  .monthCrsSec .comTab03{gap: 25px;}
+  .monthCrsSec__panelSel .selBox-tp1 .liSel__btn{min-width: 132px;}
+
+  /* 개강일정 과정 리스트 */
+  .monthCrsSec__lst{row-gap: 35px;}
+  .monthCrsSec__item{padding: 18px; gap: 18px; width: 630px; min-width: unset; flex: auto;}
+  .monthCrsSec__date{font-size: 19px; line-height: 23px;}
+  .monthCrsSec__crsN{font-size: 16px; line-height: 24px;}
+}
+
+
+
+@media all and (min-width: 1400px){
+  /* 상단 필터 */
+  .monthCrsSec__mth{font-size: 19px;}
+
+  /* 개강일정 과정 리스트 */
+  .monthCrsSec__crsN{font-size: 17px; line-height: 27px;}
+}

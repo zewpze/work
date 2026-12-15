@@ -1,0 +1,216 @@
+/* 
+---------------------------------------------------------------------
+
+★ 파일 안내 ★
+
+- 과정 상세페이지에 포함되는 강사소개 슬라이드, 강의만족도 영역에 적용하는 css입니다.
+- 강의만족도 & 수강후기 공통 타이틀 css가 포함되어 있습니다. (예: grnCrsTutRvwCom)
+- 공통 타이틀 부분은 .grnCrs_review.css와 일치해야 합니다. 
+
+---------------------------------------------------------------------
+*/
+/* ---------- 강사소개 & 강의만족도 ---------- */
+.grnCrsTutorSec{padding-bottom: unset;}
+
+/* ----- 강사소개 ----- */
+.tutorSwiperCont{overflow: hidden;}
+.tIntroBox{
+  width: 100%; 
+  border-radius: 15px; background-color: #212233; color: white;
+  padding: 50px 20px 42px 20px;
+  display: flex; flex-direction: row; align-items: flex-start; row-gap: 50px; column-gap: 35px;
+}
+.tIntroBox_profileBox{
+  max-width: 150px; width: fit-content;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+}
+.profileBox_imgB{width: 110px; height: 110px;}
+.profileBox_imgB img{width: 100%;}
+
+.profileBox_buttonB{
+  border-radius: 50px;
+  background-image:  linear-gradient(to right, var(--clr_blue_mn) 0%, #01C45C 100%);
+  border: none; color: white;
+  font-family: inherit; font-size: 14px; font-weight: 500;
+  cursor: pointer;
+  width: 130px; height: 30px; margin-top: 20px;
+}
+.tIntroBox_detailBox{ width: 100%; height: 100%;}
+.detailBox_titleB{
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; column-gap: 30px; row-gap: 15px; flex-wrap: wrap;
+  padding-bottom: 10px; border-bottom: 1px solid #fff;
+}
+.detailBox_titleB h4{ font-size: 24px; font-weight: 500; white-space: nowrap;}
+.detailBox_titleB p{font-weight: 500; display: flex; align-items: flex-start; gap: 4px;}
+.detailBox_titleB p > span:last-child{margin-top: -1px;}
+
+.detailBox_contentsB{margin-top: 10px; padding-top: 4.5px; overflow-y: auto;}
+.detailBox_contentsB::-webkit-scrollbar{width: 2px;}
+.detailBox_contentsB::-webkit-scrollbar-track {background-color: var(--clr_black_ex);}
+.detailBox_contentsB::-webkit-scrollbar-thumb {background: var(--mix_clr_dkr);}
+.detailBox_contentsB p{
+  width:100%; word-break: keep-all;
+  font-size: 15px; line-height: 24px; font-weight: 500; letter-spacing: 0.5px;
+  /* overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6; */
+}
+/* ------------------------------------- */
+
+/* ----- 강의만족도 & 수강후기 공통 타이틀 (grnCrs_review.css와 일치해야 함) ----- */
+.grnCrsTutRvwCom{
+  width: 100%; border-bottom: 1px solid #D3D3D3;
+  display: flex; justify-content: space-between; align-items: end;
+  padding-bottom: 20px; margin-top: 51px; margin-bottom: 30px;
+}
+.grnCrsTutRvw__tit{font-weight: 500;}
+/* ------------------------------------- */
+
+/* ----- 깅의만족도 ----- */
+.crsSatisStarGraph{
+  width: 100%; height: auto;
+  border: 1px solid #D3D3D3; border-radius: 15px;
+  padding: 20px 0;
+  display: flex; flex-direction: row; align-items: center; justify-content: space-between;
+}
+.crsSatisStarCont{
+  width:30%; max-width:310px; height: 100%;
+  display: flex; flex-direction: column; align-items: center;
+}
+.crsSatisStarCont__tit{font-weight: 700; margin-bottom: 5px;}
+.crsSatisStarCont__point{font-size: 35px; line-height: 50px; font-weight: 700; margin-bottom: 5px;}
+.crsSatisStar{width: 170px;}
+.crsSatisStar, .crsSatisStar__filled{
+  display: inline-block; height: 30px;
+  background: url(../_img/sub/curriculum/grnCrs_v3v4/Bstars.png) no-repeat;
+  overflow: hidden; vertical-align: -1px; text-align: left;
+}
+.crsSatisStar__filled{
+  line-height: 0; vertical-align: top;
+  background-position: left bottom; text-indent: -5000px;
+}
+.crsSatisGraphGrp{
+  height: 100%; width:100%; border-left:1px solid #ccc;
+  display: flex; justify-content: center; flex:1; 
+  /* gap: 28px;  */
+}
+.crsSatisGraphCont{display: flex; align-items: center; flex-direction: column; row-gap: 10px;}
+.crsSatisGraph{height:142px; min-width: 13.5%; display: flex; align-items: end; }
+.crsSatisGraph__filled{
+  width: 100%; background-color: var(--clr_blue_mn);
+  border-radius: 8px 8px 0 0; position: relative;
+}
+.crsSatisGraph__point{
+  font-weight: 500; line-height: 24px; color:white;
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+}
+.crsSatisGraph__name{
+  font-weight: 400; color: #A8A8A8; text-align: center; word-break: keep-all;
+  margin: 0 auto;
+}
+/* ------------------------------------- */
+
+@media (max-width: 767px) {
+  /* ----- 강사소개 ----- */
+  .tIntroBox {flex-direction: column; align-items: center; padding: 40px 20px 20px 20px; height: 515px;}
+  .detailBox_titleB h4{font-size: 24px; line-height: 30px;}
+  .detailBox_titleB p{font-size: 15px; line-height: 18px;}
+  .tIntroBox_detailBox{height: calc(100% - 210px);}
+  .detailBox_contentsB{max-height: calc(100% - 84px);}
+  .detailBox_contentsB p{font-size:14px; line-height: 22px;}
+  /* ------------------------------------- */
+
+  /* ----- 강의만족도 & 수강후기 공통 타이틀 (grnCrs_review.css와 일치해야 함)  ----- */
+  .grnCrsTutRvwCom{padding-bottom: 10px; margin-top: 40px;}
+  .grnCrsTutRvw__tit{font-size: 18px;}
+  /* ------------------------------------- */
+
+  /* ----- 강의만족도 ----- */
+  .crsSatisStarCont__tit{font-size: 14px; margin-bottom: 2px;}
+  .crsSatisStarGraph{
+    padding: 35px clamp(15px, 4vw, 25px) 30px clamp(15px, 4vw, 25px);
+    flex-direction: column; justify-content: center; row-gap: 30px;
+  }
+  .crsSatisStarCont{width: 100%; max-width: unset;}
+  
+  .crsSatisGraphGrp{ max-width: 450px; gap: 3%; border-left: unset;}
+  .crsSatisGraphCont{width: 18%;}
+  .crsSatisGraph{width: 90%;}
+  .crsSatisGraph__name{font-size:12px;}
+  .crsSatisGraph__point{font-size: 15px;}
+  /* ------------------------------------- */
+}
+
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* ----- 강사소개 ----- */
+  .tIntroBox {padding: 30px 30px 25px 30px; height: 315px;}
+  .detailBox_titleB h4{font-size: 28px; line-height: 30px;}
+  .detailBox_titleB p{font-size: 16px; line-height: 20px;}
+  .detailBox_contentsB{max-height: calc(100% - 86px);}
+  /* ------------------------------------- */
+
+  /* ----- 강의만족도&수강후기 공통 ----- */
+  .grnCrsTutRvw__tit{font-size: 20px;}
+  /* ------------------------------------- */
+
+  /* ----- 강의만족도 ----- */
+  .crsSatisGraphGrp{padding:35px 15px 30px 15px; gap:4%; max-width: 600px;}
+  .crsSatisGraphCont{width: 16%;}
+  .crsSatisGraph{width: 80%;}
+  .crsSatisGraph__name{font-size: 13px;}
+  .crsSatisGraph__point{font-size: 18px;}
+  /* ------------------------------------- */
+}
+
+
+@media all and (min-width:1024px){
+  /* ----- 강사소개 ----- */
+  .tIntroBox {padding: 40px 40px 30px 40px; height: 325px;}
+  .profileBox_imgB{width: 135px; height: 135px;}
+  .profileBox_buttonB{width: 150px; height: 32px; line-height:32px;}
+  .detailBox_titleB h4{font-size: 30px; line-height: 40px;}
+  .detailBox_titleB p{font-size: 18px; line-height: 24px;}
+  .detailBox_contentsB{max-height: calc(100% - 100px);}
+  /* ------------------------------------- */
+
+  /* ----- 강의만족도&수강후기 공통 ----- */
+  .grnCrsTutRvw__tit{font-size: 25px;}
+  /* ------------------------------------- */
+
+  
+  /* ----- 강의만족도 ----- */
+  .crsSatisStarCont__point{font-size:45px; line-height:55px;}
+  .crsSatisGraphGrp{gap:3%;}
+  .crsSatisGraphCont{width: 100px;}
+  .crsSatisGraph{height:152px; width: 70px;}
+  .crsSatisGraph__name{font-size: 14px;}
+  .crsSatisGraph__point{font-size: 20px;}
+  /* ------------------------------------- */
+}
+
+@media all and (min-width:1200px){
+  /* ----- 강사소개 ----- */
+  .profileBox_imgB{width: 150px; height: 150px;}
+  .detailBox_titleB h4{font-size: 34px;}
+  .detailBox_titleB p{font-size: 20px;}
+  .detailBox_contentsB p{font-size:16px; line-height: 25px;}
+  /* ------------------------------------- */
+
+  /* ----- 강의만족도 & 수강후기 공통 타이틀 (grnCrs_review.css와 일치해야 함)  ----- */
+  .grnCrsTutRvw__tit{font-size: 30px;}
+  .grnCrsTutRvwCom .grnCrsTutRvw__tab{ font-size: 20px; line-height: 24px;}
+  /* ------------------------------------- */  
+
+  /* ----- 강의만족도 ----- */
+  .crsSatisStarCont__tit{font-size:20px; line-height: 24px;}
+  .crsSatisStarCont__point{font-size:55px; line-height: 65px;}
+  .crsSatisGraphGrp{gap:23px; padding: 0 60px;}
+  .crsSatisStarCont{width:310px;}
+  .crsSatisGraphCont{width: 113px;}
+  .crsSatisGraph{width:75px;}
+  .crsSatisGraph__name{font-size: 15px; line-height: 18px;}
+  /* ------------------------------------- */ 
+  
+}

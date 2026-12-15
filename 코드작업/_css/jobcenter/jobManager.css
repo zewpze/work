@@ -1,0 +1,174 @@
+
+/* 
+---------------------------------------------------------------------
+
+★ 파일 안내 ★
+
+- 취업담당자 페이지 CSS 설정
+- card_channel.css, grnSeminar.css 와 동일하게 적용된 부분이 있음
+
+---------------------------------------------------------------------
+*/
+
+/* padding 공통 */
+.jobMgrSec__item,
+.jobMgrSec__infoDtlWrap{padding: 14px 6px 14px 12px;}
+/* -- */
+
+ /* 텍스트 공통 */
+.jobMgrSec__infoSpN,
+.jobMgrSec__infoDtlN{
+  font-weight: 700; margin-bottom: 12px;
+  font-size: clamp(18px, calc(9.3px + 5.8cqw), 27px);
+}
+.jobMgrSec__infoSpTxt,
+.jobMgrSec__infoDtlTxt{
+  font-weight: 500; margin-bottom: 8px;
+  font-size: clamp(13px, calc(9px + 2.65cqw), 17px);
+}
+.jobMgrSec__infoSpTxt:last-of-type{margin-bottom: unset;}
+/* -------------------------- */
+
+.jobMgrSec__lst{
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 4%; row-gap: 40px;
+}
+.jobMgrSec__item *{color: #fff;}
+
+.jobMgrSec__item{
+  position: relative; border-radius: 9px; overflow: hidden;
+  cursor: pointer;
+  container-type: inline-size; /* 카드 너비를 컨테이너 기준으로 설정 */
+}
+.ratioBox.jobMgrSec__item{
+  max-width: 305px; max-height: 450px;
+  --ratio: 68 / 100; display: flex;
+}
+.jobMgrSec__item img{position: absolute; bottom: 0; left: 0;}
+.jobMgrSec__item::after {
+  content: ''; width: 100%; height: 55%;
+  position: absolute; bottom: 0; left: 0; z-index: 0;
+  background: linear-gradient(to bottom, rgb(0 0 0 / 0%) 0%, #111438)
+}
+.jobMgrSec__infoSp{
+  z-index: 1; width: 100%; height: 100%;
+  display: flex; align-items: flex-start; justify-content: flex-end; flex-direction: column;
+}
+.jobMgrSec__infoSpTxt{line-height: 1.2;}
+
+.jobMgrSec__infoDtlWrap{
+  width: 100%; height: 100%;
+  position: absolute; bottom: 0; left: 0; z-index: 3;
+  background-color: var(--clr_black_mid);
+  opacity: 0; transition: opacity 0.15s ease;
+}
+.jobMgrSec__item:hover .jobMgrSec__infoDtlWrap {opacity: 1;}
+.jobMgrSec__infoDtl{
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column; justify-content: space-between; row-gap: 30px; padding-right: 6px;
+  overflow-x: hidden; overflow-y: hidden;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.jobMgrSec__item:hover .jobMgrSec__infoDtl {
+  opacity: 1;
+  animation: enableScroll 0s linear 0.3s forwards;
+  /* 0.3초 뒤 스크롤 켜기 */
+}
+@keyframes enableScroll {to { overflow-y: auto; }}
+
+.jobMgrSec__infoDtl::-webkit-scrollbar{width: 2px;}
+.jobMgrSec__infoDtl::-webkit-scrollbar-track {
+  background: transparent;
+}
+.jobMgrSec__infoDtl::-webkit-scrollbar-thumb {
+  background-color: rgba(255 255 255/40%);
+}
+.jobMgrSec__infoDtlTop,
+.jobMgrSec__infoDtlBott {opacity: 0;}
+.jobMgrSec__item:hover .jobMgrSec__infoDtlTop,
+.jobMgrSec__item:hover .jobMgrSec__infoDtlBott {
+  animation: fadeSlideUp 0.3s ease forwards;
+}
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.jobMgrSec__infoDtlN{margin-bottom: 10px;}
+.jobMgrSec__infoDtlTxt{line-height: 1.5;}
+.jobMgrSec__infoDtlTop .jobMgrSec__infoDtlTxt:first-of-type{margin-bottom: 30px;}
+.jobMgrSec__infoDtlTop .jobMgrSec__infoDtlTxt:last-of-type{margin-bottom: unset;}
+
+.jobMgrSec__infoDtlBott .jobMgrSec__infoDtlTxt{margin-bottom: 8px;}
+.jobMgrSec__infoDtlBott .jobMgrSec__infoDtlTxt:last-of-type{margin-bottom: unset;}
+.jobMgrSec__infoDtlBott .jobMgrSec__infoDtlTxt span{white-space: nowrap;}
+.jobMgrSec__arrowBg{
+  display: flex; align-items: center; justify-content: center;
+	width: 28px; height: 28px; border-radius: 50%;
+	position: absolute; bottom: 12px; right: 12px; z-index: 2;
+	background-color: rgba(255 255 255 / 10%);
+}
+.jobMgrSec__arrow{
+  width: 12.94px; height: 12.94px;
+	filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(7459%) hue-rotate(108deg) brightness(105%) contrast(93%);
+}
+
+
+
+@media (min-width: 580px) {
+	.jobMgrSec__lst{grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 3%;}
+} 
+
+@media (max-width: 767px) {
+  /* 텍스트 공통 */
+  .jobMgrSec__infoSpTxt{margin-bottom: 6px;}
+  /* -- */
+  
+  .jobMgrSec__infoDtlN{margin-bottom: 8px;}
+
+  .jobMgrSec__infoDtlTop .jobMgrSec__infoDtlTxt:first-of-type{margin-bottom: 12px;}
+
+  .jobMgrSec__infoDtlBott .jobMgrSec__infoDtlTxt{margin-bottom: 6px;}
+  .jobMgrSec__infoDtlBott .jobMgrSec__infoDtlTxt span{display: block;}
+}
+
+
+@media (min-width: 900px) {
+	.jobMgrSec__lst{grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 20px;}
+}
+
+@media all and (min-width:1024px){
+  /* padding 공통 */
+  .jobMgrSec__item,
+  .jobMgrSec__infoDtlWrap{padding: 20px 7.5px 20px 15px;}
+  /* -- */
+
+  .jobMgrSec__infoDtl{padding-right: 7.5px;}
+  .jobMgrSec__arrowBg{bottom: 15px; right: 15px; width: 30px; height: 30px;}
+  .jobMgrSec__arrow{width: 15.94px; height: 15.94px;}
+}
+  
+@media all and (min-width:1280px){
+  .jobMgrSec__lst{row-gap: 50px;}
+
+  /* padding 공통 */
+  .jobMgrSec__item,
+  .jobMgrSec__infoDtlWrap{padding: 30px 10px 30px 20px;}
+  /* -- */
+
+  /* 텍스트 공통 */
+  .jobMgrSec__infoSpN,
+  .jobMgrSec__infoDtlN{font-size: 27px; line-height: 32px;}
+  .jobMgrSec__infoSpTxt,
+  .jobMgrSec__infoDtlTxt{font-size: 17px; line-height: 20px;} 
+  .jobMgrSec__infoDtlTop .jobMgrSec__infoDtlTxt:last-of-type{line-height: 25px;} 
+  /* -- */
+
+  .jobMgrSec__infoDtl{padding-right: 10px;}
+  .jobMgrSec__arrowBg{bottom: 20px; right: 20px;}
+}

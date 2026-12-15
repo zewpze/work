@@ -1,0 +1,395 @@
+/* 
+---------------------------------------------------------------------
+
+★ 파일 안내 ★
+
+- 채용정보 목록, 작성, 상세, 등록 완료, 관리 페이지 css 입니다.
+- line-height 설정으로 인해 gap, margin 등이 시안과 다르게 설정되어 있을 수 있습니다.
+
+---------------------------------------------------------------------
+*/
+
+/* ----- 공통 ----- */
+.comBoard__infoTxt--recruit{font-weight: 500; color: var(--clr_black_mid);}
+.recruitmentSec__comSbTit{font-weight: 700; color: var(--clr_black_mid); margin-bottom: 20px;}
+
+.recruitmentSec__infoCrd{
+	display: flex; flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap;
+	row-gap: 20px; column-gap: 30px; margin-bottom: 30px;
+	background-color: var(--clr_smGray); border-radius: 9px;
+}
+.recruitmentSec__infoCrdbtnWrap{display: flex; align-items: center; gap: 15px;}
+.recruitmentSec__infoCrdTit{font-weight: 700; color: var(--clr_black_mid); margin-bottom: 10px;}
+.recruitmentSec__infoCrdTit span{color: var(--clr_blue_mn);}
+.recruitmentSec__infoCrdTxt{font-weight: 500; color: var(--clr_black_exMid);}
+.recruitmentSec__listBtn{
+	display: flex; align-items: center; justify-content: flex-end; gap: 8px;
+	margin-bottom: 20px;
+}
+.recruitmentSec__list{display: grid;}
+.recruitmentSec__item{
+	display: flex; flex-direction: column; justify-content: space-between; row-gap: 12px;
+	background-color: #fff; border: var(--mix_brdr_btrDkr); border-radius: 9px;
+	position: relative;
+}
+.recruitmentSec__coLogo{margin-bottom: 15px; width: fit-content;}
+.recruitmentSec__coLogo img{width: auto; max-width: 110px; height: 100%; object-fit: contain;}
+.recruitmentSec__coLogo img[data-status="error"]{max-height: 30px;}
+.recruitmentSec__dtlGrp{display: flex; flex-direction: column; row-gap: 10px;}
+.recruitmentSec__dtlTit{
+	font-weight: 700; color: var(--clr_black_mid);
+	display: flex; align-items: center; gap: 10px;
+}
+.recruitmentSec__dtlTit span:first-child{
+	overflow: hidden;
+	text-overflow: ellipsis;
+	display: -webkit-box;
+	-webkit-line-clamp: 1;/*  라인수 */
+	-webkit-box-orient: vertical;
+	word-wrap:break-word;
+}
+.recruitmentSec__dtlTit span:last-child:not(:only-child){font-weight: 500; font-size: medium; color: var(--clr_black_ex);}
+.recruitmentSec__dtlCoN{font-weight: 500; color: var(--clr_black_mid);}
+.recruitmentSec__dtlInfoWrap{
+	display: flex; align-items: center; justify-content: space-between; flex-direction: row; row-gap: 12px; column-gap: 12px; flex-wrap: wrap;
+}
+.recruitmentSec__dtlInfo{
+	font-weight: 500; color: var(--clr_black_exMid);
+	display: flex; align-items: center; column-gap: 13px; flex-wrap: wrap;
+}
+.recruitmentSec__dtlInfo span{
+	position: relative; white-space: nowrap; letter-spacing: -0.5px;
+}
+/* 미디어쿼리 적용할지 확인 */
+.recruitmentSec__dtlInfo span::after{
+	content:''; width: 1px; height: 14px;
+	background-color: #D9D9D9;
+	position: absolute; top: 50%; right: -7px; transform: translateY(-50%);
+}
+.recruitmentSec__dtlInfo span:last-child::after{content: none;}
+.recruitmentSec__dtlInfo--ex{text-align: right; color: var(--clr_black_mid);}
+
+/* ----- 채용정보 목록 ----- */
+.recruitmentSec .srchFiltWrap{margin-bottom: 20px;}
+.recruitmentSec__status{
+	position: absolute;
+	display: flex; align-items: center; justify-content: center;
+	background-color: var(--clr_black_mid); border-radius: 4px;
+	font-weight: 500; color: #fff; padding: 4px 8px 3px 8px;
+}
+.recruitmentSec__dtlBadge{
+	padding: 4px 8px 3px 8px; border-radius: 4px; background-color: #FFF7D6;
+	display: flex; align-items: center; gap: 4px; letter-spacing: -0.5px;
+	font-weight: 500; color: var(--clr_black_mid); white-space: nowrap;
+}
+.recruitmentSec__dtlBadge span{display: flex;}
+#modal_MOU .comModal1__tit{text-align: center; margin-bottom: 30px;}
+#modal_MOU .comModal1__txtWrap{
+	display: flex; flex-direction: column; row-gap: 20px; 
+	width: fit-content; margin: 0 auto; margin-bottom: 40px;
+}
+#modal_MOU .comModal1__txt{
+	color: var(--clr_black_mid); word-break: keep-all; width: fit-content;
+	display: flex; align-items: center; gap: 12px;
+}
+#modal_MOU .comModal1__txt--blue{color: var(--clr_blue_mn); font-weight: 700;}
+/* --------------------------- */
+
+/* ----- 채용정보 상세 ----- */
+.recruitmentViwSec .recruitDtl{
+	display: flex; flex-direction: column; row-gap: 50px;
+	padding-top: 40px; border-top: var(--mix_brdr_btrDkr);
+}
+.recruitmentViwSec .recruitDtl__salaryType{
+	font-weight: inherit; color: var(--clr_blue_mn);
+	height: auto; padding: 4px 10px;
+	border: var(--brdr_blue); border-radius: 12px;
+}
+.recruitmentViwSec .recruitDtl__cont{
+	display: flex; flex-direction: column; row-gap: 18px;
+	border: var(--mix_brdr_btrDkr); border-radius: 9px;
+}
+.recruitmentViwSec .recruitDtl__rowWrap{display: flex; column-gap: 40px;}
+.recruitmentViwSec .recruitDtl__row{flex: 1; display: flex; align-items: center;}
+.recruitmentViwSec .recruitDtl__rowTit{
+	font-weight: 500; color: var(--clr_black_exMid);
+	display: flex; align-items: flex-start; flex-direction: column; row-gap: 2px;
+}
+.recruitmentViwSec .recruitDtl__rowTit > span{
+	display: flex;
+	align-items: center;
+	flex-direction: column;
+	justify-content: flex-start;
+}
+.recruitmentViwSec .recruitDtl__rowTxt{
+	font-weight: 500; color: var(--clr_black_mid); text-align: left;
+	display: flex; align-items: center; 
+	gap: 8px; flex: 1;
+}
+.recruitmentViwSec .recruitDtl__rowTxt--fwBold{font-weight: 700;}
+.recruitmentViwSec .recruitDtl__rowTxt--fcBule{color: var(--clr_blue_mn);}
+
+.recruitmentViwSec .recruitDtl__co{display: flex; align-items: center; gap: 15px;}
+.recruitmentViwSec .recruitDtl__coLogo img{width: auto; max-width: 110px; height: 100%; object-fit: contain;}
+.recruitmentViwSec .recruitDtl__coLogo img[data-status="error"]{max-height: 30px;}
+.recruitmentViwSec .recruitDtl__coN{font-weight: 700; color: var(--clr_black_mid);}
+
+/* 댓글 */
+.recruitmentViwSec .recruitCmt{margin-top: 80px;}
+.recruitmentViwSec .recruitCmt__titWrap{display: flex; align-items: flex-end; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #999999;}
+.recruitmentViwSec .recruitCmt__mnTit{font-weight: 700; color: var(--clr_black_mid); white-space: nowrap;}
+.recruitmentViwSec .recruitCmt__sbTit{font-weight: 500; color: var(--clr_black_exMid); word-break: keep-all;}
+.recruitmentViwSec .recruitCmt__lstWrap{margin-bottom: 30px;}
+.recruitmentViwSec .recruitCmt__lst{padding-top: 30px; padding-bottom: 30px; border-bottom: var(--mix_brdr_btrDkr);}
+.recruitmentViwSec .recruitCmt__top{display: flex; align-items: center; gap: 21px; margin-bottom: 15px;}
+.recruitmentViwSec .recruitCmt__name{font-weight: 700; color: var(--clr_black_mid); position: relative;}
+.recruitmentViwSec .recruitCmt__name::after{
+	content:''; width: 1px; height: 18px; 
+	background-color: #D9D9D9;
+	position: absolute; top: 50%; right: -11px;
+	transform: translateY(-50%);
+}
+.recruitmentViwSec .recruitCmt__phone{font-weight: 500; color: var(--clr_black_exMid);}
+.recruitmentViwSec .recruitCmt__mid{font-weight: 500; color: var(--clr_black_mid); margin-bottom: 30px;}
+.recruitmentViwSec .recruitCmt__bott{display: flex; align-items: center; justify-content: flex-end; gap: 20px;}
+.recruitmentViwSec .recruitCmt__bott *{font-weight: 500; color: var(--clr_black_exMid);}
+.recruitmentViwSec .recruitCmt__lstBtn{display: flex; align-items: center; gap: 15px;}
+.recruitmentViwSec .recruitCmt__lstBtn a,
+.recruitmentViwSec .recruitCmt__lstBtn button{ text-decoration: underline;}
+.recruitmentViwSec .recruitCmt__lst .recruitCmt__wrtWrap{margin-bottom: 31px;}
+.recruitmentViwSec .recruitCmt__wrtWrap{display: flex; column-gap:15px; height: 165px;}
+.recruitmentViwSec .recruitCmt__wrt{
+	display: flex; flex-direction: column; align-items: stretch;
+	flex: 1; border-radius: 9px; background-color: var(--clr_smGray);
+	height: 100%;
+}
+.recruitmentViwSec .recruitCmt__wrtN{font-weight: 500; color: var(--clr_black_exMid); margin-bottom: 10px;}
+.recruitmentViwSec .recruitCmt__wrt textarea{font-weight: 500; color: var(--clr_black_mid); width: 100%; height: 100%; resize: none;}
+.recruitmentViwSec .recruitCmt__wrt textarea::placeholder{font-size: inherit; font-weight: inherit; color: inherit;}
+.recruitmentViwSec .recruitCmt__wrt textarea::-webkit-scrollbar{width: 2px;}
+.recruitmentViwSec .recruitCmt__wrt textarea::-webkit-scrollbar-track {background: var(--mix_clr_dkr);}
+.recruitmentViwSec .recruitCmt__wrt textarea::-webkit-scrollbar-thumb {background-color: var(--clr_black_exMid);}
+.recruitmentViwSec .recruitCmt__wrtBtn{
+	height: 100%; width: 120px; border-radius: 9px;
+	display: flex; align-items: center; justify-content: center;
+	font-weight: 700; color: #fff; background-color: var(--clr_black_exMid);
+}
+/* --------------------------- */
+
+/* ----- 채용정보 관리 ----- */
+.recruitmentMySec .recruitmentSec__item .comBtn.comBtn-tp2-2 {margin: 0 auto; margin-top: 20px;}
+.recruitmentMySec__listGrp{margin-bottom: 40px;}
+.recruitmentMySec__listGrp:last-child{margin-bottom: unset;}
+/* --------------------------- */
+
+/* ----- 채용정보 등록 완료 ----- */
+.recruitmentEndSec .recruitmentSec__infoCrd:nth-of-type(2n){
+	background-color: #fff; border: var(--mix_brdr_btrDkr);
+}
+/* --------------------------- */
+
+
+@media (max-width: 767px) {
+	/* ----- 공통 ----- */
+	.comBoard__infoTxt--recruit{font-size: 13px;}
+	.recruitmentSec__comSbTit{font-size: 15px; line-height: 19px; margin-bottom: 15px;}
+	.recruitmentSec .srchFiltWrap{margin-bottom: 12px;}
+	.recruitmentSec__infoCrdbtnWrap{gap: 8px;}
+	.recruitmentSec__infoCrd.comWrap{width: 100%;}
+	.recruitmentSec__infoCrd{padding: 28px 4.25%; border-radius: unset;}
+	.recruitmentSec__infoCrdTit{font-size: 17px; line-height: 20px; margin-bottom: 12px;}	
+	.recruitmentSec__infoCrdTxt{font-size: 12px; line-height: 18px;}
+	.recruitmentSec__list{grid-template-columns:minmax(0, 1fr); column-gap: 12px; row-gap: 16px;}
+	.recruitmentSec__listBtn{gap: 6px; margin-bottom: 15px;}
+	.recruitmentSec__item{padding: 12px;}
+	.recruitmentSec__coLogo{height: 24px; margin-bottom: 10px;}
+	.recruitmentSec__coLogo img{max-width: 82px;}
+	.recruitmentSec__dtlGrp{row-gap: 8px;}
+	.recruitmentSec__dtlTit{font-size: 13px; line-height: 18px;}
+	.recruitmentSec__dtlCoN{font-size: 11px; line-height: 13px;}
+	.recruitmentSec__dtlInfo{row-gap: 4px; column-gap: 9px; font-size: 11px; line-height: 13px;}
+	.recruitmentSec__dtlInfo span::after{height: 9px; right: -4px;}
+	.recruitmentSec__dtlInfo--ex{text-align: left;}
+	#modal_MOU .comModal1__txtWrap{margin-bottom: 30px; row-gap: 15px;}
+	#modal_MOU .comModal1__tit{margin-bottom: 25px;}
+	#modal_MOU .comModal1__txt{font-size: 14px; gap: 10px;}
+	/* --------------------------- */
+
+	/* ----- 채용정보 목록 ----- */
+	.recruitmentSec__status{
+		top:8px; right: 8px; 
+		font-size: 10px; line-height: 12px; padding: 3px 6px;
+	}
+	.recruitmentSec__dtlBadge{font-size: 11px; line-height: 13px;}
+	.recruitmentSec__dtlBadge span{height: 12px;}
+	/* --------------------------- */
+
+	/* ----- 채용정보 상세 ----- */
+	.recruitmentViwSec .recruitDtl__salaryType{font-size: 11px; line-height: 13px; padding: 4px 8px 3px 8px;}
+	.recruitmentViwSec .recruitDtl__cont{row-gap: 15px; padding: 15px;}
+	.recruitmentViwSec .recruitDtl__rowWrap{flex-direction: column; row-gap: 15px;}
+	.recruitmentViwSec .recruitDtl__rowTit,
+	.recruitmentViwSec .recruitDtl__rowTxt{font-size: 14px; line-height: 19px;}
+	.recruitmentViwSec .recruitDtl__rowTit{width: 70px;}
+	.recruitmentViwSec .recruitDtl__rowTit--fsSmall{font-size: 12px; line-height: 14px;}
+	.recruitmentViwSec .recruitDtl__rowTxt--fwBold{font-size: 14px; line-height: 20px;}
+	.recruitmentViwSec .recruitDtl__coLogo{height: 24px;}
+	.recruitmentViwSec .recruitDtl__coLogo img{max-width: 82px;}
+	.recruitmentViwSec .recruitDtl__coN{font-size: 15px; line-height: 19px;}
+
+	.recruitmentViwSec .recruitCmt__lstWrap{margin-bottom: 25px;}
+	.recruitmentViwSec .recruitCmt__lst{padding-top: 20px; padding-bottom: 20px;}
+	.recruitmentViwSec .recruitCmt__titWrap{align-items: center;}
+	.recruitmentViwSec .recruitCmt__mnTit{font-size: 16px; line-height: 21px;}
+	.recruitmentViwSec .recruitCmt__sbTit{font-size: 13px; line-height: 19px;}
+	.recruitmentViwSec .recruitCmt__name, 
+	.recruitmentViwSec .recruitCmt__phone{font-size: 14px; line-height: 19px;}
+	.recruitmentViwSec .recruitCmt__mid{font-size: 14px; line-height: 20px;}
+	.recruitmentViwSec .recruitCmt__lstBtn{font-size: 13px;}
+	.recruitmentViwSec .recruitCmt__date{font-size: 14px;}
+	.recruitmentViwSec .recruitCmt__wrtWrap{row-gap: 10px; flex-direction: column; height: auto;}
+	.recruitmentViwSec .recruitCmt__wrt{flex: auto; height: 200px; padding: 12px; padding-right: 6px;}
+	.recruitmentViwSec .recruitCmt__wrtN{font-size: 14px;}
+	.recruitmentViwSec .recruitCmt__wrt textarea{font-size: 14px; line-height: 20px;}
+	.recruitmentViwSec .recruitCmt__wrtBtn{width: 100%; height: 40px; font-size: 13px; border-radius: 6px;}
+
+	.recruitmentViwSec .fxBtwCt.mgt40{flex-wrap: wrap-reverse; row-gap: 15px;         column-gap: clamp(50px, calc(100% - 422px), 100%); justify-content: center !important;}
+	/* --------------------------- */
+
+	/* ----- 채용정보 등록 완료 ----- */
+	.recruitmentEndSec .recruitmentSec__infoCrd:nth-of-type(1n){margin-bottom: unset;}
+	.recruitmentEndSec .recruitmentSec__infoCrd:nth-of-type(2n){border: unset;}
+	/* --------------------------- */
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+	/* ----- 공통 ----- */
+	.comBoard__infoTxt--recruit{font-size: 15px;}
+	.recruitmentSec__comSbTit{font-size: 17px; line-height: 21px;}
+	.recruitmentSec__infoCrd{padding: 30px 20px;}
+	.recruitmentSec__infoCrdTit{font-size: 18px; line-height: 23px;}
+	.recruitmentSec__infoCrdTxt{font-size: 14px; line-height: 21px;}
+	.recruitmentSec__list{grid-template-columns:repeat(2, minmax(0, 1fr)); column-gap: 15px; row-gap: 19px;}
+	.recruitmentSec__item{padding: 20px 15px 15px 15px;}
+	.recruitmentSec__coLogo{height: 30px;}
+	.recruitmentSec__dtlTit{font-size: 15px; line-height: 21px;}
+	.recruitmentSec__dtlCoN{font-size: 14px; line-height: 16px;}
+	.recruitmentSec__dtlInfo{font-size: 12px; line-height: 15px;}
+	#modal_MOU .comModal1__txt{font-size: 16px;}
+	/* --------------------------- */
+
+	/* ----- 채용정보 목록 ----- */
+	.recruitmentSec__status{top:10px; right: 10px; font-size: 12px; line-height: 15px;}
+	.recruitmentSec__dtlBadge{font-size: 12px; line-height: 14px;}
+	.recruitmentSec__dtlBadge span{height: 14px;}
+	/* --------------------------- */
+
+	/* ----- 채용정보 상세 ----- */
+	.recruitmentViwSec .recruitDtl__salaryType{font-size: 12px; line-height: 15px;}
+	.recruitmentViwSec .recruitDtl__cont{padding: 20px 30px;}
+	.recruitmentViwSec .recruitDtl__rowTit,
+	.recruitmentViwSec .recruitDtl__rowTxt{font-size: 15px; line-height: 22px;}
+	.recruitmentViwSec .recruitDtl__rowTit{width: 80px;}
+	.recruitmentViwSec .recruitDtl__rowTit--fsSmall{font-size: 13px; line-height: 16px;}
+	.recruitmentViwSec .recruitDtl__rowTxt--fwBold{font-size: 16px; line-height: 21px;}
+	.recruitmentViwSec .recruitDtl__coLogo{height: 30px;}
+	.recruitmentViwSec .recruitDtl__coN{font-size: 17px; line-height: 21px;}
+
+	.recruitmentViwSec .recruitCmt__mnTit{font-size: 18px; line-height: 22px;}
+	.recruitmentViwSec .recruitCmt__sbTit{font-size: 14px; line-height: 19px;}
+	.recruitmentViwSec .recruitCmt__name, 
+	.recruitmentViwSec .recruitCmt__phone{font-size: 16px; line-height: 19px;}
+	.recruitmentViwSec .recruitCmt__mid{font-size: 15px; line-height: 21px;}
+	.recruitmentViwSec .recruitCmt__lstBtn{font-size: 14px;}
+	.recruitmentViwSec .recruitCmt__date{font-size: 15px;}
+	.recruitmentViwSec .recruitCmt__wrt{padding: 16px; padding-right: 8px;}
+	.recruitmentViwSec .recruitCmt__wrtN{font-size: 15px;}
+	.recruitmentViwSec .recruitCmt__wrt textarea{font-size: 15px; line-height: 21px; padding-right: 8px;}
+	.recruitmentViwSec .recruitCmt__wrtBtn{font-size: 14px; width: 90px;}
+	/* --------------------------- */
+}
+
+@media (min-width: 1024px) {
+	/* ----- 공통 ----- */
+	.comBoard__infoTxt--recruit{font-size: 17px; line-height: 20px;}
+	.recruitmentSec__comSbTit{font-size: 20px; line-height: 24px; margin-bottom: 20px;}
+	.recruitmentSec__infoCrd{padding: 40px 30px;}
+	.recruitmentSec__infoCrdTit{font-size: 20px; line-height: 24px;}
+	.recruitmentSec__infoCrdTxt{font-size: 16px; line-height: 24px;}
+	.recruitmentSec__list{grid-template-columns:repeat(2, minmax(0, 1fr)); column-gap: 20px; row-gap: 30px;}
+	.recruitmentSec__item{padding: 30px 20px 20px 20px;}
+	.recruitmentSec__coLogo{height: 32px;}
+	.recruitmentSec__dtlTit{font-size: 18px; line-height: 24px;}
+	.recruitmentSec__dtlCoN{font-size: 16px; line-height: 19px;}
+	.recruitmentSec__dtlInfo{font-size: 15px; line-height: 18px;}
+	#modal_MOU .comModal1__txt{font-size: 18px;}
+	/* --------------------------- */
+
+	/* ----- 채용정보 목록 ----- */
+	.recruitmentSec__status{top:15px; right: 15px; font-size: 14px; line-height: 17px;}
+	.recruitmentSec__dtlBadge{font-size: 14px; line-height: 17px;}
+	.recruitmentSec__dtlBadge span{height: 16px;}
+	/* --------------------------- */
+	
+	/* ----- 채용정보 상세 ----- */
+	.recruitmentViwSec .recruitDtl__salaryType{font-size: 13px; line-height: 16px; height: 24px;}
+	.recruitmentViwSec .recruitDtl__cont{padding: 27px 40px; row-gap: 18px;}
+	.recruitmentViwSec .recruitDtl__rowTit,
+	.recruitmentViwSec .recruitDtl__rowTxt{font-size: 17px; line-height: 24px;}
+	.recruitmentViwSec .recruitDtl__rowTit{width: 88px;}
+	.recruitmentViwSec .recruitDtl__rowTit--fsSmall{font-size: 14px; line-height: 17px;}
+	.recruitmentViwSec .recruitDtl__rowTxt--fwBold{font-size: 18px; line-height: 21px;}
+	.recruitmentViwSec .recruitDtl__coLogo{height: 32px;}
+	.recruitmentViwSec .recruitDtl__coN{font-size: 20px; line-height: 24px;}
+
+	.recruitmentViwSec .recruitCmt__mnTit{font-size: 22px; line-height: 26px;}
+	.recruitmentViwSec .recruitCmt__sbTit{font-size: 16px; line-height: 19px;}
+	.recruitmentViwSec .recruitCmt__name, 
+	.recruitmentViwSec .recruitCmt__phone{font-size: 18px; line-height: 21px;}
+	.recruitmentViwSec .recruitCmt__mid{font-size: 16px; line-height: 24px;}
+	.recruitmentViwSec .recruitCmt__lstBtn{font-size: 15px; line-height: 18px;}
+	.recruitmentViwSec .recruitCmt__date{font-size: 16px; line-height: 19px;}
+	.recruitmentViwSec .recruitCmt__wrt{padding: 20px; padding-right: 10px;}
+	.recruitmentViwSec .recruitCmt__wrtN{font-size: 16px; line-height: 19px;}
+	.recruitmentViwSec .recruitCmt__wrt textarea{font-size: 16px; line-height: 24px; padding-right: 10px;}
+	.recruitmentViwSec .recruitCmt__wrtBtn{font-size: 16px;}
+	/* --------------------------- */
+
+	/* ----- 채용정보 등록 완료 ----- */
+	.recruitmentEndSec .recruitmentSec__infoCrd{flex-direction: column; align-items: flex-start;}
+	/* --------------------------- */
+}
+
+@media all and (min-width: 1280px){
+	/* ----- 공통 ----- */
+	.recruitmentSec__infoCrdTit{font-size: 23px; line-height: 27px;}
+	.recruitmentSec__list{grid-template-columns:repeat(3, minmax(0, 1fr)); row-gap: 40px;}
+	.recruitmentSec__coLogo{height: 34px;}
+	.recruitmentSec__item{min-height: 241px; max-width: 413px;}
+	/* --------------------------- */
+
+	/* ----- 채용정보 목록 ----- */
+	.recruitmentSec__status{top:20px; right: 20px;}
+	/* --------------------------- */
+
+	/* ----- 채용정보 상세 ----- */
+	.recruitmentViwSec .recruitDtl__coLogo{height: 34px;}
+	/* --------------------------- */
+	
+	/* ----- 채용정보 관리 ----- */
+	.recruitmentMySec .recruitmentSec__item{min-height: 301px;}
+	/* --------------------------- */
+}
+
+@media all and (min-width: 1400px){
+	/* ----- 공통 ----- */
+	.recruitmentSec__coLogo{height: 38px;}
+	/* --------------------------- */
+	
+	/* ----- 채용정보 상세 ----- */
+	.recruitmentViwSec .recruitDtl__coLogo{height: 38px;}
+	/* --------------------------- */
+
+	/* ----- 채용정보 등록 완료 ----- */
+	.recruitmentEndSec .recruitmentSec__infoCrd{flex-direction: row; align-items: center;}
+}

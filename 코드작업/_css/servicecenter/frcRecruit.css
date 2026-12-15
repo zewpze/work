@@ -1,0 +1,210 @@
+/* 
+---------------------------------------------------------------------
+
+★ 파일 안내 ★
+
+[ 코드 설정 비슷한 페이지 ]
+
+- 기업/단체 교육(corpTrain.css),
+- 대학 맞춤교육(uniCustomEdu.css)
+- 프랜차이즈 안내(frcRecruit.css)
+
+(조금씩 차이가 있을 수는 있습니다.)
+
+---------------------------------------------------------------------
+*/
+
+/* 
+font-size 사이즈 설정
+13px - 14px - 16px
+14px - 16px - 18px
+16px - 18px - 20px - 22~23px
+*/
+
+/* ----- 공통 ----- */
+.frcRecruitSec01,
+.frcRecruitSec02,
+.frcRecruitSec03{padding: 80px 0; word-break: keep-all;}
+.frcRecruitSec03{padding-bottom: unset !important;}
+/* --------------------------- */
+
+/* ----- 자격요건 ----- */
+.frcRecruitSec01__cont{display: grid; grid-template-columns: repeat(1,1fr);}
+.frcRecruitSec01__item{
+  display: flex; flex-direction: column; justify-content: space-between;
+  background-color: #ffff;
+  border: var(--mix_brdr_btrDkr); border-radius: 9px;
+}
+.frcRecruitSec01__titGrp{
+  display: flex; align-items: center;
+  justify-content: flex-end; flex-direction: row-reverse;
+}
+.frcRecruitSec01__tit{font-weight: 700; color: var(--clr_blue_mn); flex: 1;}
+.frcRecruitSec01__txt{font-weight: 500; color: var(--clr_black_exMid); }
+.frcRecruitSec01__img{display: flex;}
+/* --------------------------- */
+
+/* ----- 신청 절차 안내 ----- */
+.frcRecruitSec02{background-color: var(--clr_smGray);}
+.frcRecruitSec02__lst{display: grid;}
+.frcRecruitSec02__item{
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center; background-color: #ffff;
+  border: var(--mix_brdr_btrDkr); border-radius: 9px;
+}
+.frcRecruitSec02__num{font-weight: 700; color: var(--clr_black_mid);}
+.frcRecruitSec02__tit{font-weight: 700; color: var(--clr_blue_mn);}
+.frcRecruitSec02__txt{font-weight: 500; color: var(--clr_black_exMid);}
+.frcRecruitSec02__btn{margin: 0 auto; margin-top: 80px;}
+/* --------------------------- */
+
+/* ----- 계약 관련 안내 ----- */
+.frcRecruitSec03__cont{display: grid; grid-template-columns: repeat(2, 1fr);}
+.frcRecruitSec03__item{
+  border: var(--mix_brdr_btrDkr); background-color: #fff;
+  border-radius: 9px; overflow: hidden;
+}
+.frcRecruitSec03__tit{font-weight: 700; color: var(--clr_black_mid);}
+.frcRecruitSec03__lst{display: grid; row-gap: 12px;}
+.frcRecruitSec03__item--top .frcRecruitSec03__lst{grid-template-columns: repeat(1, 1fr);}
+.frcRecruitSec03__item--bott .frcRecruitSec03__lst{
+  grid-template-columns: repeat(1, 1fr); column-gap: 20px;
+}
+.frcRecruitSec03__lst li{
+  font-weight: 500; color: var(--clr_black_mid);
+  padding-left: 14px; position: relative;
+  display: flex; align-items: center;
+}
+.frcRecruitSec03__lst li::before{
+  content: '•'; font-size: inherit; font-weight: inherit; color: inherit;
+  position: absolute; top: 50%; left: 0; transform: translateY(-50%);
+}
+.frcRecruitSec03__lst--blue{color: var(--clr_blue_mn);}
+/* --------------------------- */
+
+.frcRecruit__btnGrp{display: flex; align-items: center; justify-content: center; gap: 12px;}
+
+
+
+@media (max-width: 767px) {
+  /* ----- 공통 ----- */
+  .frcRecruitSec01,
+  .frcRecruitSec02,
+  .frcRecruitSec03{padding: 60px 0;}
+  /* --------------------------- */
+
+  /* 자격요건 */
+  .frcRecruitSec01__cont{row-gap: 12px;}
+  .frcRecruitSec01__item{padding: 15px; row-gap: 25px;}
+  .frcRecruitSec01__titGrp{gap: 12px;}
+  .frcRecruitSec01__img{height: 25px;}
+  .frcRecruitSec01__tit{font-size: 16px; line-height: 24px;}
+  .frcRecruitSec01__txt{font-size: 13px; line-height: 19px;}
+  /* --------------------------- */
+
+  /* 신청 절차 안내 */
+  .frcRecruitSec02__lst{grid-template-columns: repeat(1, 1fr); row-gap: 12px;}
+  .frcRecruitSec02__item{align-items: flex-start; row-gap: 15px; padding: 15px 12px 20px 15px;}
+  .frcRecruitSec02__num{font-size: 14px;}
+  .frcRecruitSec02__tit{font-size: 16px; line-height: 24px;}
+  .frcRecruitSec02__txt{font-size: 13px; line-height: 19px;}
+  .frcRecruitSec02__btn{margin-top: 60px;}
+  /* --------------------------- */
+  
+  /* 계약 관련 안내 */
+  .frcRecruitSec03__cont{
+    grid-template-columns: repeat(1, 1fr);
+    grid-template-rows: repeat(2, 1fr); row-gap: 12px;
+  }
+  .frcRecruitSec03__item{padding:15px;}
+  .frcRecruitSec03__tit{font-size: 16px; margin-bottom: 15px;}
+
+  .frcRecruitSec03__lst li{font-size: 13px; line-height: 19px; padding-left: 12px;}
+
+  .frcRecruit__btnGrp{margin-top: 40px;}
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* 자격요건 */
+  .frcRecruitSec01__cont{row-gap: 15px;}
+  .frcRecruitSec01__item{padding: 20px; row-gap: 30px;}
+  .frcRecruitSec01__titGrp{gap: 15px;}
+  .frcRecruitSec01__tit{font-size: 18px; line-height: 25px;}
+  .frcRecruitSec01__img{height: 30px;}
+  .frcRecruitSec01__txt{font-size: 14px; line-height: 21px;}
+  /* --------------------------- */
+
+  /* 신청 절차 안내 */
+  .frcRecruitSec02__lst{grid-template-columns: repeat(2, 1fr); column-gap: 15px; row-gap: 15px;}
+  .frcRecruitSec02__item{row-gap: 20px; padding: 20px 15px 30px 20px;}
+  .frcRecruitSec02__num{font-size: 16px;}
+  .frcRecruitSec02__tit{font-size: 18px; line-height: 25px;}
+  .frcRecruitSec02__txt{font-size: 14px; line-height: 21px;}
+  /* --------------------------- */
+  
+  /* 계약 관련 안내 */
+  .frcRecruitSec03__cont{column-gap: 15px; row-gap: 15px;}
+  .frcRecruitSec03__item{padding:20px;}
+  .frcRecruitSec03__tit{font-size: 18px; margin-bottom: 15px;}
+  .frcRecruitSec03__lst li{font-size: 14px; line-height: 21px;}
+
+  .frcRecruit__btnGrp{margin-top: 60px;}
+}
+
+@media (min-width: 1024px) {
+  /* 자격요건 */
+  .frcRecruitSec01__cont{grid-template-columns: repeat(3,1fr); column-gap: 15px;}
+  .frcRecruitSec01__item{padding: 24px; row-gap: 38px;}
+  .frcRecruitSec01__titGrp{
+    gap: 18px; flex-direction: row;
+    justify-content: space-between; align-items: flex-start; 
+  }
+  .frcRecruitSec01__tit{font-size: 20px; line-height: 27px;}
+  .frcRecruitSec01__img{height: auto;}
+  .frcRecruitSec01__txt{font-size: 16px; line-height: 26px; text-align: right;}
+  /* --------------------------- */
+
+  /* 신청 절차 안내 */
+  .frcRecruitSec02__lst{grid-template-columns: repeat(2, 1fr); column-gap: 15px; row-gap: 15px;}
+  .frcRecruitSec02__item{row-gap: 30px; padding: 30px 12px 40px 12px;}
+  .frcRecruitSec02__num{font-size: 18px;}
+  .frcRecruitSec02__tit{font-size: 20px; line-height: 27px;}
+  .frcRecruitSec02__txt{font-size: 16px; line-height: 24px;}
+  .frcRecruitSec02__txt span{display: block;}
+  .frcRecruitSec02__btn{font-size: 15px; padding: 0 15px;}
+  /* --------------------------- */
+  
+  /* 계약 관련 안내 */
+  .frcRecruitSec03__cont{column-gap: 15px; row-gap: 15px;}
+  .frcRecruitSec03__item{padding: 24px;}
+  .frcRecruitSec03__tit{font-size: 20px; margin-bottom: 20px;}
+  .frcRecruitSec03__lst li{font-size: 16px; line-height: 24px;}
+  /* --------------------------- */
+
+  .frcRecruit__btnGrp{margin-top: 80px;}
+}
+
+
+@media (min-width: 1280px) {
+  /* 자격요건 */
+  .frcRecruitSec01__tit span{display: block;}
+
+  /* 신청 절차 안내 */
+  .frcRecruitSec02__lst{grid-template-columns: repeat(4, 1fr);}
+    
+  /* 계약 관련 안내 */
+  .frcRecruitSec03__tit{font-size: 22px; margin-bottom: 25px;}
+  }
+  
+  
+  @media (min-width: 1400px) {
+  /* 자격요건 */
+  .frcRecruitSec01__cont{column-gap: 20px;}
+  .frcRecruitSec01__tit{font-size: 23px; line-height: 31px;}
+  .frcRecruitSec01__txt span{display: block;}
+  
+  /* 계약 관련 안내 */
+  .frcRecruitSec03__cont{column-gap: 20px; row-gap: 20px;}
+  .frcRecruitSec03__item--bott .frcRecruitSec03__lst{    grid-template-columns: repeat(2, 1fr)}
+  .frcRecruitSec02__tit{font-size: 23px;}
+}

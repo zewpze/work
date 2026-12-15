@@ -1,0 +1,720 @@
+
+/* 
+---------------------------------------------------------------------
+
+★ 파일 안내 ★
+
+v3, v4 공통 css 파일입니다.
+수정 시 변경 사항이 grnCrs_v3.php, grnCrs_v4.php에 동일하게 적용됩니다.
+
+취업 인터뷰 슬라이드 부분은 grnCrs_v1v2.css에도 동일하게 설정되어 있으므로, 변경 시 같이 수정해 주어야 합니다."
+
+---------------------------------------------------------------------
+*/
+
+
+html{height:auto;}
+main{padding-top: unset;}
+section{padding:100px 0;}
+
+::-webkit-scrollbar{width: 6px; cursor: pointer;}
+::-webkit-scrollbar-thumb{height: 20% !important; background-color: #bababa; border-radius: 10px; cursor: pointer;}
+::-webkit-scrollbar-track{background-color: #e8e8e8;}
+
+
+/* ----- 네비게이션 ----- */
+.crsNavBar{
+  width:fit-content; height:auto;
+  padding: 12px 25px;
+  background-color: #FFFFFF; border-radius: 12px; box-shadow: 0px 3px 18px 2px rgb(0 0 0 / 16%);
+  position: fixed; bottom: 15px; 
+  left: 50%; transform: translateX(-50%);
+  z-index: 2000;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.naviImg{display: flex; height: 15px;}
+.naviImg img{width: auto; height: 100%;}
+.crsNavBar_btnBox {display:flex; align-items:center; justify-content: flex-end; flex: 1; column-gap: 12px;}
+.crsNavBar_btnBox a,
+.crsNavBar_btnBox button{
+  border-radius: 10px;
+  font-weight: 700; white-space: nowrap;
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+  padding: 0 10px
+}
+.crsNavBar_btnBox .tuitionFeeBtn,
+.crsNavBar_btnBox .shareBtn,
+.crsNavBar_btnBox .personalInquiryBtn{
+  background-color: var(--clr_smWhite); border: 1px solid #D3D3D3; color: #333333;
+}
+.crsNavBar_btnBox .submitHrdBtn{background-color: var(--clr_blue_mn); color: white;}
+.crsNavBar_p{font-weight:700; position: relative;}
+.crsNavBar_p:after{
+  content:''; width:6px; height: 6px;
+  background-color: #FF4747; border-radius: 50%;
+  position: absolute; top: 0; right: -9px;
+}
+
+/* ----- 토글 커리큘럼  ----- */
+.curriList{
+  width: 100%; height: 100%;
+  display: flex; justify-content: end;
+  background-color: rgb(0 0 0 / 50%);
+  backdrop-filter: blur(5px);
+  position: fixed; top: 0; left: 100%; z-index: 20000;
+}
+html:has(.curriList.on){overflow-y: hidden;}
+.curriList.on{left: 0%;}
+.curriListContainer{
+  width:100%; max-width: 510px; height: 100%;
+  background-color: #ffffff;
+  padding: 60px 20px 0 40px;
+  position: absolute; left: calc(100% + 510px); transition: 0.5s;
+  display: flex; flex-direction: column;
+}
+.curriList.on .curriListContainer{ left:calc(100% - 510px);}
+
+.curriListTitle{ padding-bottom: 20px; margin-bottom: 20px; margin-right: 20px; border-bottom: 1px solid #CCCCCC;}
+.curriListTitle_p{
+  font-size: 18px; font-weight: 400; line-height: 21px; margin-bottom: 12px; 
+  display: flex; align-items: center;
+  color: #222;
+}
+.curriListTitle_p span:nth-of-type(1){position: relative; padding-right: 24px;}
+.curriListTitle_p span:nth-of-type(1)::after {
+  content: ''; width: 1px; height: 16px;
+  background-color: #777;
+  position: absolute; top: 50%; right: 11px; transform: translate(-50%, -50%);
+}
+.curriListTitle_pImg{width: 3.5px; height: 7px; display: flex; margin: 0 8px;}
+.curriListTitle_h2{font-weight: 700; word-break: break-all;}
+.curriList_closeBtn{position: absolute; top:40px; right: 40px; width: 20px; height: 20px;}
+
+.curriListSteps{height: 100%; padding-right: 20px; overflow-y: auto;}
+.curriListSteps::-webkit-scrollbar{width: 2px; cursor: pointer;}
+.curriListSteps::-webkit-scrollbar-thumb{height: 20% !important; background-color: #bababa; border-radius: 10px; cursor: pointer;}
+.curriListSteps::-webkit-scrollbar-track{background-color: #e8e8e8;}
+
+.stepsGroup{padding-bottom: 30px; min-height: calc(100% - 82px);}
+
+.curriListSteps .steps{ padding-top: 20px; padding-bottom: 20px; border-bottom: 1px solid #CCCCCC;}
+.curriListSteps .steps:first-child{padding-top: unset;}
+.curriListSteps .steps_p{font-size: 16px; font-weight: 400; line-height: 19px; color: #A8A8A8; margin-bottom: 11px; text-align: left;}
+.curriListSteps .steps_h2{font-weight: 700; margin-bottom: 12px;}
+.curriListSteps .steps_ul li{font-size: 16px; font-weight: 500; color: #333333; position: relative;}
+.curriListSteps .steps_ul li:last-child{margin-bottom: unset;}
+.curriList .tuitionFeeChk{
+  display:block; width:100%; height: 51px;
+  background-color: var(--clr_blue_mn); color: #fff; border-radius: 12px;
+  font-size: 18px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 30px;
+  cursor: pointer;
+}
+
+/* ----- sec1_intro ----- */
+.sec1_intro .comWrap{
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: space-between;
+  row-gap: 40px; column-gap: 20px;
+}
+.courThumBox{width:100%; max-width: 420px;}
+.courThumBoxImgG{ position: relative; display: flex; align-items: center; justify-content: center;}
+.courThumBoxImgG_img{position: absolute; bottom: 0; left: 0;}
+.courThumBoxBtnG{
+  /* display: grid; */
+  /* grid-template-columns: repeat(3, 1fr); */
+  display: flex; justify-content: end; align-items: center;
+  gap: 8px;
+  width: 100%; margin-top: 15px;
+}
+.courThumBoxBtnG_p, .courThumBoxBtnG_a{
+  font-size: clamp(11px, 3.2vw, 14px); font-weight: 500;
+  color: #222; background-color: #fff; border-radius: 9px;
+  display: flex; align-items: center; justify-content: center; flex: 1;
+  max-width: calc(33.3% - 8.01px);
+  padding: 0 1px; margin: 0 1px;
+}
+.courThumBoxBtnG_p--fontSm{font-size: clamp(11px, 3.2vw, 14px);}
+.courThumBoxBtnG_a{ position: relative; overflow: hidden;}
+.courThumBoxBtnG_a:before{
+  content: ''; width: 100%; height: 100%;
+  position: absolute; left: 0px; bottom: 0px; z-index: 2;
+  box-shadow: inset -300px 0px 0px #fff;
+  display: block;
+  -webkit-transition: all 0.4s cubic-bezier(.5, .24, 0, 1);
+  transition: all 0.5s cubic-bezier(.5, .24, 0, 1);
+}
+.courThumBoxBtnG_a:hover::before { box-shadow: inset 0px 0px 0px #fff;}
+.courThumBoxBtnG_a:hover{color: white;}
+.courThumBoxBtnG_a:hover img{filter: brightness(10);}
+.courThumBoxBtnG_aInner{
+  margin: 0; width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center; z-index: 2;
+  gap: 6px;
+}
+.courThumBoxBtnG_aInner img{width:10px; filter: brightness(0) saturate(100%) invert(10%) sepia(1%) saturate(1196%) hue-rotate(23deg) brightness(93%) contrast(90%);}
+.courTextBox{width: 100%; max-width: 600px; flex: 1;}
+.courTextBoxTG_crsName{color: #222; font-weight: 700; word-break:break-all;}
+.courTextBoxTG_cate{
+  color: #222; margin-bottom: 10px;
+  font-size: 18px; font-weight: 500;
+  display: flex; align-items: center; flex-wrap: wrap; row-gap: 3px;
+}
+.courTextBoxTG_cate span:nth-of-type(1){position: relative; padding-right: 24px;}
+.courTextBoxTG_cate span:nth-of-type(1)::after{
+  content: ''; width: 1px; height: 16px; background-color: #777;
+  position: absolute; top: 50%; right: 11px; transform:translate(-50%, -50%);
+}
+.courTextBoxTG_cateImg{width: 3.5px; height: 7px; display: flex; margin: 0 8px;}
+
+.courTextBoxKateG_program{margin-top: 7px;}
+.courTextBoxKateG_programImg{display: flex; align-items: center; justify-content: center;}
+.courTextBoxKateG_programImg img{width: auto;}
+.courTextBoxKateG_keyWord, .courTextBoxKateG_program{ display: flex; flex-wrap: wrap; gap: 7px;}
+.courTextBoxKateG_keyWord p,
+.courTextBoxKateG_program p{
+  border: 1px solid #888888; border-radius: 25px;
+  font-weight: 500; text-align: center; padding: 4px 12px;
+  width: fit-content; height: 26px; line-height: 26px;
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+}
+.courTextBoxKateG_keyWord p{color: #222;}
+/* ----------------- */
+
+/* ----- sec2_outline ----- */
+.crsOutlineTit {
+  width:100%; height: auto;
+  padding:20px 0; margin-bottom: 20px;
+  text-align: center;
+  display: flex; align-items: center; justify-content: space-evenly; flex-direction: column;
+}
+.crsOutlineWrap{    
+  word-break: keep-all; text-align: center;
+  width: 100%; max-width: 400px; margin: 0 auto;
+}
+.crsOutlineTit,
+.crsOutlineStep{
+  background-color: var(--clr_smWhite); border: 1.5px solid #D3D3D3;
+  border-radius: 18px; overflow: hidden;
+}
+.crsOutlineTit h3{font-weight: 700; margin-bottom: 10px;}
+.crsOutlineTit p{font-weight:500; width: 90%; max-width: 720px; margin: 0 auto;}
+.crsOutlineTit p span{font-weight: 700;}
+.crsOutlineStepBox{ display: flex; flex-wrap: wrap; gap: 20px; width: 100%;}
+.crsOutlineStep{width: 100%; display: flex; flex-direction:column; justify-content: space-between;}
+.crsOutlineStep_txtGrp{
+  text-align: center; padding-top:26px; padding-bottom: 20px;
+  width:90%; max-width: 300px; margin: 0 auto;
+  display: flex; flex-direction: column; justify-content: flex-start; flex: 1;
+}
+.crsOutlineStep_num{font-size: 20px; font-weight: 500; margin-bottom: 11px;}
+.crsOutlineStep_tit{font-size: 22px; font-weight: 700; line-height: 30px; margin-bottom: 15px;}
+.crsOutlineStep_txt{font-size: 15px; font-weight: 400; line-height: 22px;}
+.crsOutlineStep_img{background-color: #dadada;}
+.ratioBox.crsOutlineStep_img{--ratio: 1.22 / 1; height: 100%;}
+
+/* ----- sec3_curriculum ----- */
+.curriImgBox--pc{display: flex;}
+.curriImgBox--mobile{display: none;}
+.curriImgBox{width: 100%; margin: 0 auto;}
+.notiP{font-weight: 400; line-height: 21px; color: #777;}
+.curriBtnBox {text-align: center;}
+@keyframes curriMove{
+  0%{top: 0px;}
+  100%{top: -8px;}
+}
+.curMoreBtn,.portMoreBtn{
+  font-weight: 500; line-height: 21px;
+  margin:0 auto;
+  border: 3px solid transparent;
+  border-left: 3.1px solid transparent;
+  background-image:
+  linear-gradient(to right, #6F00E7 0%, #FF4040 100%), linear-gradient(to right, #6F00E7 0%, #FF4040 100%);
+  background-origin: border-box;
+  background-clip: content-box, border-box;
+  border-radius: 31px;
+  display:flex; align-items: center; justify-content: center;
+  overflow: hidden; box-sizing: border-box; position: relative;
+}
+.curMoreBtn::before{
+  display: block;
+  content: ''; width: 100%; height:100%;
+  position: absolute; left: 0px; bottom:0px; z-index:2;
+  box-shadow: inset -300px 0px 0px #FAFAFA;
+  -webkit-transition: all 0.4s cubic-bezier(.5, .24, 0, 1);
+  transition: all 0.5s cubic-bezier(.5, .24, 0, 1)
+}
+.portMoreBtn::before {
+  content: ''; width: 100%; height:100%;
+  position: absolute; left: 0px; bottom:0px; z-index:2;
+  box-shadow: inset -300px 0px 0px #FAFAFA;
+  display: block;
+  -webkit-transition: all 0.4s cubic-bezier(.5, .24, 0, 1);
+  transition: all 0.5s cubic-bezier(.5, .24, 0, 1)
+}
+.curMoreBtn_inner,
+.portMoreBtn_inner{
+  width: 100%; height: 100%;
+  position: absolute; top: 0; margin: 0; z-index: 2;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+}
+.curMoreBtn_inner span,
+.portMoreBtn_inner span{letter-spacing: 0.5px; color: #333; -webkit-text-fill-color: #333;}
+.curMoreBtn_innerImg,.portMoreBtn_innerImg{width: 12px; height: 12px; display: flex;}
+
+.curMoreBtn:hover::before,
+.portMoreBtn:hover::before {
+  box-shadow: inset 0px 0px 0px #FAFAFA;
+  background-image:
+  linear-gradient(to right, #6F00E7 0%, #FF4040 100%),
+  linear-gradient(to right, #6F00E7 0%, #FF4040 100%);
+}
+.curMoreBtn:hover span,
+.portMoreBtn:hover span{color:#ffffff; -webkit-text-fill-color: #fff;}
+
+.curMoreBtn img,
+.portMoreBtn img{filter: brightness(0) saturate(100%) invert(13%) sepia(6%) saturate(0%) hue-rotate(124deg) brightness(97%) contrast(85%);}
+.curMoreBtn:hover img,
+.portMoreBtn:hover img{filter: brightness(10);}
+/* .portMoreBtn <-sec9_interview 에 있는 동일 버튼*/
+
+/* ----- sec4_prospect ----- */
+.prosTxtBox{display: flex; flex-direction: column;}
+.prosTxt{width: 100%; border-radius: 10px; display: flex; overflow: hidden;}
+.prosTxt_chkImg{width: 22px; height: 22px; position: relative;}
+.prosTxt_chkImg:before {
+  content: ''; width: calc(100% - 2px); height: calc(100% - 2px);
+  position: absolute; top: 1px; right: 1px; z-index: -1;
+  border-radius: 6px 0 6px 6px;
+}
+.prosTxt_p{font-weight: 500; line-height: 20px; word-break: keep-all;}
+.prosTxt_p span{font-weight: 700;}
+
+/* ----- sec5_salary ----- */
+.salaryDtlBox{display: flex; flex-direction: column; row-gap: 10px;}
+.salaryDtl{
+  display: flex;  align-items: center; justify-content: flex-start; column-gap: 25px;
+  width: 100%; height: auto;
+  margin: 0 auto; padding: 15px;
+  background-color: white; border-radius: 15px; border: 1px solid #D3D3D3;
+}
+.salaryDtl_txtBox{word-break: keep-all;}
+.salaryDtl_tit{font-weight: 700; margin-bottom: 5px;}
+.salaryDtl_txt{font-weight: 500;}
+.salaryDtl_txtBox--color{margin-top: 5px;}
+.salaryDtl_img{display: flex;}
+.salaryDtl_img img{height: 100%; width: auto;}
+
+/* ----- sec6_care ----- */
+.careDtlBox{display: grid; gap: 20px; margin: 0 auto;}
+.careDtlWrap{margin: 0 auto; max-width: 300px;}
+.careDtl{
+  border:1px solid #D3D3D3; border-radius: 15px; 
+  color: #333333; padding: 28px 0 23px;
+}
+.careDtlTop{
+  display: flex; align-items: center; justify-content: flex-start; gap: 15px;
+  margin-bottom: 20px;
+}
+.careDtlTop_tit{font-size: 20px; line-height: 24px; font-weight: 700;}
+.careDtlTop_cate{margin-bottom: 5px; font-weight: 500;}
+.careDtlBott{display: flex; row-gap: 5px; flex-direction: column;}
+.careDtlBott p{
+  font-size: 15px; font-weight: 500; color: #333;
+  line-height: 19px; word-break: keep-all; letter-spacing: normal;
+  padding-left: 12px; position: relative;
+}
+.careDtlBott p::before{content: "•"; position: absolute; left: 0; top: 0;}
+
+/* ----- sec7_brands ----- */
+.sec7_brands{padding: 80px 0;}
+.sec7_brands .secTitBox-tp2{margin-bottom: 80px;}
+
+/* ----- sec8_whyG ----- */
+.whygDetailGroupBox{
+  width: 100%; height: 100%;
+  display: flex; flex-direction: row; align-items: stretch; gap: 22px;
+  margin: 0 auto; margin-bottom: 22px;
+}
+.whygDetailGroup{width: 100%; display: flex; flex-direction: column; gap: 22px;}
+.whygDetailGroup--reverse{flex-direction: column; }
+.whygDetailBorder{
+  border-top: 3px solid ;
+  border-image: linear-gradient(to right, #03C658, #16B8FE);
+  border-image-slice: 1;
+  box-shadow: 0 2px 8px -3px hsl(0deg 0% 0% / 20%);
+}
+.whygDetail{overflow: hidden; width: 100%; height: auto; max-width: 525px;}
+.whygDetail--num5{
+  max-width: unset;
+  display: flex; flex-direction: row;
+  justify-content: space-between; 
+  padding: unset !important; margin: 0 auto;
+}
+.whygDetail--num4{flex: 1;}
+.whygDetail--num5Img{padding: 0; position: relative;}
+.whygDetail_img--PC{position: absolute; top: 0; right: 0; width: 100%;}
+.whygDetail_img--PC {display: block;}
+.whygDetail_img--MO {display: none;}
+.whygDetail_midTxt{font-weight: 700; margin-bottom: 15px;}
+.whygDetail_bigTxt{
+  font-weight: 700;
+  background: linear-gradient(to bottom, #00BD90, #009EFF);
+  color: transparent;
+  -webkit-background-clip: text;
+  margin-bottom: 15px;
+}
+.whygDetail_smTxt{font-weight: 700; margin-bottom: 7px;}
+.whygDetail_p{
+  font-size: 15px; line-height: 23px; font-weight: 500; color: #A8A8A8;
+  word-break: keep-all;
+}
+
+/* ----- sec9_interview ----- */
+/* grnCrs_v1v2.css에 동일한 설정 있음 */
+.sec9_interview .wrapper_interv{ transition-timing-function:linear;}
+.sec9_interview .ratioBox.cdIntervItem{
+  max-width: 525px; max-height: 425px; --ratio: 21 / 17;
+}
+.sec9_interview .cdIntervItem > a {height: 100%;}
+.sec9_interview .ratioBox.cdIntervItem__img{
+  --ratio: 175 / 72;  max-height: 216px; 
+}
+
+/* ----- sec10 ----- */
+/* .grnCrsTutorSec{padding-bottom: unset !important;}
+.grnCrsReviewSec{padding-top: unset !important; padding-bottom: unset !important;} */
+
+
+/* 일반고 별도 동영상 section */
+.sec_hsGeneral { background-color: var(--clr_smWhite); margin: 0 auto;}
+
+.hsGeneral__video {
+  width: 91.5%; max-width: 1080px;
+  --ratio: var(--ratio_wide);
+  border: none; border-radius: 15px;
+  overflow: hidden;
+  position: relative;
+  margin: 0 auto;
+}
+.hsGeneral__video iframe { width: 100%; height: 100%;}
+
+/* 과정 등록 미리보기 안내 */
+.prevCrsNoti2{
+  position: fixed; right: 30px; transform: translateY(30px); z-index: 100000;
+  border: 6px solid #ff3d3d; background: rgb(14 14 14 / 80%);
+  box-shadow: 0px 0px 10px 1px rgb(255 255 255 / 25%);
+  color: #fff; border-radius: 18px; padding: 15px 20px;
+  font-size: 16px; font-weight: 400; line-height: 28px;
+  word-break: keep-all; text-align: center;
+}
+.prevCrsNoti2 span{font-size: 20px;}
+
+
+
+@media (min-width: 400px) {
+  .detailBox_titleB { flex-direction: row; align-items: flex-end;}
+}
+
+@media (max-width: 767px) {
+  section{padding: 70px 0;}
+  .fltWdg {bottom: 110px;}
+  
+  /* ------ 네비게이션 ----- */
+  .crsNavBar{padding: 15px 20px; row-gap: 10px;}
+  .naviImg{display: none;}
+  .crsNavBar_p{font-size: 12px;}
+  .crsNavBar_btnBox{justify-content: center; width: 100%; column-gap: 10px;}
+  .crsNavBar_btnBox a,
+  .crsNavBar_btnBox button{height:30px; border-radius: 8px; gap:8px; font-size: 13px; padding: 0 7px;}
+
+  /* ----- 토글 커리큘럼 ----- */
+  .curriListContainer{max-width:unset;}
+  .curriList.on .curriListContainer{left: 0;}
+
+  /* ----- 토글 커리큘럼  ----- */
+  .curriListTitle_p{font-size:16px;}
+  .curriListTitle_h2{font-size: 20px; line-height: 30px;}
+  .curriListSteps .steps_h2{font-size:20px; line-height: 26px;}
+  .curriListSteps .steps_p{font-size:14px;}
+  .curriListSteps .steps_ul li{font-size: 14px;}
+  .curriList .tuitionFeeChk{font-size:16px;}
+
+  /* ----- sec1_intro ----- */
+  .sec1_intro{padding-top: 55px;} 
+  .courThumBox{width: 100%; max-width: 420px; margin-right: 0px;}
+  .courThumBoxBtnG{gap: 5px;}
+  .courThumBoxBtnG_p, .courThumBoxBtnG_a{
+    max-width: calc(33.3% - 5.01px);
+    height: 40px; min-height: 40px;
+  }
+  .courThumBoxBtnG_p--fontSm{letter-spacing: -1px;}
+  .courTextBoxTG_crsName{font-size: 24px; line-height: 32px;}
+  .courTextBoxTG_cate{font-size: 16px;}
+  .courTextBoxKateG{margin-top: 20px;}
+  .courTextBoxKateG_program{margin-top: 7px;}
+  .courTextBoxKateG_keyWord, .courTextBoxKateG_program{ display: flex; flex-wrap: wrap;}
+  .courTextBoxKateG_keyWord p, .courTextBoxKateG_program p{font-size: 12px;}
+
+  /* ----- sec2_outline ----- */
+  .crsOutlineTit h3{font-size: 20px; line-height: 22px;}
+  .crsOutlineTit p{font-size: 15px; line-height: 22px;}
+  .crsOutlineStep_num{font-size: 16px; margin-bottom: 10px;}
+  .crsOutlineStep_tit{font-size: 20px; line-height: 28px; margin-bottom:12px;}
+  .crsOutlineStep_img{max-height: 220px;}
+
+  /* ----- sec3_curriculum ----- */
+  .curriImgBox--pc{display: none;}
+  .curriImgBox--mobile{display: flex;}
+  .notiP{font-size: 14px;}
+  .curMoreBtn,.portMoreBtn{height: 48px; font-size: 15px; margin-top: 30px;}
+  .curMoreBtn{width: 192px;}
+  .portMoreBtn{width: 212px;}
+
+  /* ----- sec4_prospect ----- */
+  .prosTxt_chkImg{width: 20px; height: 20px;}
+  .prosTxt_p{font-size: 14px; flex: 1;}
+
+  /* ----- sec5_salary ----- */
+  .salaryDtl{border-radius: 12px; column-gap: 15px;}
+  .salaryDtl_tit{font-size: 16px; line-height: 21px;}
+  .salaryDtl_txt{font-size:14px; line-height: 16px;}
+  .salaryDtl_img{height: 45px;}
+
+  /* ----- sec6_care ----- */
+  .careDtlBox{grid-template-columns: repeat(1 , 1fr); max-width: 400px;}
+  .careDtl{padding: 35px 0px 30px 0px;}
+  .careDtlWrap{width:82%;}
+  .careDtlTop_img{width: 50px; height: 45px;}
+  .careDtlTop_cate{font-size: 16px; line-height: 18px;}
+
+  /* ----- sec7_brands ----- */
+  .sec7_brands{padding: 70px 0 ;}
+  .sec7_brands .secTitBox-tp2{margin-bottom: 70px;}
+
+  /* ----- sec8_whyG ----- */
+  .whygDetailGroupBox{max-width: 400px; flex-direction: column; align-items: center;}
+  .whygDetailGroup--reverse{flex-direction: column-reverse;}
+  .whygDetail{padding: 30px 5% 27px 5%;}
+  .whygDetail--num4{flex: unset;}
+  .whygDetail--num5{flex-direction: column; row-gap: 25px; max-width: 400px;}
+  .whygDetail_img--PC{display: none;}
+  .whygDetail_img--MO{display: block;}
+  .whygDetail--num5Text{padding: 30px 5% 0 5%;} 
+  .whygDetail--num5Img{padding: 0 0 25px 0; width: 100%; margin-right: unset;}
+  .whygDetail_midTxt{font-size: 28px; line-height: 38px;}
+  .whygDetail_bigTxt{font-size: 24px; line-height: 32px;}
+  .whygDetail_smTxt{font-size: 17px; line-height: 20px;}
+
+  /* 일반고 별도 동영상 section */
+  .hsGeneral__video { --ratio: var(--ratio_portrait); max-width: 450px;}
+} 
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* ------ 네비게이션 ----- */
+  .crsNavBar{row-gap: 12px;}
+  .crsNavBar_p{font-size:14px;}
+  .crsNavBar_btnBox a,
+  .crsNavBar_btnBox button{height:40px; font-size: 14px; padding: 0 12px;}
+
+  /* ----- 토글 커리큘럼  ----- */
+  .curriListTitle_p{font-size: 16px; margin-bottom: 10px;}
+  .curriListTitle_h2{font-size:25px; line-height: 36px;}
+  .curriListSteps .steps_h2{font-size:25px; line-height: 36px;}
+
+  /* ----- 토글 커리큘럼 ----- */
+
+  /* ----- sec1_intro ----- */
+  .sec1_intro{padding-top: 70px;}
+  .courThumBoxBtnG_p, .courThumBoxBtnG_a{height: 44px; min-height: 44px;}
+  .courTextBoxTG_crsName{font-size: 28px; line-height: 38px;}
+  .courTextBoxKateG{margin-top: 25px;}
+  .courTextBoxKateG_keyWord p, .courTextBoxKateG_program p{font-size: 14px;}
+  
+  /* ----- sec2_outline ----- */
+  .crsOutlineTit h3{font-size: 24px; line-height: 28px;}
+  .crsOutlineTit p{font-size: 16px; line-height: 25px;}
+
+  /* ----- sec3_curriculum ----- */
+  .notiP{font-size: 16px;}
+  .curMoreBtn, .portMoreBtn{height: 52px; font-size: 16px; margin-top: 40px;}
+  .curMoreBtn{width: 212px;}
+  .portMoreBtn{width: 232px;}
+  
+  /* ----- sec4_prospect ----- */
+  .prosTxt_p{font-size: 16px;}
+
+  /* ----- sec5_salary ----- */
+  .salaryDtl_tit{font-size: 18px; line-height: 23px;}
+  .salaryDtl_txt{font-size:15px; line-height: 18px;}
+  .salaryDtl_img{height: 55px;}
+
+  /* ----- sec6_care ----- */
+  .careDtlBox {max-width: 750px; grid-template-columns: repeat(2 , 1fr)}
+  .careDtlWrap{width: 84%;}
+  .careDtlTop_img{width: 58px; height: 53px;}
+  .careDtlTop_cate{font-size: 17px; line-height: 18px;}
+
+  /* ----- sec8_whyG ----- */
+  .whygDetail{padding: 25px 5% 22px 5%;}
+  .whygDetail--num5Text{padding: 25px 0 22px 2.43%;} 
+  .whygDetail--num5Img{width: 258px; margin-right: 2.8%;}
+  .whygDetail_midTxt{font-size: 32px; line-height: 42px;}
+  .whygDetail_bigTxt{font-size: 26px; line-height: 34px;}
+  .whygDetail_smTxt{font-size: 20px; line-height: 24px;}
+}
+
+@media all and (min-width:920px){
+  /* ----- 토글 커리큘럼 ----- */
+  .curriList.on .curriListContainer{left:calc(100% - 510px);}
+
+  /* ----- 네비게이션 ----- */
+  .crsNavBar{width:91.5%; max-width:1020px; flex-direction: row; justify-content: center;}
+
+  /* ----- sec1_intro ----- */
+  .sec1_intro .comWrap{flex-direction: row;}
+  .courThumBox{width:46%; max-width: 380px;}
+  .courThumBoxBtnG_p--fontSm{font-size: 13px;}
+  .courTextBox{max-width: unset;}
+
+  /* ----- sec2_outline ----- */
+  .crsOutlineWrap{max-width: unset;}
+  .crsOutlineStepBox{flex-wrap:nowrap;}
+  .crsOutlineStep_img{max-height:278px;}
+  .crsOutlineStep_tit{height: 60px;}
+  
+  /* ----- sec8_whyG ----- */
+  .whygDetail{padding: 30px 7% 27px 7%;}
+  .whygDetail--num5Text{padding: 30px 0 27px 3.41%;} 
+  .whygDetail--num5Img{width:269px; margin-right: 7%;}
+}
+
+@media all and (min-width:1024px){
+  /* ------ 네비게이션 ----- */ 
+  .naviImg{height:auto;}
+  .crsNavBar_p{font-size: 16px;}
+  .crsNavBar_btnBox a,
+  .crsNavBar_btnBox button{height:45px; font-size: 16px; border-radius: 12px;}
+
+  /* ----- 토글 커리큘럼  ----- */
+  .curriListTitle_h2{font-size:28px; line-height: 40px;}
+  .curriListSteps .steps_h2{font-size: 28px; line-height: 33px;}
+
+  /* ----- sec1_intro ----- */
+  .sec1_intro{padding-top: 100px;}
+  .sec1_intro .comWrap{column-gap: 30px;}
+  .courThumBoxBtnG{gap:11px;}
+  .courThumBox{max-width: 380px;}
+  .courThumBoxBtnG_p, .courThumBoxBtnG_a{height: 48px; min-height: 48px;}
+  .courThumBoxBtnG_aInner{gap:10px;}
+  .courTextBoxTG_crsName{font-size: 30px; line-height: 40px;}
+  .courTextBoxKateG{margin-top: 30px;}
+  .courTextBoxKateG_program{margin-top: 10px;}
+  .courTextBoxKateG_keyWord, .courTextBoxKateG_program{gap: 10px;}
+  .courTextBoxKateG_keyWord p, .courTextBoxKateG_program p{font-size: 15px;}
+
+  /* ----- sec2_outline ----- */
+  .crsOutlineTit {margin-bottom: 30px;}
+  .crsOutlineTit h3{font-size: 26px; line-height: 28px;}
+  .crsOutlineTit p{font-size:18px; line-height:25px;}
+  .crsOutlineStepBox{gap:30px;}
+  .crsOutlineStep_tit{font-size: 26px; line-height: 36px; height: 72px;}
+  .crsOutlineStep_txt{font-size: 16px; line-height: 24px;}
+
+  /* ----- sec3_curriculum ----- */
+  .notiP{font-size: 18px;}
+  .curMoreBtn, .portMoreBtn{height: 62px; font-size: 18px; margin-top: 50px;}
+  .curMoreBtn{width: 257px;}
+  .portMoreBtn{width: 277px;}
+  .curMoreBtn_innerImg,.portMoreBtn_innerImg{width: 17.99px; height: 17.99px;}
+
+  /* ----- sec4_prospect ----- */
+  .prosTxt_p{font-size: 18px;}
+
+  /* ----- sec5_salary ----- */
+  .salaryDtl{padding-left: 27px; min-height: 107px;}
+  .salaryDtl_tit{font-size: 20px; line-height: 27px;}
+  .salaryDtl_txt{font-size:16px; line-height: 19px;}
+  .salaryDtl_img{height: 65px;}
+
+  /* ----- sec6_care ----- */
+  .careDtlBox {max-width: 750px; grid-template-columns: repeat(2 , 1fr); gap: 30px;}
+  .careDtlWrap{width: 84%;}
+  .careDtlTop{margin-bottom:25px;}
+  .careDtlTop_img{width: 60px; height: 55px;}
+  .careDtlTop_tit{font-size: 22px; line-height: 26px;}
+  .careDtlTop_cate{font-size: 18px; line-height: 20px;}
+  .careDtlBott p{font-size: 16px;}
+
+  /* ----- sec8_whyG ----- */
+  .whygDetail{padding: 45px 35px 40px 35px;}
+  .whygDetail--num1, .whygDetail--num4{max-height: 358px;}
+  .whygDetail--num2, .whygDetail--num3{max-height: 336px;}
+  .whygDetail--num5{max-height: 359px;}
+  .whygDetail--num5Text{padding: 40px 0 40px 35px;}
+  .whygDetail--num5Img{width: 308px; margin-right:96px;}
+  .whygDetail_midTxt{font-size: 36px; line-height: 46px;}
+  .whygDetail_bigTxt{font-size: 28px; line-height: 36px;}
+  .whygDetail_smTxt{font-size: 22px; line-height: 26px;}
+  .whygDetail_p{font-size: 16px; line-height: 25px;}
+
+  /* ----- sec10_teacher ----- */
+  /* 강사소개 */
+  .tIntroBox {padding: 40px 40px 50px 40px;}
+  .profileBox_imgB{width: 135px; height: 135px;}
+  .profileBox_buttonB{width: 150px; height: 32px; line-height:32px;}
+  .detailBox_titleB h1{font-size: 30px; line-height: 40px;}
+  .detailBox_titleB p{font-size: 18px; line-height: 24px;}
+}
+
+@media all and (min-width:1200px){
+  /* ------ 네비게이션 ----- */
+  .crsNavBar {padding: 12px 25px; border-radius: 15px;}
+  .crsNavBar_btnBox a,
+  .crsNavBar_btnBox button{height:51px; font-size: 18px;}
+  .crsNavBar_btnBox .tuitionFeeBtn{width: 112px;} 
+  .crsNavBar_btnBox .shareBtn{width: 118px;} 
+  .crsNavBar_btnBox .personalInquiryBtn{width: 151px;} 
+  .crsNavBar_btnBox .submitHrdBtn{width: 218px;} 
+
+  /* ----- sec1_intro ----- */
+  .courThumBox{width: 50%; max-width: 427px;}
+  .courTextBoxTG_crsName{font-size: 34px; line-height: 46px;}
+  .courThumBoxBtnG_p, .courThumBoxBtnG_a{font-size:15px;}
+  .courThumBoxBtnG_p--fontSm{font-size: 14px;}
+  
+  /* ----- sec2_outline ----- */
+  .crsOutlineTit{height: 148px;}
+  .crsOutlineTit h3{font-size: 28px; line-height: 35px;}
+  .crsOutlineTit p{font-size:20px; line-height:30px;}
+  .crsOutlineStep{width:340px; min-height:525px;}
+  .crsOutlineStep_txtGrp{padding-top: 27px;}
+  .crsOutlineStep_tit{font-size: 28px; line-height: 38px; height: 76px;}
+
+  /* ----- sec3_curriculum ----- */
+  .curMoreBtn, .portMoreBtn{font-size: 20px;}
+
+  /* ----- sec4_prospect ----- */
+  .prosTxt_p{font-size: 20px;}
+
+  /* ----- sec5_salary ----- */
+  .salaryDtl_tit{font-size: 24px; line-height: 29px;}
+  .salaryDtl_img{height: 77px;}
+
+  /* ----- sec6_care ----- */
+  .careDtlWrap{width: 100%; max-width: unset;}
+  .careDtl{padding: 30px 20px;}
+  .careDtlTop_cate{font-size: 20px; line-height: 24px;}
+  .careDtlBox{grid-template-columns: repeat(3, 1fr); max-width: unset;}
+
+  /* ----- sec8_whyG ----- */
+  .whygDetail{padding: 53px 40px 47px 40px;}
+  .whygDetail--num2,
+  .whygDetail--num3{padding-top: 52px;}
+  .whygDetail--num5Text{padding: 53px 0 47px 40px;}
+  .whygDetail--num5Img{width: 345px;}
+  .whygDetail--num5 .whygDetail_img{width: 345px;}
+  .whygDetail_midTxt{ font-size: 40px; line-height: 53px; margin-bottom: 17px; }
+  .whygDetail_bigTxt{font-size: 31px; line-height: 40px; margin-bottom: 17px;}
+}

@@ -1,0 +1,95 @@
+
+/* 
+---------------------------------------------------------------------
+
+★ 파일 안내 ★
+
+문서 형식에 적용하는 css입니다.
+(예: 개인정보처리방침, 이용약관, 환불규정)
+
+---------------------------------------------------------------------
+*/
+
+
+/* 공통 문서 구조 */
+.comDocLstGrp{display:flex; flex-direction:column;}
+.comDocLstGrp--mxGap70{gap: 70px;}
+.comDocLstGrp--mxGap40{gap: 40px;}
+.comDocLst{min-width:0; word-break:keep-all; }
+
+/* 제목 및 본문 */
+.comDocLst__mnTit{
+  font-size:16px; font-weight:700; 
+  line-height:24px;  color:var(--clr_black_mn);
+  text-indent: -18px; padding-left: 18px;
+}
+.comDocLst__mnTxt{font-weight:400; color:var(--clr_black_ex); }
+.comDocLst__mnTxt--blue{color:var(--clr_blue_mn); }
+.comDocLst__mnTxt--strong{font-weight:700; color:var(--clr_black_mn); margin-bottom:10px; }
+.comDocLst__subTit{font-weight:700; color:var(--clr_black_mn); margin-bottom:10px; }
+.comDocLst__subTit:not(:first-child){margin-top:30px; }
+
+/* 불릿 및 목록 */
+.comDocLst__dot,.comDocLst__lst{display:flex; flex-direction:column; gap:10px; }
+.comDocLst__dot p{position: relative; padding-left: 10px;}
+.comDocLst__dot p::before,.comDocLst__dot--inner p::before{content:'·'; position:absolute; top:0; left:0; }
+
+/* 세부 콘텐츠 */
+.comDocLst__notice{display:flex; flex-direction:column; gap:5px; margin-top:15px; }
+.comDocLst__mnTxt a{color:inherit; text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; }
+
+/* 박스 콘텐츠 */
+.comDocLst__subCont{padding:20px 20px 30px; border:var(--mix_brdr_btrDkr); border-radius:9px; }
+.comDocLst__subCont--gray{background:var(--clr_smWhite); border:0; }
+
+/* 테이블 */
+.comDocLst__tableWrap{width:100%; overflow-x:auto; margin-top:20px; -webkit-overflow-scrolling:touch; padding-bottom: 5px;}
+.comDocLst__tableWrap::-webkit-scrollbar{height: 1.5px; cursor: pointer;}
+.comDocLst__tableWrap::-webkit-scrollbar-thumb{
+  background-color: var(--clr_black_exMid); border-radius: 10px; cursor: pointer;
+}
+.comDocLst__tableWrap::-webkit-scrollbar-track{background-color: var(--mix_clr_dkr);}
+
+.comDocLst__tableWrap .ctTableRow{display:contents !important;}
+
+@-moz-document url-prefix() {
+  /* firefox 브라우져 css 별도 적용 */
+  .comDocLst__tableWrap{
+    scrollbar-color: #cacaca; /* 스크롤바 색상 (thumb, track) */
+    scrollbar-width: thin; /* 스크롤바 너비 (auto, thin, none) */
+  }
+}
+.comDocLst__table{width:100%; min-width: 450px; border-collapse:collapse; table-layout:fixed; border-top:1px solid var(--clr_black_mn); }
+.comDocLst__table th,.comDocLst__table td{padding:15px; border-right:var(--mix_brdr_btrDkr); border-bottom:var(--mix_brdr_btrDkr); text-align:left; vertical-align:middle; line-height:1.5; overflow-wrap:anywhere; }
+.comDocLst__table tr > :last-child{border-right: 0;}
+.comDocLst__table thead th{background:var(--clr_smWhite); font-weight:700; color:var(--clr_black_mn); text-align:center; }
+.comDocLst__table tbody th{background:var(--clr_smGray); font-weight:700; color:var(--clr_black_mn); }
+.comDocLst__table--brdrR{border-right: var(--mix_brdr_btrDkr) !important;}
+
+.comDocLst__mnTxt > .comDocLst__lst + .comDocLst__notice{margin-top:15px; }
+
+/* 모바일 */
+@media(max-width:767px){
+  .comDocLstGrp--mxGap70{gap: 50px;}
+  .comDocLstGrp--mxGap40{gap: 30px;}
+  .comDocLst__dot, .comDocLst__lst{gap: 8px;}
+  .comDocLst__mnTit{margin-bottom: 10px; font-size: 15px;}
+  .comDocLst__mnTxt,.comDocLst__subTxt{font-size:14px;  line-height:22px; }
+  .comDocLst__subCont{padding:12px 12px 20px; }
+  .comDocLst__subTit:not(:first-child){margin-top:25px; }
+  .comDocLst__table th,.comDocLst__table td{padding:10px; font-size:13px; line-height:20px; }
+}
+
+/* 태블릿 */
+@media(min-width:768px) and (max-width:1023px){
+  .comDocLst p{font-size:15px;  line-height:24px; }
+  .comDocLst__mnTit{margin-bottom: 15px;}
+  .comDocLst__mnTxt,.comDocLst__subTxt{font-size:15px;  line-height:24px; }
+}
+
+/* PC */
+@media(min-width:1024px){
+  #modal_agrDtl .comTitHead-tp1-smTit{margin-bottom: 30px;}
+  .comDocLst__mnTit{font-size:18px; line-height:28px;  margin-bottom: 20px;}
+  .comDocLst__mnTxt,.comDocLst__subTxt{font-size:16px;  line-height:26px; }
+}

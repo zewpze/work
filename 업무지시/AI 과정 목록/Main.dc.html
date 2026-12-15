@@ -1,0 +1,156 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--brand-blue:#0080ff;--brand-sky:#2196f3;--brand-cyan:#0090d8;--brand-navy:#2d3381;--accent-blue:#1c7dec;--accent-violet:#6929d8;--accent-teal:#35aab8;--grad-kdt-start:#18abed;--grad-kdt-end:#3500e6;--grad-special-start:#c470f0;--grad-special-end:#1479ef;--grad-online-start:#ff00e2;--grad-online-end:#30d908;--ink:#000000;--ink-700:#333333;--ink-600:#595959;--ink-500:#5c5c5c;--ink-400:#797979;--ink-300:#999999;--ink-200:#acacac;--surface:#ffffff;--surface-50:#f9f9f9;--surface-tint:#edf2f8;--surface-blue:#f6f9ff;--surface-chip:#eaeef0;--gray-100:#eeeeee;--gray-200:#dddddd;--gray-300:#cccccc;--line-100:#efefef;--line-200:#eaeaea;--line-300:#dfdfdf;--line-brand:#6166a0;--overlay-30:#0000004d;--overlay-37:#0000005e;--space-1:4px;--space-2:8px;--space-4:16px;--space-6:24px;--radius-xs:5px;--radius-sm:8px;--radius-md:10px;--radius-lg:16px;--radius-xl:18px;--radius-circle:40px;--radius-pill:50px;--control-pill:42px;--control-button-sm:32px;--control-chip:31px;--control-gnb:36px;--topbar:28px;--font-sans:"Pretendard Variable", Pretendard, "Noto Sans KR", system-ui, sans-serif;--text-display:700 36px/1.25 var(--font-sans);--text-title:600 32px/1.3 var(--font-sans);--text-heading:700 24px/1.35 var(--font-sans);--text-subheading:700 20px/1.4 var(--font-sans);--text-tab:500 19px/1.4 var(--font-sans);--text-lead:400 16px/1.6 var(--font-sans);--text-body:400 14px/1.6 var(--font-sans);--text-body-strong:700 14px/1.6 var(--font-sans);--text-small:400 13px/1.5 var(--font-sans);--text-caption:400 12px/1.5 var(--font-sans);--text-caption-strong:700 12px/1.5 var(--font-sans);--text-micro:400 11px/1.5 var(--font-sans);}}</style>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>AI 과정목록</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;display=swap">
+<style>
+@font-face{font-family:"Pretendard Variable";src:url("ds/greenart/fonts/PretendardVariable.woff2") format("woff2");font-weight:45 920;font-display:swap}
+body{margin:0;background:#ffffff}
+a{color:#2d3381}a:hover{color:#0080ff}
+</style>
+</helmet>
+<main style="width: 1080px; box-sizing: border-box; padding: 72px 40px 96px; background: #ffffff; color: #333333; font-family: &quot;Pretendard Variable&quot;, Pretendard, &quot;Noto Sans KR&quot;, sans-serif; display: flex; flex-direction: column; gap: 64px">
+
+  <header style="display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center">
+    <p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; color: #2d3381">AI CLASS</p>
+    <h1 style="margin: 0; font-size: 36px; line-height: 1.3; font-weight: 700; color: #000000">내 실력과 목표에 딱 맞는 클래스, 지금 만나보세요</h1>
+    <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #5c5c5c">기초가 필요할 때도, 실전 결과물이 필요할 때도 부담 없이 선택하세요.</p>
+    <span aria-hidden="true" style="display: block; width: 40px; height: 2px; background: #333333; margin-top: 8px"></span>
+    <nav aria-label="레벨 바로가기" style="display: flex; gap: 12px; margin-top: 16px">
+      <sc-for list="{{levels}}" as="lv" hint-placeholder-count="3">
+        <a href="#{{lv.id}}" style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 24px; border-radius: 50px; border: 1px solid #6166a0; color: #2d3381; font-size: 15px; font-weight: 700; text-decoration: none; background: #ffffff">{{lv.tabLabel}} <span style="font-size: 13px; font-weight: 500; color: #5c5c5c">{{lv.count}}개 과정</span></a>
+      </sc-for>
+    </nav>
+  </header>
+
+  <sc-for list="{{levels}}" as="lv" hint-placeholder-count="3">
+    <section id="{{lv.id}}" aria-labelledby="{{lv.id}}-title" style="display: flex; flex-direction: column; gap: 28px">
+
+      <div style="display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 32px; padding: 32px 36px; border-radius: 10px; background: #edf2f8">
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; align-items: center; gap: 12px">
+            <span style="display: inline-flex; align-items: center; height: 31px; padding: 0 14px; border-radius: 16px; background: #2d3381; color: #ffffff; font-size: 13px; font-weight: 700; letter-spacing: 0.02em">{{lv.badge}}</span>
+            <span style="font-size: 15px; font-weight: 700; color: #2d3381">{{lv.kicker}}</span>
+          </div>
+          <h2 id="{{lv.id}}-title" style="margin: 4px 0 0; font-size: 24px; line-height: 1.35; font-weight: 700; color: #000000">{{lv.headline}}</h2>
+          <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #333333">{{lv.desc}}</p>
+        </div>
+        <dl style="margin: 0; padding: 20px 24px; border-radius: 10px; background: #ffffff; display: grid; grid-template-columns: 72px minmax(0, 1fr); row-gap: 10px; column-gap: 12px; align-content: center; font-size: 13px; line-height: 1.5">
+          <dt style="color: #5c5c5c">이런 분께</dt><dd style="margin: 0; color: #333333">{{lv.forWhom}}</dd>
+          <dt style="color: #5c5c5c">핵심 역량</dt><dd style="margin: 0; color: #333333; font-weight: 700">{{lv.skills}}</dd>
+          <dt style="color: #5c5c5c">끝나면</dt><dd style="margin: 0; color: #333333">{{lv.outcome}}</dd>
+        </dl>
+      </div>
+
+      <ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px">
+        <sc-for list="{{lv.courses}}" as="c" hint-placeholder-count="4">
+          <li style="display: flex; flex-direction: column; border: 1px solid #dfdfdf; border-radius: 10px; overflow: hidden; background: #ffffff">
+            <div style="position: relative; height: 136px; background: #f6f9ff; border-bottom: 1px solid #eaeaea; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; padding: 16px">
+              <span style="position: absolute; top: 12px; left: 12px; display: inline-flex; align-items: center; height: 22px; padding: 0 10px; border-radius: 50px; background: #2d3381; color: #ffffff; font-size: 11px; font-weight: 700">{{lv.short}}</span>
+              <span style="font-size: 16px; font-weight: 700; color: #2d3381">{{c.field}}</span>
+            </div>
+            <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 10px; padding: 16px 16px 18px">
+              <h3 style="margin: 0; font-size: 15px; line-height: 1.5; font-weight: 700; color: #000000; min-height: 45px">{{c.title}}</h3>
+              <p style="margin: 0; display: flex; align-items: center; gap: 6px; font-size: 13px; color: #5c5c5c">
+                <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5c5c5c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+                총 {{c.hours}}시간
+              </p>
+              <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: auto; padding-top: 6px">
+                <a href="#" data-idx="" data-course="{{c.no}}" style="display: flex; align-items: center; justify-content: center; height: 44px; border-radius: 5px; background: #2d3381; color: #ffffff; font-size: 14px; font-weight: 700; text-decoration: none">커리큘럼</a>
+                <a href="#" data-idx="" data-course="{{c.no}}" style="display: flex; align-items: center; justify-content: center; height: 44px; border-radius: 5px; border: 1px solid #6166a0; color: #2d3381; font-size: 14px; font-weight: 700; text-decoration: none; box-sizing: border-box">수강료조회</a>
+              </div>
+            </div>
+          </li>
+        </sc-for>
+      </ul>
+    </section>
+  </sc-for>
+
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1080,"height":4200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var CAT = {
+      basic: ['AI BASIC', '입문·활용'],
+      visual: ['AI VISUAL', '이미지·디자인'],
+      story: ['AI STORY', '글쓰기·출판'],
+      media: ['AI MEDIA', '영상·오디오'],
+      tech: ['AI TECH', '개발·데이터'],
+      mkt: ['AI MARKETING', '마케팅·커머스']
+    };
+    var all = [
+      ['01', 'basic', '내 일 레벨업: AI로 다시 쓰는 업무 루틴(문서·엑셀·PPT)', 24, 1],
+      ['02', 'media', 'AI 레시피: 기획부터 완성까지 숏폼 A to Z(쇼츠, 릴스, 틱톡)', 30, 2],
+      ['03', 'basic', 'AI 활용 문서 자동화 실무', 24, 1],
+      ['04', 'media', 'AI 활용 숏폼 콘텐츠 제작(릴스·쇼츠·틱톡)', 24, 2],
+      ['05', 'tech', 'AI Agent 활용 업무 자동화', 72, 3],
+      ['06', 'visual', '상상을 작품으로! 미드저니 AI 비주얼 클래스', 27, 2],
+      ['07', 'mkt', '스크롤을 멈추게 하는 AI 카드뉴스 제작', 18, 1],
+      ['08', 'story', '나도 작가가 될 수 있다! AI 전자책 만들기', 18, 1],
+      ['09', 'visual', '내 취향을 굿즈로! AI 디자인 스튜디오(플래너·스티커·템플릿)', 18, 1],
+      ['10', 'visual', '그림 못 그려도 캐릭터 작가! AI 이모티콘 만들기', 24, 2],
+      ['11', 'visual', '제품의 가치를 높이는 AI 패키지 디자인', 24, 2],
+      ['12', 'tech', '숫자를 그림처럼 읽는 AI 데이터 분석(시각화)', 21, 1],
+      ['13', 'story', '매일 쓰기 버거웠다면, AI 블로그·SNS 글쓰기 자동화', 30, 2],
+      ['14', 'tech', 'AI 바이브 코딩 입문: 노코드로 완성하는 미니 앱', 24, 2],
+      ['15', 'story', '그림 실력 없어도 OK! 썰툰, 일상툰(인스타툰) 제작', 21, 1],
+      ['16', 'media', '상상이 멜로디가 되다! AI 사운드 클래스 with Suno', 21, 1],
+      ['17', 'tech', 'MISSION: 나만의 레트로 게임 만들기 (with AI)', 24, 2],
+      ['18', 'media', '본캐는 출근, 부캐는 활동 중! 나만의 AI 캐릭터 영상 만들기', 30, 2],
+      ['19', 'mkt', 'AI 퍼포먼스 마케팅 입문: 소재 기획부터 성과 리포트까지', 30, 2],
+      ['20', 'mkt', 'AI로 스마트스토어 상세페이지 만들기', 24, 2],
+      ['21', 'story', 'AI로 동화·그림책 작가 되기', 30, 2],
+      ['22', 'basic', 'AI 왕초보 입문: 기초부터 응용까지 한 번에 끝내는 Claude', 24, 1],
+      ['23', 'basic', 'AI 왕초보 입문: 기초부터 응용까지 한 번에 끝내는 ChatGPT', 24, 1],
+      ['24', 'media', '첫인상을 결정하는 30초: AI 브랜드 필름', 30, 2],
+      ['25', 'media', '카메라 없이 감독 데뷔! AI 영상 연출 입문 with Google Flow', 24, 1]
+    ];
+    var FIELD = {
+      '01': '세무회계·OA', '03': '세무회계·OA',
+      '05': 'AI', '13': 'AI', '19': 'AI', '22': 'AI', '23': 'AI',
+      '12': 'IT개발',
+      '14': '웹개발', '20': '웹개발',
+      '06': '편집디자인', '07': '편집디자인', '08': '편집디자인', '09': '편집디자인', '10': '편집디자인', '15': '편집디자인', '21': '편집디자인',
+      '11': '건축·산업디자인',
+      '02': '게임·영상·마야', '04': '게임·영상·마야', '16': '게임·영상·마야', '17': '게임·영상·마야', '18': '게임·영상·마야', '24': '게임·영상·마야', '25': '게임·영상·마야'
+    };
+    var pick = function (lv) {
+      return all.filter(function (r) { return r[4] === lv; }).map(function (r) {
+        return { no: r[0], field: FIELD[r[0]], title: r[2], hours: r[3] };
+      });
+    };
+    var meta = [
+      { id: 'lv1', lv: 1, tabLabel: '초급', short: 'LV.1 초급', badge: 'LV.1 Basic', kicker: '초급 · AI를 알아가다',
+        headline: '“AI가 처음이라 망설여진다면?”',
+        desc: '복잡한 공부는 싫고 일단 재미있게 결과물부터 만들어보고 싶다면 초급 과정을 들어보세요. ChatGPT 왕초보부터 카드뉴스, 나만의 음악 제작까지 첫걸음을 쉽게 떼어드립니다.',
+        forWhom: 'AI가 처음이거나 기초부터 배우고 싶은 분', skills: '이해 · 질문 · 기초 활용', outcome: 'AI 기본기를 다지고, 간단한 결과물을 만들 수 있다' },
+      { id: 'lv2', lv: 2, tabLabel: '중급', short: 'LV.2 중급', badge: 'LV.2 Intermediate', kicker: '중급 · AI로 제작하다',
+        headline: '“업무나 부업에 쓸 진짜 결과물이 필요하다면?”',
+        desc: '숏폼 영상 제작, 캐릭터 이모티콘, 노코드 앱까지 내 손으로 직접 끝까지 완성해보고 싶다면 중급 과정을 추천합니다. 실무에서 바로 통하는 활용법을 담았습니다.',
+        forWhom: 'AI 활용 경험을 바탕으로 콘텐츠·프로젝트를 직접 만들고 싶은 분', skills: '기획 · 제작 · 검증', outcome: 'AI로 목적에 맞는 결과물을 완성할 수 있다' },
+      { id: 'lv3', lv: 3, tabLabel: '고급', short: 'LV.3 고급', badge: 'LV.3 Advanced', kicker: '고급 · AI 활용을 고도화하다',
+        headline: '“복잡한 반복 업무를 통째로 줄이고 싶다면?”',
+        desc: '내 업무 프로세스에 맞춰 똑똑하게 일하는 AI Agent를 직접 구축해보세요. 업무 시간을 획기적으로 줄이고 싶은 실무자분들께 이 과정을 권해드립니다.',
+        forWhom: 'AI 활용을 심화하고 싶은 분', skills: '설계 · 자동화 · 최적화', outcome: 'AI로 작업을 자동화하고 성과를 개선할 수 있다' }
+    ];
+    var levels = meta.map(function (m) {
+      var courses = pick(m.lv);
+      return Object.assign({}, m, { courses: courses, count: courses.length });
+    });
+    return { levels: levels };
+  }
+}
+</script>
+</body>
+</html>

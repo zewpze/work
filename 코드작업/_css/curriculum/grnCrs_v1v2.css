@@ -1,0 +1,350 @@
+/* 
+---------------------------------------------------------------------
+
+★ 파일 안내 ★
+
+v1, v2 공통 css 파일입니다.
+수정 시 변경 사항이 grnCrs_v1.php, grnCrs_v2.php에 동일하게 적용됩니다.
+
+취업 인터뷰 슬라이드 부분은 grnCrs_v3v4.css에도 동일하게 설정되어 있으므로, 변경 시 같이 수정해 주어야 합니다."
+
+---------------------------------------------------------------------
+*/
+
+
+img{width: auto;}
+main{padding-top: unset;}
+
+/* 강사, 리뷰 섹션 별도 */
+.grnCrsTutorSec{padding-top: 100px;}
+.grnCrsReviewSec{padding-top: unset; padding-bottom: unset;}
+@media (max-width: 767px) {	.grnCrsTutorSec{padding-top: 70px;}}
+
+
+
+section{padding: 100px 0; font-weight: 500;}
+
+.section__tit{
+	font-size: 18px; color: #333; font-weight: bold; border-left: 8px solid #004F9F; border-bottom: 1px solid #004F9F; padding-left: 10px; height: 42px; line-height: 42px;
+}
+.section__tit span{font-size: 13px; font-weight: 500; color: #777; white-space: nowrap;}
+
+/* ----- section1 (과정안내) -----*/
+.section1 .comWrap {
+	display: flex; flex-direction: column; align-items: flex-start; 	justify-content: space-between;
+	row-gap: 40px; column-gap: 30px;
+}
+.section1 .courThumBox{	width: 100%; max-width: 420px; margin: 0 auto;}
+.section1 .courThumBoxImgG {
+	position: relative;	border-radius: 18px;
+	display: flex; align-items: center;	justify-content: center;
+}
+.section1 .ratioBox.courThumBoxImgG{--ratio: var(--ratio_course);}
+.section1 .courThumBoxBtnG {
+	display: flex; justify-content: end;	align-items: center; gap: 8px;
+	width: 100%; margin-top: 15px;
+}
+.section1 .courThumBoxBtnG_p, .courThumBoxBtnG_a {
+	font-size: clamp(13px, 3.2vw, 14px); font-weight: 500;
+	color: #222;	background-color: #fff; border-radius: 9px;
+	display: flex; align-items: center;	justify-content: center; flex: 1;
+	max-width: calc(33.3% - 8.01px);
+	padding: 0 1px;	margin: 0 1px;
+}
+.section1 .courThumBoxBtnG_aInner {
+	margin: 0;
+	width: 100%; height: 100%;
+	display: flex; align-items: center; justify-content: center; z-index: 2; gap: 8px;
+}
+.section1 .courThumBoxBtnG_p, .courThumBoxBtnG_a {
+	box-shadow: 0 0 0px 1px var(--clr_blue_mn);
+	-webkit-box-shadow: 0 0 0px 1px var(--clr_blue_mn);
+}
+.section1 .courThumBoxBtnG_a:hover{background-color: var(--clr_blue_mn); color: #fff;}
+.section1Cont{flex: 1; max-width: 600px; width: 100%; margin:0 auto;}
+.section1Cont__tit{
+	color: var(--clr_black_mx); font-weight: 700;
+	margin-bottom: 20px; line-height: 1.5;
+	text-align: center;
+}
+.section1Cont__txt{
+	line-height: 1.6; color: var(--clr_black_ex); margin-bottom: 30px; 
+	text-align: center;
+}
+.studentListBoxGrp{margin-top: 30px; width: 100%; }
+.studentListBoxGrp ::after,
+.studentListBoxGrp ::before{content: none;}
+.studentListBoxGrp .studentListTitle{
+	width: 120px;	text-align: left;
+	font-size: 15px; font-weight: bold; color: var(--clr_black_mn);
+}
+.studentListBoxGrp .studentList{font-size: 15px; color: var(--clr_black_ex); line-height: 1.5; flex: 1;}
+.studentListBoxGrp .studentList--org{
+	display: inline-flex; align-items: center; justify-content: center;
+	background-color: #f99138; color: #fff; border-radius: 5px;
+	padding: 0px 10px; margin-right: 5px; width: fit-content; height: 30px;
+	font-size: 14px;
+}
+.studentListBoxGrp .studentList--org:last-child{margin-right: unset;}
+/* ---------------------------------------------------- */
+
+/* ----- section2_(우수후련기관 선정) ----- */
+.section2{padding-top: unset;}
+.section2-1{width: 100%; padding: 20px 4.25%; background-color: #004F9F;}
+.section2-1 .comWrap{position: relative;}
+.section2-1__tit{display: inline-block; width: auto; margin: 0; font-weight: bold; color: #fff; font-size: 18px; }
+.section2-1__txt{display: inline-block; width: auto; color: #fff; line-height: 1.5; font-size: 12px; margin: 0 auto; }
+.section2-1__txt > span{display: inline-block; font-weight: bold; position: relative; min-height: 16px; margin-left: 5px;}
+.section2-1__img{border: 1px solid #2196F3; background-color: #fff; width: 50px; height: 50px; text-align: center; display: block; position: absolute; top: -45px; right: 0; }
+.section2-1__img img{margin-top: 4px; width:  auto; }
+
+.section2-2{background-color: var(--clr_smWhite);}
+.section2-2 .section2Ul{
+	display: grid; grid-template-columns: repeat(1, 1fr);	gap: 20px;
+	width: 100%; max-width: 400px; margin: 0 auto;
+}
+.section2-2 .section2Ul{display: grid; gap: 20px;	margin: 0 auto;}
+.section2-2 .section2Ist {
+	border: 1px solid #D3D3D3;	border-radius: 15px; background-color: #fff;
+	color: #333333; padding: 28px 0 23px;
+}
+.section2-2 .section2Ist__wrap{	margin: 0 auto;	max-width: 300px;}
+.section2-2 .section2Ist__titBox{    
+	display: flex; align-items: center;	justify-content: center; flex-direction: column;
+	gap: 12px; margin-bottom: 20px;
+	}
+.section2-2 .section2Ist__tit{line-height: 24px; font-weight: 700; text-align: center;}
+.section2-2 .section2Ist__num{font-weight: 500; display: block; color: var(--clr_blue_mn);
+}
+.section2-2 .section2Ist__txt{
+	font-size: 15px; font-weight: 500; color: var(--clr_black_ex);
+	line-height: 23px; word-break: keep-all; letter-spacing: normal;
+	text-align: center;
+}
+/* ---------------------------------------------------- */
+
+/* ----- section3_(훈련목표) ----- */
+.section3{
+	background-color: #fff; padding: unset;
+	border-top: 1px solid #e6e6e6;
+	border-bottom: 1px solid #e6e6e6;
+}
+.section3 .comWrap{display: grid; grid-template-columns: 40% 60%;}
+.section3 .section__tit{width: 100%;}
+.section3__cont1{padding: 40px 0 30px; padding-right: 30px;}
+.section3__cont1{background-color: #BBDEFB; position: relative;}
+.section3__cont1:after {
+	content: '';
+	background-color: #BBDEFB;
+	position: absolute;	top: 0;	left: -100vw;
+	width: 100vw;	height: 100%;
+}
+.section3__cont1:before {
+	content: none;
+	background-color: #BBDEFB;
+	position: absolute; top: 0; right: -100vw;
+	width: 100vw;	height: 100%;
+}
+.section3__img{margin: 40px auto 0; width: 100px;}
+.section3__img img{width: 100%;}
+.section3__cont2{
+	color: var(--clr_black_ex);
+	word-break: normal !important;
+	margin-bottom: 10px; padding: 40px 0; padding-left: 30px;
+	display: flex; flex-direction: column; row-gap: 5px;
+}
+/* ---------------------------------------------------- */
+
+
+/* ----- section6_(취업인터뷰) ----- */
+.section6{background-color: var(--clr_smWhite);}
+.section6 .wrapper_interv{ transition-timing-function:linear;}
+.section6 .ratioBox.cdIntervItem{
+  max-width: 525px; max-height: 425px; --ratio: 21 / 17;
+}
+.section6 .cdIntervItem > a {height: 100%;}
+.section6 .ratioBox.cdIntervItem__img{
+  --ratio: 175 / 72;  max-height: 216px; 
+}
+
+.portMoreBtn{
+  font-weight: 500; line-height: 21px;
+  margin:0 auto;
+  border: 3px solid transparent;
+  border-left: 3.1px solid transparent;
+  background-image:
+  linear-gradient(to right, #6F00E7 0%, #FF4040 100%), linear-gradient(to right, #6F00E7 0%, #FF4040 100%);
+  background-origin: border-box;
+  background-clip: content-box, border-box;
+  border-radius: 31px;
+  display:flex; align-items: center; justify-content: center;
+  overflow: hidden; box-sizing: border-box; position: relative;
+}
+.portMoreBtn::before {
+  content: ''; width: 100%; height:100%;
+  position: absolute; left: 0px; bottom:0px; z-index:2;
+  box-shadow: inset -300px 0px 0px #FAFAFA;
+  display: block;
+  -webkit-transition: all 0.4s cubic-bezier(.5, .24, 0, 1);
+  transition: all 0.5s cubic-bezier(.5, .24, 0, 1)
+}
+.portMoreBtn_inner{
+  width: 100%; height: 100%;
+  position: absolute; top: 0; margin: 0; z-index: 2;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+}
+.portMoreBtn_inner span{letter-spacing: 0.5px; color: #333; -webkit-text-fill-color: #333;}
+.portMoreBtn_innerImg{width: 12px; height: 12px; display: flex;}
+
+.portMoreBtn:hover::before {
+  box-shadow: inset 0px 0px 0px #FAFAFA;
+  background-image:
+  linear-gradient(to right, #6F00E7 0%, #FF4040 100%),
+  linear-gradient(to right, #6F00E7 0%, #FF4040 100%);
+}
+.portMoreBtn:hover span{color:#ffffff; -webkit-text-fill-color: #fff;}
+
+.portMoreBtn img{filter: brightness(0) saturate(100%) invert(13%) sepia(6%) saturate(0%) hue-rotate(124deg) brightness(97%) contrast(85%);}
+.portMoreBtn:hover img{filter: brightness(10);}
+/* ---------------------------------------------------- */
+
+/* 과정 등록 미리보기 안내 */
+.prevCrsNoti2{
+  position: fixed; right: 30px; transform: translateY(30px); z-index: 100000;
+  border: 6px solid #ff3d3d; background: rgb(14 14 14 / 80%);
+  box-shadow: 0px 0px 10px 1px rgb(255 255 255 / 25%);
+  color: #fff; border-radius: 18px; padding: 15px 20px;
+  font-size: 16px; font-weight: 400; line-height: 28px;
+  word-break: keep-all; text-align: center;
+}
+.prevCrsNoti2 span{font-size: 20px;}
+
+
+
+@media (max-width: 767px) {
+	section{padding: 70px 0;}
+
+	/* ----- section1 (과정안내) -----*/
+	.section1Cont__tit{font-size: 20px;}
+	.studentListBoxGrp .studentListTitle{width: 100px; font-size: 14px;}
+	.studentListBoxGrp .studentList{font-size: 14px;}
+
+	.section1 .comWrap{align-items: center;}
+	.section1 .courThumBox{width: 100%; max-width: 420px;}
+	.section1 .courThumBoxBtnG {gap: 5px;}
+	.section1 .courThumBoxBtnG_p, .courThumBoxBtnG_a {
+		max-width: calc(33.3% - 5.01px);
+		height: 40px; min-height: 40px;}
+
+	.section1Cont__txt{font-size: 15px;}
+  /* ---------------------------------------------------- */
+
+	/* ----- section2_(우수후련기관 선정) ----- */
+	.section2-1{padding: 30px 0;}
+	.section2-1__tit{display: block; margin-bottom: 15px;}
+	.section2-1__txt{display: block;}
+	.section2-1__txt > span{display: block; min-height: 24px; margin-left: unset; margin-top: 5px;}
+	.section2-1__img{top: -55px;}
+	.section2-2 .section2Ul{grid-template-columns: repeat(1, 1fr); max-width: 400px;}
+	.section2-2 .section2Ist {padding: 30px 10px 30px 10px;}
+	.section2-2 .section2Ist__titBox{margin-bottom: 15px;}
+	.section2-2 .section2Ist__tit{font-size: 18px;}
+	.section2-2 .section2Ist__titBox figure{width: 50px; height: 45px;}
+	.section2-2 .section2Ist__num{font-size: 16px; line-height: 18px;}
+  /* ---------------------------------------------------- */
+
+	/* ----- section3_(훈련목표) ----- */
+	.section3 .comWrap {grid-template-columns: auto; width: 100%;}
+	.section3__cont1:before{content: none;}
+	.section3__cont1{padding-right: unset;}
+	.section3 .section__tit{width: 91.5%; margin:0 auto;}
+	.section3__cont2{padding-left: unset; width: 91.5%; margin:0 auto;}
+	.section3__cont2 > *{font-size: 14px; line-height: 21px;}
+/* ---------------------------------------------------- */
+
+
+	/* ----- section6_(취업 인터뷰) ----- */
+	.portMoreBtn{height: 48px; font-size: 15px; margin-top: 30px;}
+  .portMoreBtn{width: 212px;}
+}
+
+@media (min-width: 920px) {
+	/* ----- section1 (과정안내) -----*/
+	.section1 .comWrap{flex-direction: row;}
+	.section1 .courThumBox{width: 46%;	max-width: 360px;	}
+	.section1Cont{min-height: 300px; max-width: unset;}
+	.section1Cont__tit,
+	.section1Cont__txt{text-align: left;}
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+	.section1Cont__tit{font-size: 24px;}
+	.section1 .courThumBoxBtnG_p, .courThumBoxBtnG_a {height: 44px;	min-height: 44px;}
+	.section1Cont__txt{font-size: 15px;}
+  /* ---------------------------------------------------- */
+
+	/* ----- section2_(우수후련기관 선정) ----- */
+	.section2-2 .section2Ul{max-width: 750px;	grid-template-columns: repeat(2, 1fr);}
+	.section2-2 .section2Ist__tit{font-size: 20px;}
+	.section2-2 .section2Ist__titBox figure{width: 58px; height: 53px;}
+	.section2-2 .section2Ist__num{font-size: 17px; line-height: 18px;}
+  /* ---------------------------------------------------- */
+
+	/* ----- section3_(훈련목표) ----- */
+	.section3__cont2 > *{font-size: 15px; line-height: 23px;}
+  /* ---------------------------------------------------- */
+
+	/* ----- section6_(취업 인터뷰) ----- */
+	.portMoreBtn{height: 52px; font-size: 16px; margin-top: 40px;}
+  .portMoreBtn{width: 232px;}
+}
+
+
+@media all and (min-width: 1024px){
+	/* ----- section1 (과정안내) -----*/
+	.section1Cont__tit{font-size: 28px;}
+	.section1 .courThumBox{max-width: 380px;}
+	.section1 .courThumBoxBtnG {gap: 11px;}
+	.section1 .courThumBoxBtnG_p, .courThumBoxBtnG_a { height: 48px; min-height: 48px; }
+	.section1Cont__txt{font-size: 16px; line-height: 1.7;}
+  /* ---------------------------------------------------- */
+
+	/* ----- section2_(우수후련기관 선정) ----- */
+	.section2-2 .section2Ul{max-width: 750px; grid-template-columns: repeat(2, 1fr); gap: 30px;}
+	.section2-2 .section2Ist__titBox figure{width: 60px; height: 55px;}
+	.section2-2 .section2Ist__tit{font-size: 22px; line-height: 26px;}
+	.section2-2 .section2Ist__num{font-size: 18px; line-height: 18px;}
+	.section2-2 .section2Ist__txt{font-size: 16px; line-height: 24px;}
+  /* ---------------------------------------------------- */
+
+  /* ----- section3_(훈련목표) ----- */
+	.section3__cont2 > *{font-size: 16px; line-height: 24px;}
+  /* ---------------------------------------------------- */
+
+  /* ----- section6_(취업 인터뷰) ----- */
+	.portMoreBtn{height: 62px; font-size: 18px; margin-top: 50px;}
+  .portMoreBtn{width: 277px;}
+  .portMoreBtn_innerImg{width: 17.99px; height: 17.99px;}
+}
+
+@media (min-width: 1200px) {
+	/* ----- section1 (과정안내) -----*/
+	.section1Cont__tit{font-size: 30px;}
+	.section1 .courThumBox {width: 50%; max-width: 427px;}
+	.section1 .section1Cont__tit{font-size: 30px;}
+
+	/* ----- section2_(우수후련기관 선정) ----- */
+	.section2-2 .section2Ul{grid-template-columns: repeat(3, 1fr); max-width: unset;}
+	.section2-2 .section2Ist{padding: 30px 20px;}
+	.section2-2 .section2Ist__num{font-size: 20px; line-height: 24px;}
+
+	/* ----- section6_(취업 인터뷰) ----- */
+	.portMoreBtn{font-size: 20px;}
+}
+
+
+
+
+
+
+

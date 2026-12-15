@@ -1,0 +1,328 @@
+/* 
+---------------------------------------------------------------------
+
+★ 파일 안내 ★
+
+그린스터디에서 '서브페이지 구조용 패턴 스타일'을 설정하는 곳으로,
+서브페이지에서 반복적으로 쓰이는 패턴을 위한 공통 css입니다.(예: 페이지 타이틀, 섹션 타이틀, 공통 탭)
+
+---------------------------------------------------------------------
+*/
+/* ----- 메인 박스 영역 ----- */
+.mainGs{
+  width: 100%; min-height: calc(100vh - 116px);
+  margin-top: 60px;
+  background-color: #fefefe;
+  transition: all 0.3s ease;
+}
+.mainGsSec{ padding-top: 70px; padding-bottom: 70px;}
+.comGsWrap{width: 90%; max-width: 1300px; margin: 0 auto;}
+.popGsWrap{width: 91.5%; max-width: 1080px; margin: 0 auto;}
+
+/* ----- 공통 타이틀 ----- */
+.gsComTitHead{margin-bottom: 25px;}
+.gsComTitHead--flex{
+  display: flex; flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap; column-gap: 40px; row-gap: 25px;
+}
+.gsComTitHead--flex:has(.srchBoxWrap--tp2){flex-direction: column; align-items: flex-start;}
+.gsComTitHead--flex:has(.gsComTitHead__tit) .gsComTitHead__tit{margin-bottom: unset;}
+.gsComTitHead__tit{font-weight: 700; color: var(--clr_black_mn);}
+.gsComTitHead__desc{color:var(--clr_black_ex);}
+.gsComTitHead:has(.gsComTitHead__desc) .gsComTitHead__tit{margin-bottom: 15px;}
+/* ---------------------------------------------- */
+
+/* ----- 섹션 공통 타이틀 type1 ----- */
+/* .secTitBox--tp1{word-break: keep-all; text-align: center; margin-bottom: 50px;}
+.secTitBox--tp1 .secTitBox__smTxt{font-weight: 500; margin-bottom: 5px;}
+.secTitBox--tp1 .secTitBox__bgTxt{font-weight: 700;} */
+/* ---------------------------------------------- */
+
+/* ----------- 텝 메뉴 ----------- */
+/* ----- comTab01 ----- */
+.comTab01Wrap{
+	width: 100%; overflow: auto; margin-bottom: 30px; 	
+	-ms-overflow-style: none;  /* IE, Edge */
+	scrollbar-width: none;     /* Firefox */
+}
+.comTab01Wrap::-webkit-scrollbar {display: none; /* Chrome, Safari */}
+.comTab01{width: fit-content; min-width: 100%; display: flex; background-color: var(--clr_smWhite); border-radius: 9px; height: 100%;
+}
+.comTab01 li{
+	display: table-cell; vertical-align: middle; position: relative; text-align: center; cursor: pointer; white-space: nowrap; flex: 1;
+}
+.comTab01 li a,
+.comTab01 li button{
+	padding: 10px 20px; display: block; font-weight: 700; word-break: keep-all; color: var(--clr_black_mn);
+	width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+}
+.comTab01 li.on{position: relative;}
+.comTab01 li.on:after{
+	content: "";
+	position: absolute; bottom: 0; left: 0; width: 100%;
+	border-bottom: 1px solid var(--clr_black_mn);
+}
+/* ---------------------------------------------- */
+
+/* ----- comTab02 ----- */
+.comTab02Wrap{border-bottom: var(--mix_brdr_btrDkr); margin-bottom: 20px; margin-top: 30px; position: relative;}
+.comTab02Scroll{
+  white-space: nowrap;
+  overflow-x: auto;
+  -ms-overflow-style: none;  /* IE, Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+.comTab02Scroll::-webkit-scrollbar {display: none; /* Chrome, Safari */}
+.comTab02{
+	display: flex; align-content: center; justify-content: flex-start; gap: 20px;
+  padding-right: 25px;
+  width: fit-content;
+}
+.comTab02__lst{
+	padding-bottom: 12px; box-sizing: border-box;
+	font-size: 16px; font-weight: 400; line-height: 19px; color: var(--clr_black_ex);
+	white-space: nowrap; cursor: pointer;
+}
+.comTab02__lst.on{border-bottom: 2px solid var(--clr_black_mn); font-weight: 700; color:var(--clr_black_mn);}
+.comTab02__lst:has(a):hover{font-weight: 700; color:var(--clr_black_mn);}
+/* .comTab02__lst:not(:has(a)):hover{font-weight: 700; color:var(--clr_black_mn);} */
+.scrollArrow{display: none;}
+
+.comTab02Cont{display: none;}
+.comTab02Cont.active{display: block;}
+/* ---------------------------------------------- */
+
+/* ----- 팝업 공통 ----- */
+.gsComPop__mnTit{
+  font-size:20px; font-weight:700; color:var(--clr_black_mn);
+  margin-bottom:12px; text-align:center;
+}
+.gsComPop__mnTxt{
+  font-size:16px; font-weight:400; color:var(--clr_black_ex);
+  text-align:center; word-break: keep-all;
+}
+.gsComPop form{margin-top:40px;}
+/* ---------------------------------------------- */
+
+/* ----- ck 에디터 ----- */
+.ck.ck-editor{flex: 1;}
+.ck-content{min-height: 300px !important;}
+/* ---------------------------------------------- */
+
+/* ----- 현재과정 표시 ----- */
+.curCrs{
+  width: 90%;
+  margin-left: auto;
+  padding-right: 20px; padding-top: 20px; 
+  display: flex; justify-content: end;
+  font-size: 14px; font-weight: 500; line-height: 19px; color: var(--clr_black_ex);
+}
+.curCrs__mbrNum{
+  font-weight: 400; letter-spacing: 0.5px; margin-left: 8px; 
+}
+/* ---------------------------------------------- */
+
+/* ---------- 인코딩 진행 중 안내 ui ---------- */
+.encdStatus{
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  font-size: 16px !important;
+  background: linear-gradient(rgb(0 0 0 / 55%)), url(../_img/greenStudy/com/video.png);
+  width: 300px;
+  height: 150px;
+}
+.encdStatus__dotWrap{margin-left: 5px;}
+.encdStatus__dot {
+    font-size: 20px;
+    letter-spacing: 0.8px;
+    animation: progress 0.6s infinite alternate;
+}
+.encdStatus__dot:nth-child(2) {animation-delay: 0.2s;}   /* 첫 번째 점 */
+.encdStatus__dot:nth-child(3) {animation-delay: 0.4s;}   /* 두 번째 점 */
+@keyframes progress {
+  to {
+    transform: translateY(0px);
+    opacity: 0;
+  }
+}
+/* ---------------------------------------------- */
+
+/* ---------- 페이지 별도 적용 ---------- */
+/* 마이페이지 */
+.stuAdmInGsSec{padding-top: 100px;}
+
+/* 마이페이지_(본인인증) */
+.authActionsSec{min-height: 100vh; height: 100%; padding: 6% 0;}
+.authActionsSec .comGsWrap{
+  height: 100%;
+  display: flex; flex-direction: column; align-items: center; 
+  gap: 50px;
+}
+.authActions__titBox{text-align: center;}
+.authActions__tit{font-weight: 700; color: var(--clr_black_mn); margin-bottom: 15px;}
+.authActions__desc{color: var(--clr_black_ex); word-break: keep-all;}
+.authActionsGrp{
+  gap: 30px; display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  width: 100%; max-width: 850px;
+}
+.authActions__img{width:82px;}
+.authActions:first-child .authActions__img{width: 70px; margin-left: 12px;}
+.authActions {
+  display: flex; flex-direction: column; align-items: center; justify-content: end; gap: 28px;
+  height: 100%; background-color: #fff; border: var(--mix_brdr_btrDkr); border-radius: 20px;
+  padding: 12% 20px 10% 20px;
+}
+.authActions:hover{border: var(--brdr_blue); transition: 0.2s ease;}
+@media (hover: none) {
+  .your-class:hover { border: inherit;}
+}
+.authActions__cont{text-align: center; width: 100%;}
+.authActions__cont h2{
+  font-size: 18px; font-weight: 700; line-height: 24px; color: var(--clr_black_mn);
+  padding-bottom: 15px;
+  margin-bottom: 15px;
+  border-bottom: 1px solid #e6e6e6;
+}
+.authActions__cont p{
+  margin-bottom: 35px; word-break: keep-all;
+  font-size: 14px; font-weight: 400; line-height: 21px; color: var(--clr_black_ex);
+}
+.authActions__cont .comBtn--tp3-1{margin-top: unset;}
+/* ---------------------------------------------- */
+
+@media (max-width: 767px) {
+  /* ----- 공통 타이틀 ----- */
+  .gsComTitHead{margin-bottom: 20px;}
+  .gsComTitHead--flex{flex-direction: column; align-items: flex-start; row-gap: 20px;}
+  .gsComTitHead__tit{font-size: 22px;}
+  .gsComTitHead__desc{font-size: 14px; line-height: 21px;}
+  .gsComTitHead:has(.gsComTitHead__desc) .gsComTitHead__tit { margin-bottom: 10px; }
+  /* ---------------------------------------------- */
+
+  
+  /* ----- comTab01 ----- */
+  .comTab01Wrap{margin-bottom: 20px; height: 39px;}
+  .comTab01 li a,
+  .comTab01 li button{font-size: 14px}
+  /* ---------------------------------------------- */
+
+  /* ----- comTab02 ----- */
+  .comTab02Wrap {position: relative; margin-bottom: 40px;}
+  .comTab02Wrap:has(.scrollArrow.visible){width: calc(100% - 10px);}
+  .comTab02__lst{font-size: 14px; line-height: 16px; padding-bottom: 10px;}
+  .scrollArrow.visible{display: flex;}
+  .scrollArrow{
+    position: absolute;
+    top: 12px;
+    right: -6px;
+    z-index: 10;
+    transform: translateY(-50%);
+    padding: 5px 8px 14px 8px;
+    background-color: #fff;
+  }
+  /* ---------------------------------------------- */
+
+  /* ----- 팝업  공통 ----- */
+  .gsComPop__mnTit{font-size:18px; margin-bottom:10px;}
+  .gsComPop__mnTxt{font-size:14px;}
+  .gsComPop form{margin-top:30px;}
+  /* ---------------------------------------------- */
+
+  /* ----- 현재과정 표시 ----- */
+  .curCrs{margin: 0 auto; margin-top: 60px; padding-right: unset; font-size: 13px; justify-content: flex-start;}
+
+  /* ---------- 페이지 별도 적용 ---------- */
+  /* 마이페이지 */
+  .stuAdmInGsSec{padding-top: 70px;}
+
+  /* 마이페이지_(본인인증) */
+  .authActionsSec{padding: 70px 0;}
+  .authActionsSec .comGsWrap{gap: 40px;}
+  .authActions__tit{font-size: 22px;}
+  .authActions__desc{font-size: 14px; line-height: 21px;}
+  .authActionsGrp{grid-template-columns: repeat(1, 1fr); max-width: 380px; gap: 20px;}
+  .authActions{gap: 25px; border-radius: 18px; padding: 55px 20px 45px 20px;}
+  .authActions:first-child .authActions__img{width: 63px; margin-left: 10px;}
+  .authActions__img {width: 70px;}
+  .authActions__cont p{margin-bottom: 30px;}
+
+  /* ---------- 인코딩 진행 중 안내 ui ---------- */
+  .encdStatus{font-size: 13px !important; margin-left: 3px;}
+  .encdStatus__dot{font-size: 18px; letter-spacing: 0.5px;}
+}
+
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* ----- 공통 타이틀 ----- */
+  .gsComTitHead__tit{font-size: 24px;}
+  .gsComTitHead__desc{font-size: 15px; line-height: 22px;}
+  /* ---------------------------------------------- */
+  
+  /* ----- comTab01 ----- */
+  .comTab01Wrap{height: 49px;}
+  .comTab01 li a,
+  .comTab01 li button{font-size: 16px}
+  /* ---------------------------------------------- */
+
+  /* ----- comTab02 ----- */
+  .comTab02Wrap {margin-bottom: 60px;}
+  /* ---------------------------------------------- */
+
+  /* ---------- 페이지 별도 적용 ---------- */
+  /* 마이페이지_(본인인증) */
+  .authActions__tit{font-size: 24px;}
+  .authActions__desc{font-size: 15px; line-height: 24px;}
+  .authActionsGrp{gap: 20px;}
+
+  /* ---------- 인코딩 진행 중 안내 ui ---------- */
+  .encdStatus{font-size: 14px !important;}
+}
+
+
+@media all and (min-width:1024px){
+  /* 메인 박스 영역 */
+  body:has(.sideBarGs.open) .mainGs,
+  body:has(.sideBarGs.open) .footerGs{ width: calc(100% - 260px); margin-left: 260px;}
+  /* ---------------------------------------------- */
+  
+  /* ----- 공통 타이틀 ----- */
+  .gsComTitHead__tit{font-size: 28px;}
+  .gsComTitHead__desc{font-size: 16px; line-height: 24px;}
+  /* ---------------------------------------------- */
+
+  /* ----- comTab01 ----- */
+  .comTab01Wrap{height: 60px; overflow: unset;}
+  .comTab01 li a,
+  .comTab01 li button{padding: 20px; font-size: 18px}
+  /* ---------------------------------------------- */
+
+  /* ----- comTab02 ----- */
+  .comTab02{gap: 30px;}
+  .comTab02Wrap{margin-bottom: 50px !important; margin-top: 40px;} 
+  /* ---------------------------------------------- */
+
+  /* ---------- 페이지 별도 적용 ---------- */
+  /* 마이페이지_(본인인증) */
+  .authActions__tit{font-size: 28px;}
+  .authActions__desc{font-size: 16px; line-height: 26px;}
+  .authActions{padding: 12% 30px 10% 30px;}
+  /* ---------------------------------------------- */
+
+  /* ---------- 인코딩 진행 중 안내 ui ---------- */
+  .encdStatus{font-size: 15px !important;}
+}
+
+
+@media all and (min-width:1400px){
+  /* ----- 공통 타이틀 ----- */
+  .gsComTitHead--flex:has(.srchBoxWrap--tp2){flex-direction: row; align-items: flex-end;}
+  .gsComTitHead--flex:has(.srchBoxWrap--tp2) .srchBoxWrap--tp2{justify-content: flex-end; }
+  /* ---------------------------------------------- */
+}

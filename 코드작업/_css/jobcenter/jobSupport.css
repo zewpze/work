@@ -1,0 +1,70 @@
+/* 
+---------------------------------------------------------------------
+
+★ 파일 안내 ★
+
+- 취업지원 스텝 부분 (공통) → com_sprtStep.css
+
+---------------------------------------------------------------------
+*/
+
+/* 취업지원 절차 */
+.jobSupportSec .comWrap:has(.comEmpMgrInfo){display: flex; flex-direction: column; row-gap: 80px;}
+/* --------------------------- */
+
+/* 취업지원 흐름도 */
+.jobSupportSec__flow{
+  border: var(--mix_brdr_btrDkr); overflow: hidden;
+  position: relative;
+}
+.jobSupportSec__flowTxtGrp{position: absolute; top: 8%; left: 4%;}
+.jobSupportSec__flowTit{font-weight: 700; color: var(--clr_black_mid); margin-bottom: 10px;}
+.jobSupportSec__flowTit span{color: var(--clr_blue_mn);}
+.jobSupportSec__flowTxt{font-weight: 500; color: var(--clr_black_mid);}
+/* --------------------------- */
+
+/* 취업지원실 연락처 */
+.jobSupportSec .comEmpMgrInfo{margin-top: unset;}
+
+
+@media (max-width: 767px) {
+  /* 취업지원 절차 */
+  .jobSupportSec .comWrap:has(.comEmpMgrInfo){row-gap: 50px;}
+
+  /* 취업지원 흐름도 */
+  .jobSupportSec__flow{
+    border-radius: 9px;
+    padding: clamp(20px, 5%, 30px);
+    padding-bottom: clamp(30px, 6%, 50px);
+  }
+  .jobSupportSec__flowTxtGrp{position: unset; margin-bottom: clamp(20px, 8%, 35px);}
+  .jobSupportSec__flowTit{font-size: 17px; margin-bottom: 8px;}
+  .jobSupportSec__flowTxt{font-size: 12px;}
+  .jobSupportSec__flow picture{max-width: 299px; margin: 0 auto; display: flex;}
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* 취업지원 흐름도 */
+  .jobSupportSec__flow{border-radius: 15px;}
+  .jobSupportSec__flowTit{font-size: 20px;}
+  .jobSupportSec__flowTxt{font-size: 15px;}
+}
+
+@media (min-width: 1024px) {
+  .jobSupportSec .comWrap:has(.comEmpMgrInfo){row-gap: 80px;}
+  /* 취업지원 흐름도 */
+  .jobSupportSec__flowTxtGrp{top: 50px; left: 40px;}
+  .jobSupportSec__flow{border-radius: 18px;}
+  .jobSupportSec__flowTit{font-size: 24px;}
+  .jobSupportSec__flowTxt{font-size: 16px;}
+}
+
+@media (min-width: 1280px) {
+  /* 취업지원 흐름도 */
+  .jobSupportSec__flowTit{font-size:26px;}
+}
+
+@media (min-width: 1400px) {
+  /* 취업지원 흐름도 */
+  .jobSupportSec__flowTit{font-size: 30px;}
+}

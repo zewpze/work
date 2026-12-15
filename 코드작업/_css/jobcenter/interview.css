@@ -1,0 +1,100 @@
+/* 취업인터뷰 리스트 css */
+
+.intervSec__lst{display: grid; grid-template-columns: repeat(1, 1fr);}
+.intervSec__item.ratioBox{margin: 0 auto; position: relative; --ratio: 25 / 12; max-width: 500px;  max-height: 300px; min-height: 125px; border-radius: 9px;}
+.intervSec__item > figure{
+  width: 100%; height: 100%; display: flex;
+  position: absolute; top: 0; left: 0; 
+}
+.intervSec__info{
+  padding: 25px 30px;
+  width: 100%; height: 100%;
+  position: absolute; top: 0; left: 0; z-index: 10;
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: end;
+  background-image: linear-gradient(180deg, rgba(128, 128, 128, 0), rgba(0, 0, 0, 0.9));
+}
+.intervSec__tit{
+  font-weight: 700; color: #fff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;/*  라인수 */
+  -webkit-box-orient: vertical;
+  word-wrap:break-word;
+}
+.intervSec__txt{
+  font-weight: 500; color: #fff; opacity: 0.8; margin-bottom: 8px; display: flex; align-items: center;
+}
+.intervSec__txt:last-of-type{margin-bottom: 0;}
+.intervSec__txt span{position: relative;}
+.intervSec__txt span::after{
+  content: ''; width: 1px;
+  position: absolute; top: 50%; transform: translateY(-50%);
+  background-color: #D9D9D9;
+}
+.intervSec__txt span:last-child:after{content:none;}
+.intervSec__txt--crsN{
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;/*  라인수 */
+  -webkit-box-orient: vertical;
+  word-wrap:break-word;
+  width: 90%;
+}
+.intervSec__more{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px; height: 35px;
+  border-radius: 50%;
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  background-color: rgba(255 255 255 / 10%);
+}
+.intervSec__more > figure{width:7.7px; height: 14.76px;}
+/* .intervSec .srchBoxWrap {margin-top: 30px;} */
+
+
+@media (max-width: 767px) {
+  .intervSec .srchFiltWrap{margin-top: 20px;}
+  .intervSec__lst{row-gap: 15px;}
+  .intervSec__info{padding: 12px 15px;}
+  .intervSec__tit{font-size: 16px; line-height: 21px; margin-bottom: 8px;}
+  .intervSec__txt{font-size: clamp(12px, 3vw, 14px); line-height: clamp(16px, 3vw, 19px); flex-wrap: wrap; column-gap: 13px; margin-bottom: clamp(2px, 1vw, 5px); }
+  .intervSec__txt span{word-break: keep-all;}
+  .intervSec__txt span::after{right: -7px; height: 10px;}
+  .intervSec__txt--crsN{width: 100%;}
+  .intervSec__more {display: none;}
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .intervSec__lst{row-gap: 20px;}
+  .intervSec__info{padding: 15px 20px;}
+  .intervSec__tit{font-size: 18px; line-height: 23px; margin-bottom: 10px;}
+  .intervSec__txt{font-size: 16px; line-height: 21px; gap: 17px;}
+  .intervSec__txt span::after{right: -9px; height: 13px;}
+}
+
+@media (min-width: 900px) {
+  .intervSec__item.ratioBox{max-width: unset;}
+  .intervSec__lst{grid-template-columns: repeat(2, 1fr); column-gap: 15px; row-gap: 20px;}
+}
+
+@media all and (min-width:1024px) {
+  .intervSec__lst{column-gap: 20px; row-gap: 30px;}
+  .intervSec__info{padding: 20px 25px;}
+  .intervSec__tit{font-size: 20px; line-height: 25px; margin-bottom: 12px;}
+  .intervSec__txt{font-size: 18px; line-height: 21px; gap: 21px;}
+  .intervSec__txt span::after{right: -11px; height: 16px;}
+  .intervSec__more {width: 38px; height: 38px;}
+  .intervSec__more > figure{width: 9.7px; height: 16.76px;}
+}
+
+@media all and (min-width:1280px) {
+  .intervSec__lst{column-gap: 30px; row-gap: 50px;}
+  .intervSec__info{padding: 25px 30px;}
+  .intervSec__tit{font-size: 23px; line-height: 27px;}
+
+}

@@ -1,0 +1,150 @@
+/* 
+---------------------------------------------------------------------
+
+★ 파일 안내 ★
+
+그린 채널 공통 영역에 스타일을 적용합니다.
+단, 페이지별로 그린 채널 박스의 사이즈, 슬라이드의 갯수 등은 달리 설정할 수 있습니다.
+
+- grnSeminar.css, jobManager.css 와 동일하게 적용된 부분이 있음
+
+<연결된 뷰>
+- mainPage.php
+- grnChannel.php
+---------------------------------------------------------------------
+*/
+
+/* 그린 채널 리스트 페이지 별도 */
+.grnChannelSec .cdChannelItemWrap{display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 4%; row-gap: 40px;}
+
+.grnChannelSec .cdChannelItem__txt{
+	display: flex; align-items: flex-end;
+	opacity: 0;
+	transform: translateY(10px);
+	transition: opacity 0.3s ease, transform 0.3s ease;
+	position: absolute; top: 0; left: 0; 
+	width: 100%; height: 100%; padding: 30px 20px;
+	font-weight: 500; color: #fff;
+	background-image: linear-gradient(180deg, transparent, black);
+}
+.grnChannelSec .cdChannelItem__txt span{
+	overflow: hidden; 
+	text-overflow: ellipsis; 
+	display: -webkit-box;
+	-webkit-line-clamp: 6;/*  라인수 */
+	-webkit-box-orient: vertical;
+	word-wrap:break-word;
+}
+.grnChannelSec .cdChannelItem:hover .cdChannelItem__txt,
+.grnChannelSec .cdChannelItem.show-hidden .cdChannelItem__txt {
+  transform: translateY(0); opacity: 1;
+}
+
+
+/* ===== 그린 채널 공통 카드 ===== */
+a.cdChannelItem {
+	position: relative; width: 100%; display: flex;
+	overflow: hidden; margin-bottom: 12px;
+}
+.ratioBox.cdChannelItem{ max-width: 305px; max-height: 450px; --ratio: 68 / 100;}
+.cdChannelItem__mark{position: absolute; display: flex; align-items: center; column-gap: 6px; flex-wrap: wrap;}
+.cdChannelItem__mark span{
+	font-weight: 500; color: #fff; white-space: nowrap;
+	background-color: rgba(0 0 0 / 40%); border-radius: 4px;
+	display: flex; align-items: center; justify-content: center;
+}
+span.cdChannelItem__mark--dark {background-color: rgba(0 0 0 / 70%);}
+.cdChannelItem__tit{
+	font-weight: 700; color: var(--clr_black_mid);
+	margin-bottom: 10px; 
+	overflow: hidden;
+	text-overflow: ellipsis;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	word-wrap: break-word;
+} 
+.cdChannelItem__views{
+	font-weight: 500; color: var(--clr_black_exMid); white-space: nowrap;
+	display: flex; align-items: center; gap: 8px; row-gap: 5px;
+	flex-wrap: wrap;
+}
+.cdChannelItem__snsGrp{display: flex; align-items: center; gap: 4px;}
+.cdChannelItem__sns{
+	width: 23px; height: 23px; border-radius: 50px;
+	display: flex; align-items: center; justify-content: center;
+}
+.cdChannelItem__sns img{width:auto;}
+.cdChannelItem__sns--insta{background-image:url(../_img/footer/sns/sns_insta_bg.svg); padding-top: 1px;}
+.cdChannelItem__sns--face{background-color: #0866FF; padding-top: 1px; padding-left: 1px;}
+.cdChannelItem__sns--ytb{background-color: #FF0033; padding-top: 2px;}
+.cdChannelItem__sns--blog{background-color: #03C75A; padding-top: 2px;}
+.cdChannelItem__sns--grn{background-color: var(--clr_blue_mn); padding-right: 1px;}
+.cdChannelItem__sns--insta img{width: 11.5px; height: 11.5px;}
+.cdChannelItem__sns--face img{width: 5.62px; height: 10.86px;}
+.cdChannelItem__sns--ytb img{width: 13.42px; height: 9.26px;}
+.cdChannelItem__sns--blog img{width: 12.01px; height: 11.18px;}
+.cdChannelItem__sns--grn img{width: 9.97px; height: 9.97px;}
+/* ---------------------------------------- */
+
+@media (min-width: 580px) {
+	/* 그린 채널 리스트 페이지 별도 */
+	.grnChannelSec .cdChannelItemWrap{grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 3%;}
+} 
+
+@media (max-width: 767px) { 
+	/* 그린 채널 리스트 페이지 별도 */
+	.grnChannelSec .cdChannelItem__txt{font-size: 13px; line-height: 19px; padding: 6% 5%;}
+	.grnChannelSec .cdChannelItem__txt span{-webkit-line-clamp: 5;/*  라인수 */}
+
+  /* ===== 그린 채널 공통 카드 ===== */
+	.cdChannelItem__sns--face{padding-left: 0px; padding-right: 1px;}
+	.cdChannelItem__sns--ytb{padding-top: 0px;}
+	.cdChannelItem__sns--blog{padding-top: 2px;}
+	.cdChannelItem__sns--grn{padding-right: 1px;}
+
+	a.cdChannelItem {border-radius: 9px;}
+	.cdChannelItem__mark{top: 12px; left: 12px; column-gap: 5px; row-gap: 5px; margin-right: 5px;}
+	.cdChannelItem__mark span{font-size: 11px; line-height: 15px; padding: 4px 6px 3px;}
+	a.cdChannelItem{margin-bottom: 8px;}
+	.cdChannelItem__tit{font-size: 13px; line-height: 19px; height: 38px; margin-bottom: 8px;}
+	.cdChannelItem__txtGrp:has(.cdChannelItem__snsGrp) .cdChannelItem__tit{margin-bottom: 12px;}
+	.cdChannelItem__views{font-size: 12px; line-height: 14px;}
+	.cdChannelItem__snsGrp{gap: 7px;}
+	.cdChannelItem__sns{width: 22px; height: 22px;}
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+	/* 그린 채널 리스트 페이지 별도 */
+	.grnChannelSec .cdChannelItem__txt{font-size: 14px; line-height: 22px; padding: 15px 10px;}
+
+  /* ===== 그린 채널 공통 카드 ===== */
+  a.cdChannelItem{border-radius: 15px;}
+  .cdChannelItem__mark{top: 15px; left: 15px;}
+  .cdChannelItem__mark span{font-size: 12px; line-height: 16px; padding: 4px 8px;}
+  .cdChannelItem__tit{font-size: 15px; line-height: 22px; height: 44px;}
+  .cdChannelItem__views{font-size: 14px; line-height: 17px;}
+}
+@media (min-width: 900px) {
+	/* 그린 채널 리스트 페이지 별도 */
+	.grnChannelSec .cdChannelItemWrap{grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 20px;}
+}
+
+@media all and (min-width: 1024px){
+	/* 그린 채널 리스트 페이지 별도 */
+	.grnChannelSec .cdChannelItem__txt{font-size: 15px; line-height: 24px; padding: 20px 15px;}
+
+	/* ===== 그린 채널 공통 카드 ===== */
+	a.cdChannelItem{border-radius: 18px;}
+	.cdChannelItem__mark{top: 20px; left: 20px;}
+	.cdChannelItem__mark span{font-size: 14px; line-height: 18px; border-radius: 6px; padding: 4px 10px;}
+	.cdChannelItem__tit{font-size: 16px; line-height: 24px; height: 48px;}
+	.cdChannelItem__views{font-size: 16px; line-height: 19px;}
+}
+
+@media all and (min-width: 1280px){
+	/* 그린 채널 리스트 페이지 별도 */
+	.grnChannelSec .cdChannelItemWrap{row-gap: 50px;}
+	.grnChannelSec .cdChannelItem__txt{font-size: 17px; line-height: 27px; padding: 30px 20px;}
+
+}

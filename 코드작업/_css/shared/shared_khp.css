@@ -1,0 +1,100 @@
+/* 
+==========================================================================
+☑️ 패밀리 사이트 공유 코드 관리 규칙 _ (파생) ☑️
+==========================================================================
+이 파일은 여러 원본 파일에서 파생되어 모아진 [공유 파일]입니다.
+이 파일에 있는 모든 코드는 단독으로 수정하면 안 되며, 반드시 원본 파일과
+싱크(동일한 상태)가 완벽히 유지되어야 합니다.
+
+[코드 출처]
+common.css, component.css 
+
+
+[작업 원칙]
+1. 이 파일의 코드를 수정, 별도 추가, 삭제해야 할 경우는 없습니다.
+2. 원본 파일과 이 파일의 코드가 항상 100% 일치하는지 확인해야 합니다.
+3. 원본 파일에는 ⚠️shared_OOO⚠️과 같은 방식으로 표식이 붙어 있습니다.
+==========================================================================
+*/
+
+
+:root{
+  --clr_black_mn:     #161616;
+  --clr_black_mid:    #222222;
+  --clr_black_midSub: #333333;
+  --clr_black_sub:    #2E2E2E;
+  --clr_black_ex:     #555555;
+  --clr_black_exMid:  #777777;
+  --clr_black_exLgt:  #888888;
+  --clr_blue_mn:      #0080FF;
+  --clr_blue_sb:      #0051FF;
+  --clr_blue_mid:     #006cba; /* 미사용 */
+  --clr_blue_dark:    #0a4aa8;
+  --clr_navy_light:   #3674B2; /* 미사용 */
+  --clr_red_pale:     #FEEFEE;
+  --clr_red_deep:     #C4131F;
+  --clr_red_prim:     #DB1522;
+	--clr_red_soft:     #FE5655;
+	--clr_red_coral:    #FF6E61;
+  --clr_org_dark:     #F4361E;
+	--clr_org_light:    #FE9E55;
+	--clr_grn_jungle:   #29AB87;
+  --clr_smWhite:      #F7F8FA;
+  --clr_smGray:       #F5F5F7;
+  --mix_clr_btr:      #EEEEEE;
+  --mix_clr_dkr:      #E6E6E6;
+  --mix_brdr_btrDkr:  1px solid #e6e6e6;
+  --brdr_blue:        1px solid #0080FF;
+}
+
+
+
+/* ----- 모달 공통 설정 1 / 모달 공통 설정 2 ----- */
+body:has(.blocker),
+html:has(.blocker) {overflow-y: hidden;}
+
+.modal{box-shadow:unset !important; width: 91.5% !important;}
+.blocker:has(.comModal1), .blocker:has(.comModal2){background-color: rgba(0 0 0 / 50%);}
+.modal.comModal1, .modal.comModal2{box-shadow: unset; background-color: #fff; padding: 30px; width: 91.5%; max-width: fit-content;}
+/* --------------------------- */
+
+/* ----- 모달 공통 설정 2 ----- */
+.blocker{padding: 80px 0 60px !important; z-index: 100000 !important;}
+.blocker::-webkit-scrollbar{display:none;}
+.modal.comModal2{
+  max-width: 1080px !important; width: 91.5% !important;
+  box-shadow: 0 0 0 rgb(0, 0, 0, 50%) !important; border-radius: 18px !important;
+  padding: 40px 0 !important;
+}
+#previewPop.comModal2{width: fit-content !important;}
+.close-modal {
+  background-image: url(../_img/com/comOffBtn.svg) !important;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: 14px 14px !important;
+  width: 14px !important;
+  height: 14px !important;
+  width: 14px;
+  top: -23px !important;
+  right: 0 !important;
+  filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(7490%) hue-rotate(227deg) brightness(101%) contrast(101%);
+}
+
+
+@media (max-width: 767px) {
+  /* ----- 모달 공통 설정1 / 모달 공통 설정 2 ----- */
+  .modal.comModal1,.modal.comModal2{border-radius: 9px !important; padding: 20px 15px;}
+  /* --------------------------- */
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* ----- 모달 공통 설정1 / 모달 공통 설정 2 ----- */
+  .modal.comModal1,.modal.comModal2{border-radius: 15px !important; padding: 20px;}
+  /* --------------------------- */
+}
+
+@media all and (min-width:1024px){
+  /* ----- 모달 공통 설정1 / 모달 공통 설정 2 ----- */
+  .modal.comModal1,.modal.comModal2{border-radius: 18px !important;}
+  /* --------------------------- */
+}

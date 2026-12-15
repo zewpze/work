@@ -1,0 +1,87 @@
+/* 
+---------------------------------------------------------------------
+
+★ 파일 안내 ★
+
+[ grid 스타일 동일한 페이지 ]
+
+- 현장면접·작품발표(workPres.css),
+- 포트폴리오(portfolio.css)
+- 언론보도&뉴스(grnNews.css)
+
+  (조금씩 차이가 있을 수는 있습니다.)
+
+---------------------------------------------------------------------
+*/
+.grnNewsSec__lst{display: grid; grid-template-columns: repeat(1, 1fr); row-gap: 30px;}
+.grnNewsSec__item{
+  border-radius: 9px; overflow: hidden;
+  background-color: var(--clr_smGray); max-width: 350px; margin: 0 auto;
+}
+.grnNewsSec__thumb{position: relative;}
+.grnNewsSec__thumb.ratioBox{--ratio: 1.72 / 1; max-height: 240px;}
+.grnNewsSec__newMark{
+  position: absolute;
+  font-weight: 500; color: #fff; white-space: nowrap;
+	background-color: rgba(0 0 0 / 70%);
+	padding: 4px 10px; border-radius: 4px;
+	display: flex; align-items: center; justify-content: center;
+}
+.grnNewsSec__tit{font-weight: 700; color: var(--clr_black_mid); margin-bottom: 12px;}
+.grnNewsSec__tit,
+.grnNewsSec__txt{
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;/*  라인수 */
+  -webkit-box-orient: vertical;
+  word-wrap:break-word;
+}
+.grnNewsSec__txt{
+  font-weight: 500; color: var(--clr_black_exMid);
+  font-size: 14px; line-height: 21px; height: 42px;
+}
+.grnNewsSec__txt--count{height: unset !important; line-height: normal !important; margin-bottom: unset !important; text-align: right;}
+
+
+
+@media (min-width: 580px) {
+  .grnNewsSec__item{max-width: unset;}
+  .grnNewsSec__lst{grid-template-columns: repeat(2, 1fr); column-gap: 15px;}
+} 
+
+@media (max-width: 767px) { 
+  .grnNewsSec__lst{column-gap: 3%;}
+  .grnNewsSec__info{padding: 12px;}
+  .grnNewsSec__tit{font-size: 15px; line-height: 22px; margin-bottom: 10px; height: 44px;}
+  .grnNewsSec__txt{margin-bottom: 15px; }
+  .grnNewsSec__thumb.ratioBox{max-height: unset;}
+  .grnNewsSec__newMark{
+    top: 12px; left: 12px;
+    font-size: 11px; line-height: 15px; padding: 4px 6px 3px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .grnNewsSec__lst{grid-template-columns: repeat(2, 1fr); column-gap: 3%;}
+  .grnNewsSec__newMark{top: 15px; left: 15px; font-size: 12px; line-height: 16px; padding: 4px 8px;}
+  .grnNewsSec__info{padding: 15px;}
+  .grnNewsSec__tit{font-size: 16px; line-height: 23px; height: 46px;}
+  .grnNewsSec__txt{margin-bottom: 18px;}
+}
+
+@media (min-width: 900px) {.grnNewsSec__lst{grid-template-columns: repeat(3, 1fr); column-gap: 15px;}}
+
+@media all and (min-width: 1024px){
+  .grnNewsSec__lst{row-gap: 40px;}
+  .grnNewsSec__newMark{top: 20px; left: 20px; font-size: 14px; line-height: 18px; border-radius: 6px; padding: 4px 10px;}
+  .grnNewsSec__info{padding: 20px;}
+  .grnNewsSec__tit{font-size: 18px; line-height: 24px; height: 48px;}
+  .grnNewsSec__txt{font-size: 15px; line-height: 22px; margin-bottom: 20px; height: 44px;}
+}
+
+@media all and (min-width: 1280px){
+  .grnNewsSec__lst{row-gap: 50px;}
+  .grnNewsSec__tit{font-size: 20px; line-height: 27px; height: 54px;}
+  .grnNewsSec__txt{font-size: 16px; line-height: 24px; margin-bottom: 20px; height: 48px;}
+}

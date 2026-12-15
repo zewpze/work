@@ -1,0 +1,48 @@
+@font-face {
+font-family: 'Noto Sans KR';
+font-style: normal;
+font-weight: 100;
+src: local('Noto Sans Thin'), local('NotoSans-Thin'),
+url(../_font/NotoSans/NotoSans-Thin.woff2) format('woff2'),
+url(../_font/NotoSans/NotoSans-Thin.woff) format('woff');
+}
+@font-face {
+font-family: 'Noto Sans KR';
+font-style: normal;
+font-weight: 300;
+src: local('Noto Sans Light'), local('NotoSans-Light'),
+url(../_font/NotoSans/NotoSans-Light.woff2) format('woff2'),
+url(../_font/NotoSans/NotoSans-Light.woff) format('woff');
+}
+@font-face {
+font-family: 'Noto Sans KR';
+font-style: normal;
+font-weight: 400;
+src: local('Noto Sans Regular'), local('NotoSans-Regular'),
+url(../_font/NotoSans/NotoSans-Regular.woff2) format('woff2'),
+url(../_font/NotoSans/NotoSans-Regular.woff) format('woff');
+}
+@font-face {
+font-family: 'Noto Sans KR';
+font-style: normal;
+font-weight: 500;
+src: local('Noto Sans Medium'), local('NotoSans-Medium'),
+url(../_font/NotoSans/NotoSans-Medium.woff2) format('woff2'),
+url(../_font/NotoSans/NotoSans-Medium.woff) format('woff');
+}
+@font-face {
+font-family: 'Noto Sans KR';
+font-style: normal;
+font-weight: 700;
+src: local('Noto Sans Bold'), local('NotoSans-Bold'),
+url(../_font/NotoSans/NotoSans-Bold.woff2) format('woff2'),
+url(../_font/NotoSans/NotoSans-Bold.woff) format('woff');
+}
+@font-face {
+font-family: 'Noto Sans KR';
+font-style: normal;
+font-weight: 900;
+src: local('Noto Sans Black'), local('NotoSans-Black'),
+url(../_font/NotoSans/NotoSans-Black.woff2) format('woff2'),
+url(../_font/NotoSans/NotoSans-Black.woff) format('woff');
+}

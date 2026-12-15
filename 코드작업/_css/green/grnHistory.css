@@ -1,0 +1,186 @@
+/* 기관 연혁 */
+
+.grnHistSec__yr{
+  position: relative;  min-width: fit-content;
+  display: flex; align-items: center; justify-content: space-between; column-gap: 30px;
+  padding-top: 12px;
+  border-top: 2px solid #d9d9d9;
+}
+.grnHistSec__yr::-webkit-scrollbar{display:none;}
+.grnHistSec .comTabScrollWrap:has(.mnuScroll)::after{
+  top: 50%; transform: translateY(-50%);
+}
+.grnHistSec__yr.mnuScrollWrap{padding-right: 50px;}
+.grnHistSec__yr li{font-weight: 500; color: #d2d2d2; cursor: pointer;}
+.grnHistSec__yr > li:not(.grnHistSec__yrLine){flex:0 0 auto; position: relative; z-index: 1;}
+.grnHistSec__yr li:last-child{padding-right: 28.81px;}
+.grnHistSec__yr li.lstActive{color: var(--clr_black_mid);}
+.grnHistSec__yrLine{
+  position: absolute; left: 0; top: -2px;
+  width: 0; max-width: 1280px; height: 2px;
+  background-color: var(--clr_black_mid);
+  pointer-events: none;
+  transition: width .5s ease-in-out;
+  z-index: 0;
+}
+
+.grnHistSec__cont{ display: none !important; flex-direction: column;}
+.grnHistSec__cont.active{display: flex !important;}
+.grnHistSec__wrap{
+  display: flex; align-items: stretch; justify-content: space-between;
+  flex-direction: column; row-gap: 50px;
+}
+#yearTabArchive .grnHistSec__grn{display: none;}
+.grnHistSec__grnImg{border-radius: 9px; overflow: hidden; margin-bottom: 20px;}
+.ratioBox.grnHistSec__grnImg{--ratio: var(--ratio_course); max-width: 300px;}
+.grnHistSec__grnTxt{font-weight: 500; color: var(--clr_black_mid); word-break: keep-all;}
+
+.grnHistSec__hist{
+  border-left: 1px solid #d9d9d9;
+  flex: 1; display: flex; flex-direction: column;
+  position: relative;
+}
+.grnHistSec__hist::after {
+  content: '';
+  width: 1px; height: 70px;
+  position: absolute; bottom: -70px; left: -1px;
+  background-color: #d9d9d9;
+}
+.grnHistSec__wrap:last-child .grnHistSec__hist::after{
+  content: none;
+}
+.grnHistSec__yrTit{position: relative; font-weight: 700; color: var(--clr_blue_mn);}
+.grnHistSec__yrTit::after{
+  content: '';
+  width: 40px; height: 2px;
+  background-color: var(--clr_blue_mn);
+  position: absolute; top: 48%; transform: translateY(-50%);
+}
+.grnHistSec__yrTit::before{
+  content: '';
+  width: 12px; height: 12px;
+  background-color: var(--clr_blue_mn);
+  border: 6px solid #E5F2FF;
+  border-radius: 50%;
+  position: absolute; top: 48%; transform: translateY(-50%);
+}
+.grnHistSec__mthLstGrp{
+  display: flex; flex-direction: column;
+}
+.grnHistSec__mthLst{display: flex; flex-direction: column; row-gap: 12px;}
+.grnHistSec__wrap:last-child .grnHistSec__mthLst:last-child{padding-bottom: 50px;}
+
+.grnHistSec__mthTit{
+  position: relative;
+  font-weight: 700; color: var(--clr_black_mid);
+}
+.grnHistSec__mthTit::after{
+  content: '';   
+  width: 40px; height: 2px;
+  background-color: var(--clr_black_mid);
+  position: absolute; top: 48%; transform: translateY(-50%);
+}
+.grnHistSec__mthTit::before{
+  content: '';
+  width: 12px; height: 12px;
+  background-color: var(--clr_black_mid); border-radius: 50%;
+  position: absolute; top: 48%; transform: translateY(-50%);
+}
+.grnHistSec__mthTxt{display: flex; flex-direction: column; row-gap: 12px;}
+.grnHistSec__mthTxt li{
+  position: relative;
+  font-weight: 500; color: var(--clr_black_exMid);
+  padding-left: 15px;
+}
+.grnHistSec__mthTxt li::after{
+  content: '•'; font-weight: inherit; font-size: inherit; color: inherit;
+  position: absolute; top:0; left: 0; 
+}
+
+
+
+
+@media (max-width: 540px) {
+  .grnHistSec__grnImg{margin: 0 auto; margin-bottom: 20px;}
+  .grnHistSec__grnTxt{text-align: center;}
+}
+
+@media (max-width: 767px) {
+  .grnHistSec__yrTab{margin-top: 40px; margin-bottom: 55px;}
+  .grnHistSec__yr li{font-size: 14px;}
+  .grnHistSec__yr li:last-child{padding-right: unset;}
+
+  .grnHistSec__cont{row-gap: 50px;}
+  .grnHistSec__grnTxt{font-size: 13px; line-height: 19px;}
+  .grnHistSec__hist{padding-left: 20px; row-gap: 50px;}
+  .grnHistSec__hist::after{bottom: -50px;}
+  .grnHistSec__mthLstGrp{row-gap: 50px;}
+  .grnHistSec__yrTit,
+  .grnHistSec__mthTit{font-size: 16px;}
+  .grnHistSec__yrTit::before{left: -30px; width: 10px; height: 10px; border: 5px solid #E5F2FF;}
+  .grnHistSec__yrTit::after{left: -15px; width: 12px;}
+  .grnHistSec__mthTit::before{left: -26px; width: 10px; height: 10px;}
+  .grnHistSec__mthTit::after{left: -16px; width: 12px;}
+  .grnHistSec__mthTxt li{font-size: 13px; line-height: 19px; padding-left: 10px;}
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .grnHistSec__yrTab{margin-top: 50px; margin-bottom: 70px;}
+  .grnHistSec__yr li{font-size: 16px;}
+
+  .grnHistSec__cont{row-gap: 60px;}
+  .grnHistSec__grnTxt{font-size: 15px; line-height: 22px;}
+  .grnHistSec__hist{padding-left: 40px; row-gap: 60px;}
+  .grnHistSec__hist::after{bottom: -60px;}
+  .grnHistSec__mthLstGrp{row-gap: 60px;}
+  .grnHistSec__yrTit,
+  .grnHistSec__mthTit{font-size: 18px;}
+  .grnHistSec__yrTit::before{left: -52px;}
+  .grnHistSec__yrTit::after{width: 28px; left: -34px;}
+  .grnHistSec__mthTxt li{font-size: 15px; line-height: 22px;}
+  .grnHistSec__mthTit::before{left: -46px;}
+  .grnHistSec__mthTit::after{width: 28px; left: -34px;}
+}
+
+@media (min-width: 1024px) {
+  .grnHistSec__yrTab{margin-top: 60px; margin-bottom: 94px;}
+  .grnHistSec__yr li{font-size: 18px;}
+
+  .grnHistSec__cont{row-gap: 70px;}
+  .grnHistSec__wrap{flex-direction: row; column-gap: 50px;}
+  #yearTabArchive .grnHistSec__grn{display: block;}
+  .grnHistSec__grn {max-width: 300px; width: 100%;}
+  .grnHistSec__grnTxt{font-size: 16px; line-height: 24px;}
+  .grnHistSec__hist{padding-left: 50px; row-gap: 70px;}
+  .grnHistSec__hist::after{bottom: -70px;}
+  .grnHistSec__mthLstGrp{row-gap: 70px;}
+  .grnHistSec__yrTit::before{left: -62px;}
+  .grnHistSec__yrTit::after{width: 36px; left: -45px;}
+  .grnHistSec__yrTit,
+  .grnHistSec__mthTit{font-size: 20px;}
+  .grnHistSec__mthTit::before{left: -57px;}
+  .grnHistSec__mthTit::after{width: 36px; left: -45px;}
+  .grnHistSec__mthTxt li{font-size: 17px; line-height: 26px;}
+}
+
+@media (min-width: 1280px) {
+  .grnHistSec__yr li{font-size: 20px;}
+  .grnHistSec__yr li:last-child{padding-right: 28.81px;}
+  .grnHistSec__wrap{column-gap: 50px;}
+  .grnHistSec__grn {max-width: 350px;}
+  .ratioBox.grnHistSec__grnImg{max-width: 413px; max-height: 240px;}
+  .grnHistSec__hist{padding-left: 50px;}
+  .grnHistSec__yrTit,
+  .grnHistSec__mthTit{font-size: 22px; line-height: 25px;} 
+}
+
+@media (min-width: 1400px) {
+  .grnHistSec__wrap{column-gap: 69px;}
+  .grnHistSec__grn {max-width: 413px;}
+  .grnHistSec__hist{padding-left: 57px;}
+  .grnHistSec__yrTit::after,
+  .grnHistSec__mthTit::after{left: -52px;}
+  .grnHistSec__yrTit::before{left: -70px;}
+  .grnHistSec__mthTit::before{left: -64px;}
+  .grnHistSec__mthTxt li{font-size: 18px;}
+}

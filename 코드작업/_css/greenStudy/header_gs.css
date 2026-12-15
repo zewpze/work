@@ -1,0 +1,163 @@
+/* ----- 사이드 메뉴 ----- */
+body:has(.stuAdmInGsSec) .sideBarGs.open,
+body:has(.authActionsSec) .sideBarGs.open,
+body:has(.stuAdmInGsSec) .menuToggle__side,
+body:has(.authActionsSec) .menuToggle__side{display: none;}
+body:has(.stuAdmInGsSec):has(.sideBarGs.open) .mainGs,
+body:has(.authActionsSec):has(.sideBarGs.open) .mainGs,
+body:has(.stuAdmInGsSec):has(.sideBarGs.open) .footerGs,
+body:has(.authActionsSec):has(.sideBarGs.open) .footerGs{width: 100% !important; margin-left: unset !important;}
+
+.sideBarGs{
+  width: 260px; height: 100%;
+  position: fixed;
+  top: 0; z-index: 2000;
+  background-color: #fefefe;
+  border-right: var(--mix_brdr_btrDkr);
+  box-shadow: 1px 0px 5px -1px rgb(0 0 0 / 9%);
+  left: -260px; /* 기본 닫힘 상태 */
+  width: 260px;
+  transition: left 0.3s ease;
+}
+.sideBarGs.open{ left: 0; /* 열림 상태 */}
+.sideBarGs__wrap{width: 100%; padding: 0 20px; margin: 0 auto;}
+.sideBarGs__logo{
+  width: fit-content; height: 60px; display: flex; align-items: center; justify-content: center;
+  margin: 0 auto;
+}
+.sideBarGs__logoImg{display: flex;}
+.sideBarGs__logoImg img{width: auto;}
+.sideBarGs__lstGrp{
+  display: flex; flex-direction: column; row-gap: 25px;
+  width: 100%;
+  margin-top: 30px;
+}
+.sideBarGs__lst a{
+  font-size: 16px; font-weight: 500; color:var(--clr_black_mn);
+  height: 44px; line-height: 45px; border-radius: 7px;
+  cursor: pointer; display: block; padding: 0 20px;
+}
+.sideBarGs__lst a:hover,
+.sideBarGs__lst.on a{background-color: #f0f7ff; font-weight: 700;}
+
+/* 메뉴 별도 설정 */
+.sideBarGs__hdrLstGrp{display: none;}
+
+/* ----- 헤더 ----- */
+.headerGs{
+  position: fixed; top: 0; right: 0; z-index: 1000;
+  width: 100%; height: 60px;
+  background-color: #456ee7;
+  padding: 0 20px; transition: left 0.3s ease;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.headerGs__logoImg{display: flex;}
+.headerGs__logoImg img{width: auto; filter: brightness(0) saturate(100%) invert(95%) sepia(100%) saturate(1%) hue-rotate(175deg) brightness(107%) contrast(102%);}
+.headerGs__right{
+  display: flex; align-items: center; justify-content: flex-end; gap: 15px;
+}
+.headerGs *{color: #fff; font-size: 14px; font-weight: 500;}
+.headerGs__logInfo{display: flex; align-items: center; gap: 15px;}
+.headerGs__logInfo p{font-weight:400;}
+
+.headerGs__btn{padding: 10px 14px; border-radius: 6px; white-space: nowrap;}
+.headerGs__btn--white{background-color: #fff; color: #416ae1;}
+.headerGs__btn--blue{background-color: #678bf3;}
+
+/* 헤더 메뉴 수정 */
+.menuToggle__header{display: none;}
+/* ==== */
+
+.menuToggle__side{
+  position: absolute; right: -24px; top: 136px; transform: translateY(-50%);
+  background-color: #456ee7;
+  display: flex; align-items: center; justify-content: center;
+  width: 24px; height: 36px;
+  border-radius: 0 7px 7px 0;
+}
+.menuToggle__side span{display: none;}
+.menuToggle__side:after{
+  content: url(../_img/greenStudy/com/arrow_right.svg);
+  position: absolute;
+  top: 50%; left: 50%; transform: translate(-50%, -50%);
+  background-size: cover; height: 16px;
+}
+.menuToggle__side:after{filter: invert(1);}
+body:has(.sideBarGs.open) .menuToggle__side:after{transform:translate(-50%, -50%) rotate(180deg); left: calc(50% - 1px); height: 18px;}
+
+/*  footer(css 설정이 많이 없어  header 파일에 추가함) */
+.footerGs{transition: all 0.3s ease;}
+
+
+@media (max-width: 767px) {
+  /* ----- 사이드 메뉴 ----- */
+  .sideBarGs__logo{margin:unset;}
+  .sideBarGs.open{width: 100%; overflow-y: auto; padding-bottom: 40px;}
+  .menuToggle__side{display: none;}
+  body:has(.stuAdmInGsSec) .sideBarGs.open,
+  body:has(.authActionsSec) .sideBarGs.open{display: block;}
+  body:has(.sideBarGs.open) .menuToggle__side {
+    right: 18px; top: 30px;
+    width: 25px; height: 22px;
+    cursor: pointer;  border: none;
+    background: transparent; padding: 0;
+    display: block;
+  }
+  body:has(.sideBarGs.open) .menuToggle__side span {
+    position: absolute; top: 50%; left: 0;
+    width: 100%; height: 1px;
+    background: var(--clr_black_ex); border-radius: 2px;
+    display: block;
+  }
+  body:has(.sideBarGs.open) .menuToggle__side span:nth-child(1) {
+    transform: rotate(45deg);
+  }
+  body:has(.sideBarGs.open) .menuToggle__side span:nth-child(2) {
+    transform: rotate(-45deg);
+  }
+  body:has(.sideBarGs.open) .menuToggle__side:after{transform: translate(-50%, -50%); content:none;}
+  .sideBarGs__lstGrp {
+    row-gap: 12px; margin-top: 25px; padding-bottom: 25px;
+    border-bottom: var(--mix_brdr_btrDkr);
+  }
+  .sideBarGs__lst a{font-size: 14px; height: 34px; line-height: 34px; padding: unset;}
+  .sideBarGs__lst a:hover, .sideBarGs__lst.on a{background-color: unset; font-weight: 500;}
+
+  /* 메뉴 별도 설정 */
+  .sideBarGs__hdrLstGrp{ display: flex; flex-direction: column; row-gap: 12px; margin-top: 25px;}
+  .sideBarGs__hdrLst{
+    display: flex; align-items: center; justify-content: flex-start;
+    font-size: 14px; color: var(--clr_black_ex);
+  }
+  .sideBarGs__hdrLst p, .sideBarGs__hdrLst a{padding: unset;}
+  .sideBarGs__hdrLstGrp .sideBarGs__mov{height: 34px; line-height: 34px;}
+  .sideBarGs__hdrLstGrp .sideBarGs__logOut{
+    width: 100%; height: 40px;
+    margin-top: 10px; margin-bottom: 5px;
+    background: var(--clr_smWhite); border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+  } 
+
+  /* ----- 헤더 ----- */
+  .headerGs *{font-size: 13px;}
+  .headerGs{column-gap: 50px;}
+  .headerGs__logInfo{gap: 10px;}
+  .headerGs__btn{padding: 8px 10px;}
+  .headerGs__right{gap: 10px;}
+  
+  /* 헤더 수정 */
+  .headerGs__right{display: none;}
+  .menuToggle__header {
+    width: 22px; height: 16px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    cursor: pointer; border: none; background: transparent;
+    padding: 0;
+  }
+  .menuToggle__header span {
+    display: block;
+    height: 1px;
+    background: #fff;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+}

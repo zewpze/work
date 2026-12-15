@@ -1,0 +1,33 @@
+.recruitmentWrtSec.component textarea{min-height: 100px;}
+.recruitmentWrtSec__tbl{margin-bottom: 80px;}
+.recruitmentWrtSec__tbl:last-of-type{margin-bottom: unset;}
+.recruitmentWrtSec__coLogo img{
+  width: auto;
+  max-width: 110px;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (max-width: 767px) {
+  .recruitmentWrtSec.component textarea{min-height: 140px;}
+  .recruitmentWrtSec .comTitHead-tp1-lgTit{margin-bottom: 30px !important;}
+  .recruitmentWrtSec__tbl{margin-bottom: 60px;}
+  .recruitmentWrtSec__coLogo{height: 24px;}
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .recruitmentWrtSec .comTitHead-tp1-lgTit{margin-bottom: 40px !important;}
+  .recruitmentWrtSec__coLogo{height: 30px;}
+}
+
+@media (min-width: 1024px) {
+  .recruitmentWrtSec .comTitHead-tp1-lgTit{margin-bottom: 50px !important;}
+  .recruitmentWrtSec__coLogo{height: 32px;}
+}
+@media (min-width: 1280px) {
+  .recruitmentWrtSec__coLogo{height: 34px;}
+}
+
+@media (min-width: 1400px) {
+  .recruitmentWrtSec__coLogo{height: 38px;}
+}

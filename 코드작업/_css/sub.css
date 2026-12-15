@@ -1,0 +1,547 @@
+
+/* 
+---------------------------------------------------------------------
+
+★ 파일 안내 ★
+
+'서브페이지 구조용 패턴 스타일'을 설정하는 곳으로, 서브페이지에서 반복적으로 쓰이는 패턴을 위한 공통 css입니다.
+(예: 페이지 타이틀, 섹션 타이틀, 공통 탭)
+
+[ .comWrap--1080 적용 규칙 ]
+- 게시판 형식(com_board.css 연결되어 있음) / (* 단 게시판 리스트 페이지는 1280px)
+- 정보 입력 폼 페이지
+- 홈페이지 리뉴얼 전에 생성되었던 가로 너비 최대 1080px 설정 페이지 (1280로 변경 X)
+(* 이 외에 1080px 사이즈로 설정된 시안은 작업 전 팀장님과 상의하여 결정 )
+
+---------------------------------------------------------------------
+*/
+
+main{height: auto;}
+
+.comWrap{width:91.5%;  margin: 0 auto;}
+.comWrap--1080{max-width: 1080px;}
+.comWrap--1280{max-width: 1280px;}
+
+.comSec{padding: 80px 0; height: auto;}
+/* --------------------------- */
+
+/* 
+[ 서브 배너 적용 tp1 ]
+과정목록      : subBnr_tp1_bg1
+취업현황      : subBnr_tp1_bg2
+작품발표      : subBnr_tp1_bg3
+취업지원시스템 : subBnr_tp1_bg4
+
+[ 서브 배너 적용 tp2 ]
+기관소개      : subBnr_tp2_bg1 
+왜그린인가    : subBnr_tp2_bg2
+지원제도 안내 : subBnr_tp2_bg3
+*/
+
+
+/* ----- 서브 배너 type1 ----- */
+body:has(.comSbBnr-tp1):has(.secTitBox-tp1) .comSbBnr-tp1{margin-bottom:unset;}
+body:has(.comSbBnr-tp1):has(.comTab03Wrap) .comSbBnr-tp1{margin-bottom: 30px;}
+.comSbBnr-tp1{
+  width: 91.5%; height: 164px; border-radius: 9px;
+  position: relative; overflow: hidden; padding: 30px; 
+  display: flex; align-items: center; justify-content: flex-start;
+}
+.comSbBnr-tp1__bg{
+  position: absolute; top: 0; left: 0; z-index: 0;
+  width: 100%; height: 100%; background-color: var(--clr_smGray);
+}
+.comSbBnr-tp1__bg img{height: 100%; display: none;}
+.comSbBnr-tp1__txtGrp{display: flex; flex-direction: column; row-gap: 10px;  z-index: 1;}
+.comSbBnr-tp1__sbTit{font-weight: 700; color: var(--clr_black_mid);}
+.comSbBnr-tp1__mnTit{
+  font-weight: 700; color: var(--clr_black_mid); word-break: keep-all;
+}
+.comSbBnr-tp1__mnTit--blue{color: var(--clr_blue_mn);}
+.comSbBnr-tp1__sbTxt{font-weight: 500; color: var(--clr_black_exMid); display: flex; align-items: center; gap: 6px;}
+.comSbBnr-tp1__sbTxt span{width: 6px; height: 11px; display: flex;}
+/* --------------------------- */
+
+/* ----- 서브 배너 type2 ----- */
+body:has(.comSbBnr-tp2) main{padding-top: 0;}
+.comSbBnr-tp2{
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; position: relative;
+}
+.comSbBnr-tp2__bg{
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%); z-index: 0;
+  display: flex; width: 100%; height: 100%;
+}
+.comSbBnr-tp2__bg::after{
+  content: "";
+  position: absolute;
+  inset: 0; /* top, right, bottom, left 모두 0 */
+  background-color: rgba(0, 0, 0, 0.65);
+}
+.comSbBnr-tp2__txtGrp{
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center;  color: #fff; z-index: 1;
+}
+.comSbBnr-tp2__sbTxt{font-weight: 500;}
+.comSbBnr-tp2__mnTit{font-weight: 700;  word-break: keep-all;}
+/* --------------------------- */
+
+/* ----- 검색 필터 공통 ----- */
+/* 동일하게 마진 주려면 srchFiltWrap로 한번씩 감싸야함 */
+/* .srchFiltWrap{margin-bottom: 30px;} */
+
+/* ----- 페이지 타이틀 공통 type1 ----- */
+/* section:not(:has(.srchFiltWrap)) .comTitHead{margin-bottom: 50px;} */
+/* section:has(.comSbBnr-tp1 ) .comTitHead{margin-bottom: 20px;} */
+.comTitHead-tp1-smTit,
+.comTitHead-tp1-mdTit{font-weight: 700; color: var(--clr_black_mid); margin-bottom: 20px;}
+.comTitHead-tp1-lgTit{font-weight: 700; color: var(--clr_black_mn);}
+/* --------------------------- */
+
+/* ----- 페이지 타이틀 공통 type1 ----- */
+.comTitHead-tp2{margin-bottom: 20px;}
+.comTitHead-tp2__bgTit{font-weight: 700; color: var(--clr_black_mid); margin-bottom: 10px;}
+.comTitHead-tp2__desc{color:var(--clr_black_exMid);}
+.comTitHead:has(.comTitHead-tp2__desc) .comTitHead-tp2__bgTit{margin-bottom: 10px;}
+/* --------------------------- */
+
+/* ----- 섹션 공통 타이틀 type1 ----- */
+.secTitBox-tp1{word-break: keep-all; text-align: center; margin-bottom: 60px;}
+.secTitBox-tp1__smTxt{font-weight: 500; margin-bottom: 12px; color: var(--clr_black_exMid);}
+.secTitBox-tp1__bgTxt{font-weight: 700; color: var(--clr_black_mid); text-align: center; word-break: keep-all;}
+.secTitBox-tp1__mdTxt{font-weight: 500; color: var(--clr_black_mid);}
+.secTitBox-tp1__mdTxt span{display:block;}
+/* --------------------------- */
+
+/* ----- 섹션 공통 타이틀 type2 ----- */
+.secTitBox-tp2{word-break: keep-all; text-align: center; margin-bottom: 50px;}
+.secTitBox-tp2__smTxt{font-weight: 500; margin-bottom: 5px;}
+.secTitBox-tp2__bgTxt{font-weight: 700;}
+/* --------------------------- */
+
+/* ※ 공통 탭 메뉴 사용 시에는 반드시 tab.js를 함께 연결해 주어야 합니다. ※ */
+/* -------- comTab (comTab) -------- */
+.comTab{position: relative;}
+.comTabScroll{
+  white-space: nowrap;
+  overflow-x: auto;
+  -ms-overflow-style: none;  /* IE, Edge */
+  scrollbar-width: none;  /* Firefox */
+  position: relative;
+}
+/* .comTabScroll.mnuScrollWrap:has(.mnuScroll) .comTab{padding-left:25px;} */
+.comTabScroll::-webkit-scrollbar {display: none; /* Chrome, Safari */}
+.scrollArrow{display: none;}
+
+.comTabCont{display: none;}
+.comTabCont.active{display: block;}
+
+.lst--amt{position: relative;}
+.lst--amt a, .lst--amt button{display: inline-block; position: relative;}
+.lst--amt a:hover,
+.lst--amt button:hover{font-weight: 700; color:var(--clr_black_blue);}
+.lst--indi {
+  display:none;
+  position: absolute; bottom: 0; left: 0; height: 2px;
+  background: black;
+  transition: left 0.07s ease, width 0.07s ease;
+}
+
+/* 스크롤 발생 안내 */
+.comTabScrollWrap{position: relative;}
+.comTabScrollWrap:has(.mnuScroll)::before {
+  content:'';
+  position: absolute; top: 0; right: -4.25%;
+  width: clamp(50px, 12vw, 70px);; height: 100%; z-index: 5;
+  background-image: linear-gradient(90deg, transparent, #fff 50%);
+}
+.comTabScrollWrap:has(.mnuScroll)::after{
+  content:''; position: absolute; top: 4px; right: 0;
+
+  @supports (-webkit-mask-image: url()) or (mask-image: url()) {
+    background-color: var(--clr_black_ex);
+    -webkit-mask-image: url(../_img/com/arrow_scroll.svg);
+    mask-image: url(../_img/com/arrow_scroll.svg);
+    -webkit-mask-size: cover;
+    mask-size: cover;
+    width: 6.8px;	height: 13px; z-index: 10;
+  }
+}
+.comTabScrollWrap:has(.comTab__lst:last-of-type.lstActive)::before,
+.comTabScrollWrap:has(.comTab__lst:last-of-type.lstActive)::after {
+  content: none;
+}
+.comTabScrollWrap:has(.comTab__lst:last-of-type.lstActive) .comTabScroll.mnuScrollWrap,
+.comTabScrollWrap:has(.comTab__lst:last-of-type.lstActive) .comTabScroll.mnuScrollWrap{
+  padding-right: unset !important;
+}
+/* --------------------------- */
+
+/* ----- comTab01 ----- */
+.comTab01Wrap{
+	width: 100%; overflow: auto; margin-bottom: 30px; 	
+	-ms-overflow-style: none;  /* IE, Edge */
+	scrollbar-width: none;     /* Firefox */
+}
+.comTab01Wrap::-webkit-scrollbar {display: none; /* Chrome, Safari */}
+
+.comTab01Wrap .comTabScrollWrap:has(.mnuScroll)::before{background-image: linear-gradient(90deg, transparent, var(--clr_smWhite) 50%);}
+.comTab01Wrap .comTabScrollWrap:has(.mnuScroll)::after{top:50%; right: 10px; transform: translateY(-50%);}
+
+.comTab01{width: fit-content; min-width: 100%; display: flex; background-color: var(--clr_smWhite); border-radius: 9px; height: 100%;
+}
+.comTab01__lst{
+	display: table-cell; vertical-align: middle; position: relative; text-align: center; cursor: pointer; white-space: nowrap; flex: 1;
+}
+.comTab01__lst a,
+.comTab01__lst button,
+.comTab01__lst > span{
+	padding: 10px 20px; display: block; font-weight: 700; word-break: keep-all; color: var(--clr_black_mn);
+	width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+}
+.comTab01__lst.lstActive{position: relative;}
+.comTab01__lst.lstActive:after{
+	content: "";
+	position: absolute; bottom: 0; left: 0; width: 100%;
+	border-bottom: 1px solid var(--clr_black_mn);
+}
+/* --------------------------- */
+
+/* ----- comTab02 ----- */
+.comTab02Scroll{border-bottom: var(--mix_brdr_btrDkr); margin-bottom: 20px;}
+.comTab02Scroll.mnuScrollWrap:has(.mnuScroll){padding-right: 50px;}
+.comTab02{
+	display: flex; align-content: center; justify-content: flex-start; gap: 20px;
+  width: fit-content;
+}
+/* .comTab02.mnuScroll{padding-right: 50px;} */
+.comTab02__lst{
+	padding-bottom: 12px; box-sizing: border-box;
+	font-size: 16px; font-weight: 500; line-height: 19px; color: var(--clr_black_ex);
+	white-space: nowrap; cursor: pointer;
+}
+.comTab02:not(:has(.lst--indi)) .comTab02__lst.lstActive{border-bottom: 2px solid var(--clr_black_mn); font-weight: 700; color:var(--clr_blue_mn);}
+.comTab02__lst.lstActive{font-weight: 700; color:var(--clr_blue_mn);}
+
+/* .comTab02__lst:not(:has(a)):hover{font-weight: 700; color:var(--clr_black_mn);} */
+/* --------------------------- */
+
+/* ----- comTab03 ----- */
+.comTab03Wrap{
+  width: auto;
+  max-width: fit-content;
+  background-color: var(--clr_smGray);
+  padding: 4px;
+  border-radius: 25px;
+  overflow: hidden;
+}
+.comTab03Scroll.mnuScrollWrap:has(.mnuScroll){padding-right:50px;}
+.comTab03{display: flex; align-content: center; width: fit-content;}
+.comTab03__lst{
+  font-weight: 500; line-height: normal; color: var(--clr_clr_black_midblack_ex);
+	white-space: nowrap; cursor: pointer;
+}
+
+.comTab03__lst.lstActive {background-color: #fff; border-radius: 30px;}
+.comTab03__lst.lst--amt a:hover,
+.comTab03__lst.lst--amt button:hover{font-weight: inherit; color: inherit;}
+
+/* 스크롤 발생 안내 별도 설정 */
+.comTab03Wrap .comTabScrollWrap:has(.mnuScroll)::before{
+  width: 70px;
+  background-image: linear-gradient(90deg, transparent, var(--clr_smGray) 50%);
+}
+.comTab03Wrap .comTabScrollWrap:has(.mnuScroll)::after{
+  top: 50%; right: 5px; transform: translateY(-50%);
+}
+/* --------------------------- */
+
+/* ------------------------------------- */
+
+/* ----- 모달 타이틀 공통 ----- */
+.comPop__mnTit{
+  font-size:20px; font-weight:700; color:var(--clr_black_mn);
+  margin-bottom:12px; text-align:center;
+}
+.comPop__mnTxt{
+  font-size:16px; font-weight:400; color:var(--clr_black_ex);
+  text-align:center; word-break: keep-all;
+}
+.comPop form{margin-top:40px;}
+/* --------------------------- */
+
+/* ----- 페이지 하단 띠배너 ----- */
+.pay_sale {
+  width: 100%; max-width: 1080px;
+  background-color: #3f2b99;
+  margin: 100px auto;
+  display: flex; align-items: center; justify-content: center;
+}
+.pay_sale > img{width: 100%; max-width: 600px;}
+/* --------------------------- */
+
+
+
+
+
+
+@media (max-width: 767px) {
+  main{padding: 30px 0 80px; margin-top: var(--hdrH_mb);}
+  /* body:has(.comQckcnsltSec) main{padding-bottom: 40px;} */
+  .comSec {padding: 40px 0 60px 0;}
+  /* --------------------------- */
+
+  /* ----- 서브 배너 type1 ----- */
+  .comSbBnr-tp1{height: auto; min-height: 130px; margin-bottom: 30px; border-radius: unset; padding: 28px 4.25%;}
+  body:has(.comFiltBtn) .comSbBnr-tp1{margin-bottom: 20px;}
+  /* body:has(.comFiltBtn) .comSbBnr-tp1{margin-bottom: 20px;}
+  .comSbBnr-tp1{height: auto; min-height: 130px; padding: 29px 18px 28px 18px; margin-bottom: 62px; border-radius: unset;} */
+  .comSbBnr-tp1.comWrap{max-width: unset; width: 100%;}
+  .comSbBnr-tp1__sbTit{font-size: 12px; line-height: 18px;}
+  .comSbBnr-tp1__mnTit{font-size: 15px; line-height: 21px;}
+  .comSbBnr-tp1__sbTxt{font-size: 12px; line-height: 18px;}
+  /* --------------------------- */
+
+  /* ----- 서브 배너 type2 ----- */
+  .comSbBnr-tp2{height: 200px;}
+  .comSbBnr-tp2__txtGrp{row-gap: 10px;}
+  .comSbBnr-tp2__sbTxt{font-size: 12px;}
+  .comSbBnr-tp2__mnTit{font-size: 18px; line-height: 28px;}
+  .comSbBnr-tp2__mnTit span{display: block;}
+  /* .comSbBnr-tp2__sbTxt{font-size: 18px; line-height: 21px;} */
+  /* .comSbBnr-tp2__mnTit{font-size: 34px; line-height: 41px;} */
+  /* --------------------------- */
+
+  /* ----- 페이지 타이틀 공통 ----- */
+  /* .comTitHead-tp1{margin-bottom: 12px;} */
+  /* .comTitHead{margin-bottom: 20px;} */
+
+  /* ----- 페이지 타이틀 공통 type1 ----- */
+  .comTitHead-tp1-smTit{font-size: 15px; line-height: 19px; margin-bottom: 15px;}
+  .comTitHead-tp1-mdTit{font-size:16px; margin-bottom: 15px;}
+  .comTitHead-tp1-lgTit{font-size: 18px; line-height: 21px; margin-bottom: 12px;}
+  /* section:not(:has(.srchFiltWrap)) .comTitHead{margin-bottom: 20px;} */
+  /* section:not(:has(.srchFiltWrap)) .comTitHead{margin-bottom: 40px;} */
+
+  /* ----- 페이지 타이틀 공통 type2 ----- */
+  .comTitHead-tp2{margin-bottom: 15px;}
+  .comTitHead-tp2__bgTit{font-size: 18px; line-height: 21px;}
+  .comTitHead-tp2__desc{font-size: 14px; line-height: 21px;}
+  /* .comTitHead-tp2:has(.comTitHead-tp2__desc){margin-bottom: 15px;} */
+  /* .comWrap:has(.comTitHead-tp2):has(.comTab02Scroll) .comTitHead-tp2{margin-bottom: 40px;} */
+  /* --------------------------- */
+
+  /* -------- comTab (탭 공통 설정) -------- */
+  .lst--amt a:hover,
+  .lst--amt button:hover{font-weight: 700; color:var(--clr_black_mn);}
+  /* ---------------------------------------- */
+
+  /* ----- comTab01 ----- */
+  .comTab01Wrap{margin-bottom: 20px; height: 39px;}
+  .comTab01__lst a,
+  .comTab01__lst button,
+  .comTab01__lst > span{font-size: 14px}
+  /* --------------------------- */
+
+  /* ----- comTab02 ----- */
+  .comTab02Scroll {margin-bottom: 40px;}
+  .comTab02Scroll:has(.scrollArrow.visible){width: calc(100% - 10px);}
+  .comTab02__lst{font-size: 14px; line-height: 16px; padding-bottom: 10px;}
+  .scrollArrow.visible{display: flex;}
+  .scrollArrow{
+    position: absolute;
+    top: 12px;
+    right: -6px;
+    z-index: 10;
+    transform: translateY(-50%);
+    padding: 5px 8px 14px 8px;
+    background-color: #fff;
+  }
+  /* --------------------------- */
+  
+  /* ----- comTab03 ----- */
+  .comTab03__lst{padding: 6px 9px; font-size: 13px;}
+  /* --------------------------- */
+  
+
+  /* ----- 섹션 공통 타이틀 type1 ----- */
+  .secTitBox-tp1{margin-bottom:40px;}
+  .secTitBox-tp1__smTxt{font-size:13px; line-height:19px; margin-bottom: 8px;}
+  .secTitBox-tp1__bgTxt {font-size: 18px; line-height: 27px;}
+  .secTitBox-tp1__mdTxt{font-size: 15px; line-height: 21px; margin-top: 20px;}
+  .secTitBox-tp1__mdTxt span{display: inline;}
+  /* --------------------------- */
+
+  /* ----- 섹션 공통 타이틀 type2 ----- */
+  .secTitBox-tp2{margin-bottom:40px;}
+  .secTitBox-tp2__smTxt{font-size:16px; line-height:20px;}
+  .secTitBox-tp2__bgTxt {font-size: 24px; line-height: 36px;}
+  /* --------------------------- */
+
+  /* ----- 모달 타이틀 공통 ----- */
+  .comPop__mnTxt{font-size:14px;}
+  .comPop__mnTit{font-size:18px; margin-bottom:10px;}
+  .comPop__mnTxt{font-size:14px;}
+}
+
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  main{padding: 40px 0 100px; margin-top: var(--hdrH_mb);}
+  /* body:has(.comQckcnsltSec) main{padding-bottom: 60px;} */
+
+  /* ----- 서브 배너 type1 ----- */
+  .comSbBnr-tp1{min-height: 150px; margin-bottom: 40px;} 
+  body:has(.comFiltBtn) .comSbBnr-tp1{margin-bottom: 30px;}
+  .comSbBnr-tp1__sbTit{font-size: 14px; line-height: 22px;}
+  .comSbBnr-tp1__mnTit{font-size: 18px; line-height: 24px;}
+  .comSbBnr-tp1__sbTxt{font-size: 14px; line-height: 22px;}
+  /* --------------------------- */
+  
+  /* ----- 서브 배너 type2 ----- */
+  .comSbBnr-tp2{height: 300px;}
+  .comSbBnr-tp2__txtGrp{row-gap: 12px;}
+  .comSbBnr-tp2__sbTxt{font-size: 14px;}
+  .comSbBnr-tp2__mnTit{font-size: 24px; line-height: 32px;}
+  /* --------------------------- */
+
+  /* ----- 페이지 타이틀 공통 ----- */
+  /* .comTitHead-tp1{margin-bottom: 15px;} */
+  /* --------------------------- */
+
+  /* ----- 페이지 타이틀 공통 type1 ----- */
+  /* section:not(:has(.srchFiltWrap)) .comTitHead{margin-bottom: 30px;} */
+  .comTitHead-tp1-smTit{font-size: 17px; line-height: 21px;}
+  .comTitHead-tp1-mdTit{font-size: 18px;}
+  .comTitHead-tp1-lgTit{font-size: 22px; line-height: 24px; margin-bottom: 15px;}
+  /* --------------------------- */
+
+  /* ----- 페이지 타이틀 공통 type2 ----- */
+  .comTitHead-tp2__bgTit{font-size: 22px; line-height: 24px;}
+  .comTitHead-tp2__desc{font-size: 15px; line-height: 22px;}
+  /* .comTitHead-tp2:has(.comTitHead-tp2__desc){margin-bottom: 20px;}
+  .comWrap:has(.comTitHead-tp2):has(.comTab02Scroll) .comTitHead-tp2{margin-bottom: 45px;} */
+  /* --------------------------- */
+  
+  /* ----- 섹션 공통 타이틀 type1 ----- */
+  .secTitBox-tp1__smTxt{font-size:14px; line-height:17px;}
+  .secTitBox-tp1__bgTxt {font-size: 22px; line-height: 30px;}
+  .secTitBox-tp1__mdTxt{font-size: 16px; line-height: 24px; margin-top: 30px;}
+  /* --------------------------- */
+  
+  /* ----- 섹션 공통 타이틀 type2 ----- */
+  .secTitBox-tp2__smTxt{font-size:18px; line-height:22px;}
+  .secTitBox-tp2__bgTxt {font-size: 28px; line-height: 38px;}
+  /* --------------------------- */
+
+  /* ----- comTab01 ----- */
+  .comTab01Wrap{height: 49px;}
+  .comTab01__lst a,
+  .comTab01__lst button,
+  .comTab01__lst > span{font-size: 16px}
+  /* --------------------------- */
+  
+  /* ----- comTab02 ----- */
+  .comTab02.mnuScroll{padding-right: 30px;}
+  .comTab02Scroll {margin-bottom: 60px;}
+  /* --------------------------- */
+
+  /* ----- comTab03 ----- */
+  .comTab03__lst{padding: 8px 12px; font-size: 14px;}
+  /* --------------------------- */
+  
+}
+
+
+@media all and (min-width:1024px){
+  main{padding: 50px 0 160px; margin-top: var(--hdrH_midPc);}
+
+  /* ----- 서브 배너 type1 ----- */
+  .comSbBnr-tp1__bg img{display: block;}
+  /* .comSbBnr-tp1{padding: 33px 60px 32px 60px; margin-bottom: 92px;} */
+  .comSbBnr-tp1{margin-bottom: 50px;}
+  body:has(.comFiltBtn) .comSbBnr-tp1{margin-bottom: 40px;}
+  .comSbBnr-tp1__sbTit{font-size: 16px; line-height: 24px;}
+  .comSbBnr-tp1__mnTit{font-size: 20px; line-height: 24px;}
+  .comSbBnr-tp1__sbTxt{font-size: 15px; line-height: 23px;}
+  /* --------------------------- */
+  
+  /* ----- 서브 배너 type2 ----- */
+  .comSbBnr-tp2{height: 400px;}
+  .comSbBnr-tp2__txtGrp{row-gap: 15px;}
+  .comSbBnr-tp2__sbTxt{font-size: 18px; line-height: 21px;}
+  .comSbBnr-tp2__mnTit{font-size: 34px; line-height: 41px;}
+  /* --------------------------- */
+  
+  /* ----- 페이지 타이틀 공통 ----- */
+  /* .comTitHead-tp1{margin-bottom: 20px;} */
+
+  /* ----- 페이지 타이틀 공통 type1 ----- */
+  /* section:not(:has(.srchFiltWrap)) .comTitHead{margin-bottom: 40px;} */
+  .comTitHead-tp1-smTit{font-size: 20px; line-height: 24px; margin-bottom: 20px;}
+  .comTitHead-tp1-mdTit{font-size: 22px; line-height: 26px;}
+  .comTitHead-tp1-lgTit{font-size: 26px; line-height: 24px; margin-bottom: 20px;}
+  /* --------------------------- */
+
+  /* ----- 페이지 타이틀 공통 type2 ----- */
+  .comTitHead-tp2__bgTit{font-size: 26px; line-height: 24px;}
+  .comTitHead-tp2__desc{font-size: 16px; line-height: 24px;}
+  /* .comTitHead-tp2:has(.comTitHead-tp2__desc){margin-bottom: 25px;}
+  .comWrap:has(.comTitHead-tp2):has(.comTab02Scroll) .comTitHead-tp2{margin-bottom: 50px;} */
+  /* --------------------------- */
+  
+  /* ----- 섹션 공통 타이틀 type1 ----- */
+  .secTitBox-tp1__smTxt {font-size:16px; line-height:19px;}
+  .secTitBox-tp1__bgTxt {font-size: 24px; line-height: 33px;}
+  .secTitBox-tp1__mdTxt{font-size: 17px; line-height: 25px; margin-top: 40px;}
+  /* --------------------------- */
+  
+  /* ----- 섹션 공통 타이틀 type2 ----- */
+  .secTitBox-tp2__smTxt {font-size:20px; line-height:24px;}
+  .secTitBox-tp2__bgTxt {font-size: 30px; line-height: 40px;}
+  /* --------------------------- */
+  
+  /* ----- comTab01 ----- */
+  .comTab01Wrap{height: 60px; overflow: unset;}
+  .comTab01__lst a,
+  .comTab01__lst button,
+  .comTab01__lst > span{padding: 20px; font-size: 18px}
+  /* --------------------------- */
+  
+  /* ----- comTab02 ----- */
+  .comTab02Scroll {margin-bottom: 80px;}
+  .comTab02{gap: 30px;}
+  .comTab02__lst:has(a):hover{font-weight: 700; color:var(--clr_blue_mn);}
+  /* --------------------------- */
+
+  /* ----- comTab03 ----- */
+  .comTab03__lst{padding: 10px 15px; font-size: 15px; line-height: 18px;}
+  /* --------------------------- */
+}
+
+
+@media (min-width: 1280px) {
+  main{margin-top: var(--hdrH_pc);}
+  /* ----- 서브 배너 type1 ----- */
+  .comSbBnr-tp1__sbTxt{font-size: 16px; line-height: 24px;}
+  .comSbBnr-tp1__mnTit{font-size: 23px; line-height: 27px;}
+  /* --------------------------- */
+  
+  /* ----- 서브 배너 type2 ----- */
+  .comSbBnr-tp2__sbTxt{font-size: 18px; line-height: 21px;}
+  .comSbBnr-tp2__mnTit{font-size: 34px; line-height: 41px;}
+  /* --------------------------- */
+
+  /* ----- 페이지 타이틀 공통 type1 ----- */
+
+
+  /* ----- 섹션 공통 타이틀 type1 ----- */
+  /* section:not(:has(.srchFiltWrap)) .comTitHead-tp1{margin-bottom: 50px;} */
+  .secTitBox-tp1__bgTxt {font-size: 28px;}
+  .secTitBox-tp1__mdTxt{font-size: 19px; line-height: 29px;}
+  /* --------------------------- */
+  
+  /* ----- 섹션 공통 타이틀 type2 ----- */
+  .secTitBox-tp2__bgTxt {font-size: 34px; line-height: 46px;}
+}
+

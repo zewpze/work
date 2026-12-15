@@ -1,0 +1,86 @@
+/* 
+---------------------------------------------------------------------
+
+★ 파일 안내 ★
+
+grnCrs_v1 별도 css 파일입니다.
+
+---------------------------------------------------------------------
+*/
+
+b{font-weight: normal;}
+
+
+/* ----- section1 (과정안내) -----*/
+.studentListBox {
+	display: flex; align-items: center;	gap: 15px;
+	padding: 15px;
+	border-bottom: var(--mix_brdr_btrDkr);
+}
+.studentListBox:first-child{padding-top: unset;}
+.studentListBox:last-child{border-bottom: unset; padding-bottom: unset;}
+.studentListBox:only-child{border-top: var(--mix_brdr_btrDkr); border-bottom: var(--mix_brdr_btrDkr); padding: 15px;}
+
+.studentListBoxGrp li{font-size: 15px; line-height: 1.5;}		
+/* ---------------------------------------------------- */
+
+/* ----- section3_(훈련목표) ----- */
+.section3__cont2 .curriCourseBox,
+.section3__cont2 .textH2Title{display: none;}
+.section3__cont2 .emphasis24398a{margin-bottom: 10px;}
+/* ---------------------------------------------------- */
+
+
+/* ----- section5_(커리큘럼) ----- */
+.section5V1 caption{
+	position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0);
+  white-space: nowrap; border: 0;
+}
+.section5V1 h3.title{display: none;}
+.section5V1 thead tr:first-child{border-top: var(--mix_brdr_btrDkr);}
+.section5V1 tr{border-bottom: var(--mix_brdr_btrDkr);}
+.section5V1 tr:has(:nth-child(2)) th:first-child  {width: 30%;}
+.section5V1 tr:has(:nth-child(2)) th:last-child   {width: 70%;}
+
+.section5V1 tr:has(:nth-child(3)) td:first-child  {width: 28%;}
+.section5V1 tr:has(:nth-child(3)) td:nth-child(2) {width: 28%;}
+.section5V1 tr:has(:nth-child(3)) td:last-child   {width: 44%;}
+.section5V1 thead th{min-height: 50px;}
+.section5V1 th{
+	padding: 12px; line-height: 1.5;
+	background-color: var(--clr_smWhite); border-right: var(--mix_brdr_btrDkr);
+	font-size: clamp(14px, 2vw, 17px);
+}
+.section5V1 th:last-child{border-right: unset;}
+.section5V1 td{
+	text-align: left;
+	line-height: 1.5;
+	padding: 20px 25px;
+	font-size: clamp(14px, 2vw, 16px);
+	background-color: #fff;
+}
+.section5V1 tbody:not(:has(th)) td{border-right: var(--mix_brdr_btrDkr);}
+.section5V1 tbody:not(:has(th)) td:last-child{border-right: unset;}
+.section5V1 tbody td{border-right: var(--mix_brdr_btrDkr);}
+.section5V1 tbody td:last-child {border-right: unset;}
+.section5V1 table[summary*="비NCS"] thead {display: none; }
+
+
+/* ---------------------------------------------------- */
+
+
+@media (max-width: 767px) {
+	/* ----- section1 (과정안내) -----*/
+	.studentListBoxGrp li{font-size: 14px;}		
+
+	/* ----- section5_(커리큘럼) ----- */
+	.section5V1 th{padding: 10px;}
+	.section5V1 td{padding: 15px;}
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {}
+
+@media all and (min-width: 1024px){}

@@ -1,0 +1,1642 @@
+
+
+/* 
+---------------------------------------------------------------------
+
+★ 파일 안내 ★
+
+NCS  → National Competency Standards -- ( 국민내일배움카드 )
+EES  → Employment Enablement System --- ( 국민취업지원제도 )
+IST  → Industry Structure Training ---- ( 산업구조변화대응 등 특화훈련 )
+KDT  → K-Digital Training ------------- ( K-디지털 트레이닝 )
+KDTA → K-Digital Training Advanced ---- ( K-디지털 트레이닝 심화 )
+KDC  → K-Digital Competency --- --------( K-디지털 기초역량훈련 )
+CCT  → Customized Corporate Training ---( 기업 맞춤형 국기 훈련 )
+NCT  → National Competency Training --- ( 국기 훈련 )
+
+---------------------------------------------------------------------
+*/
+
+:root {
+  /* --- 국민취업지원제도 EES --- */
+  --EES_clr1: #00366B;
+  --EES_clr2: #0080FF;
+
+  /* --- 산업구조변화대응 특화훈련 IST --- */
+  --IST_clr1: #7B5DFF;
+  --IST_clr2: #8F75FF;
+  --IST_clr3: #6947FF;
+  --IST_clr4: #B578FF;
+  --IST_clr5: #F7F5FF;
+
+  /* --- K-디지털 트레이닝 KDT --- */
+  --KDT_clr1: #14EBC9;
+  --KDT_clr2: #93F5E5;
+  --KDT_clr3: #93F5D6;
+  --KDT_clr4: #14EBC9;
+  --KDT_clr5: #EBFFFB;
+
+  /* --- K-디지털 트레이닝 심화 KDTA --- */
+  --KDTA_clr1: #AB0128;
+  --KDTA_clr2: #AB0128;
+  --KDTA_clr3: #D1264B;
+  --KDTA_clr4: #EB0036;
+  --KDTA_clr5: #FFF2F5;
+
+  /* --- K-디지털 기초역량훈련 KDC --- */
+  --KDC_clr1: #00B2B0;
+  --KDC_clr2: #03ADAB;
+  --KDC_clr3: #03B4C4;
+  --KDC_clr4: #00CCC9;
+  --KDC_clr5: #EBFFFF;
+
+  /* --- 기업 맞춤형 국기 훈련 CCT --- */
+  --CCT_clr1: #0051FF;
+  --CCT_clr2: #145FFF;
+  --CCT_clr3: #148AFF;
+  --CCT_clr4: #407CFF;
+  --CCT_clr5: #F0F5FF;
+
+  /* --- 국기 훈련 NCT --- */
+  --NCT_clr1: #0095FF;
+  --NCT_clr2: #0095FF;
+  --NCT_clr3: #0066FF;
+  --NCT_clr4: #0095FF;
+  --NCT_clr5: #EBF5FF;
+}
+
+
+/* 공통 설정 */
+.supportSec > section{padding:80px 0;}
+.supportSec__comWrap{width: 91.5%; max-width: 1280px; margin: 0 auto;}
+.supportSec .secTitBox-tp1__bgTxt{margin-bottom: 20px;}
+.supportSec .secTitBox-tp1__smTxt{color: var(--clr_black_mid); margin-bottom: unset;}
+.supportSec .comBtn{margin: 0 auto;}
+.supportSec .comBtn:not(.supportSec__step){margin-top: 80px;}
+
+
+/* 테이블 스크롤 설정 */
+.supportSec__comTblScrl{width: calc(100% + 2px); margin-left: -1px; padding: 1px; padding-bottom: 5px; overflow-x: auto;}
+.supportSec__comTblScrl::-webkit-scrollbar{height: 2px; border-radius: 3px;}
+.supportSec__comTblScrl::-webkit-scrollbar-track {background: var(--mix_clr_dkr);}
+.supportSec__comTblScrl::-webkit-scrollbar-thumb {background-color: var(--clr_black_exMid);}
+/* ------------------------------------ */
+
+/* 상단 탭 메뉴 */
+.sprtTabWrap{
+  position: sticky;
+  left: 0;
+  z-index: 100;
+  background-color: var(--clr_smGray);
+  height: 60px;
+}
+.sprtTabScroll{width:91.5%; max-width: 1228px; margin: 0 auto; margin-bottom: unset; border-bottom: unset;}
+.sprtTabScrollWrap,
+.sprtTabScroll,
+.sprtTab{height: 100%;}
+.sprtTab__lst{padding-bottom: unset; display: flex; align-items: center; color: var(--clr_black_exMid);}
+.sprtTabScrollWrap:has(.mnuScroll)::before {
+  right: 0;
+  background-image: linear-gradient(90deg, transparent, var(--clr_smGray) 50%);
+}
+.sprtTabScrollWrap:has(.mnuScroll)::after{
+  right:20px; top: 50%; transform: translateY(-50%);
+}
+.comTab02__lst.sprtTab__lst.lstActive:has(a) a,
+.comTab02__lst.sprtTab__lst.lstActive:has(a):hover a{
+  font-weight: 700; color: var(--clr_blue_mn);
+}
+
+.comTab02__lst.sprtTab__lst:has(a):hover a{font-weight: 500; color: var(--clr_black_exMid);}
+/* ------------------------------------ */
+
+
+/* 공통_띠배너 */
+.supportSec__comStrip{
+  min-height: 130px; height: auto; position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center; row-gap: 10px;
+}
+.supportSec__comStrip::before {
+  content: ""; width: 91.5%; max-width: 1280px;
+  position: absolute; left: 50%; top: 0; bottom: 0; z-index: 0;
+  transform: translateX(-50%);
+  background-repeat: no-repeat;
+  background-position: right top;
+  pointer-events: none; 
+}
+.supportSec__comStripTxt,
+.supportSec__comStripTit{font-weight: 700; color: #fff; z-index: 1; word-break: keep-all; position: relative;}
+.supportSec__comStripTxt{margin-bottom: 10px;}
+.supportSec__comStripTit span{display: block;}
+/* ------------------------------------ */
+
+/* 공통_소개 */
+.supportSec__comIntroCont{
+  padding: 30px; border-radius: 9px; text-align: center;
+  display: flex; align-items: center; justify-content: center; row-gap: 20px;
+  flex-direction: column;
+}
+.supportSec__comIntroCont--wt{color: #fff;}
+.supportSec__comIntroContTit,
+.supportSec__comIntroContTxt{color: #fff;}
+.supportSec__comIntroContTit{font-weight: 700;}
+.supportSec__comIntroContTxt{font-weight: 500; word-break: keep-all;}
+/* ------------------------------------ */
+
+/* 공통_어떻게 진행되나요 */
+.supportSec__comProcLst{
+  display: grid;
+  grid-template-columns: repeat(1, 1fr); row-gap: 20px; column-gap: 20px;
+  margin-bottom: 60px;
+}
+.supportSec__comProcItem{padding: clamp(0px, 5%, 30px); padding-right: 10 !important; border-radius: 9px; position: relative; height: 160px;}
+.supportSec__comProcItem:nth-child(1) {--comProc-image: url("../_img/sub/curriculum/supSys/comImg/comProc_01.png");}
+.supportSec__comProcItem:nth-child(2) {--comProc-image: url("../_img/sub/curriculum/supSys/comImg/comProc_02.png");}
+.supportSec__comProcItem:nth-child(3) {--comProc-image: url("../_img/sub/curriculum/supSys/comImg/comProc_03.png");}
+.supportSec__comProcItem:nth-child(4) {--comProc-image: url("../_img/sub/curriculum/supSys/comImg/comProc_04.png");}
+
+.supportSec__comProcItem::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--comProc-color), var(--comProc-color)),
+    var(--comProc-image);
+  background-repeat: no-repeat;
+  background-position: right bottom;
+  background-size: auto;
+
+  background-blend-mode: color;
+  filter: brightness(1) contrast(0.92) opacity(0.6);
+
+  -webkit-mask-image: var(--comProc-image);
+  mask-image: var(--comProc-image);
+
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+
+  -webkit-mask-position: right bottom;
+  mask-position: right bottom;
+
+  -webkit-mask-size: auto;
+  mask-size: auto;
+
+  pointer-events: none;
+}
+
+.supportSec__comProcTit,
+.supportSec__comProcTxt li{color:#fff;}
+.supportSec__comProcTit{font-weight: 700; margin-bottom: 15px;}
+.supportSec__comProcTxt{
+  display: flex; flex-direction: column; row-gap: 10px;
+}
+.supportSec__comProcTxt li{font-weight: 500; padding-left: 12px; position: relative; word-break: keep-all;}
+.supportSec__comProcTxt li::before{
+  content: '•';
+  font-weight: inherit; color: inherit; font-size: inherit;
+  position: absolute; top: 0; left: 0; 
+}
+.supportSec__comProcInfo{font-weight: 500; color: var(--clr_black_exMid); line-height: 19px; text-align: center; word-break: keep-all;}
+/* ------------------------------------ */
+
+
+/* 공통_어떤 점이 다른가요 */
+.supportSec__comDifferLst{
+  display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 20px;
+}
+.supportSec__comDifferItem{
+  display: flex; flex-direction: column; justify-content: space-between; 
+  border-radius: 9px; padding: 30px;
+  position: relative; overflow: hidden;
+  background-repeat: no-repeat; background-position: center; background-size: cover;
+}
+.supportSec__comDifferItem *{position:relative; z-index: 1;}
+.supportSec__comDifferItem::after {
+  content: ''; width: 100%; height: 100%;
+  position: absolute; top: 0; left: 0; z-index: 0;
+  background-color: rgba(0 0 0 / 65%);
+}
+.supportSec__comDifferN{margin-bottom: 12px; font-weight: 700;}
+.supportSec__comDifferTit{font-weight: 700; color: #fff;}
+.supportSec__comDifferTxt{font-weight: 500; color: #fff; word-break: keep-all;}
+/* ------------------------------------ */
+
+
+/* 공통_과정 리스트 */
+.supportSec__comCrsLst{display: grid;}
+.supportSec .ratioBox.cdCrsItem1__img{max-width: unset; max-height: unset;}
+/* ======================================================= */
+
+/* ----- 국민내일배움카드 NCS ----- */
+/* 제도안내 */
+.NCS__intro{padding-bottom: unset !important;}
+.NCS__introCont{
+  border-top: var(--mix_brdr_btrDkr); border-bottom: var(--mix_brdr_btrDkr);
+  padding-top: 40px; padding-bottom: 40px;
+}
+.NCS__introCont .supportSec__comWrap{
+  display: grid; grid-template-columns: repeat(2, 1fr);
+}
+.NCS__introItem{display: flex; align-items: center; column-gap: 15px;}
+.NCS__introImg{
+  background-color: #fff; border: var(--mix_brdr_btrDkr); border-radius: 50px;
+  display: flex; align-items: center; justify-content: center;
+}
+.NCS__introImg img{width: auto;}
+.NCS__introTxtGrp{display: flex; flex-direction: column; row-gap: 10px; flex: 1;}
+.NCS__introTit,
+.NCS__introTxt{
+  color: var(--clr_black_mid); word-break: keep-all;
+  display: flex; align-items: center; justify-content: flex-start; flex-wrap: wrap;
+} 
+.NCS__introTit{font-weight: 700;}
+.NCS__introTxt{font-weight: 500;}
+/* --------- */
+
+/* 지원 대상 */
+.NCS__supTargetCont{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 윗줄 기준 2칸 */
+}
+.NCS__supTargetItem{border: var(--mix_brdr_btrDkr); border-radius: 9px;}
+.NCS__supTargetItem:nth-child(-n+4) {
+  background-color: #FCFCFC;
+  padding: 25px 15px 20px 15px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.NCS__supTargetItem:nth-child(n+5) {
+  grid-column: span 2; /* 아랫줄 자식은 2칸씩 차지 */
+  display: flex; flex-direction: column;
+}
+.NCS__supTargetItem:nth-child(5){background-color: #fff;}
+.NCS__supTargetItem:nth-child(6){background-color: #EBF5FF; border: unset;}
+
+.NCS__supTargetBigImg{
+  background-color: #EBF5FF; border-radius: 50px;
+  display: flex; align-items: center; justify-content: center; margin-bottom: 19px;
+}
+.NCS__supTargetBigImg img{width: auto;}
+.NCS__supTargetMnTit{font-weight: 700; color: var(--clr_blue_mn); text-align: center;}
+.NCS__supTargetTxt{
+  font-weight: 500; counter-reset: var(--clr_black_mid); text-align: center;
+  display: flex; flex-direction: column; align-items: center; row-gap: 6px;
+  word-break: keep-all;
+}
+.NCS__supTargetTxt > span{
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+}
+.NCS__supTargetTxt--bold{font-weight: 700;}
+.NCS__supTargetSmlImg{width: 20px; display: flex;}
+.NCS__supTargetItem:nth-child(5) .NCS__supTargetSmlImg{
+  filter: brightness(0) saturate(100%) invert(45%) sepia(46%) saturate(5977%) hue-rotate(340deg) brightness(97%) contrast(110%);}
+.NCS__supTargetItem:nth-child(6) .NCS__supTargetSmlImg{
+  filter: brightness(0) saturate(100%) invert(31%) sepia(72%) saturate(2597%) hue-rotate(197deg) brightness(103%) contrast(107%);}
+
+.NCS__supTargetSbTit{font-weight: 700; display: flex; align-items: center; gap: 12px;}
+.NCS__supTargetItem:nth-child(5) .NCS__supTargetSbTit{color:#FF402E;}
+.NCS__supTargetItem:nth-child(6) .NCS__supTargetSbTit{color: var(--clr_blue_mn);}
+
+.NCS__supTargetLst{display: flex; flex-direction: column;}
+.NCS__supTargetItem:nth-child(5) .NCS__supTargetLst{row-gap: 7px;}
+.NCS__supTargetItem:nth-child(6) .NCS__supTargetLst{row-gap: 20px;}
+
+.NCS__supTargetItem:nth-child(6) .NCS__supTargetLst li{
+  display: flex; align-items: center; 
+  flex-wrap: wrap; column-gap: 9px; row-gap: 5px;
+}
+.NCS__supTargetItem:nth-child(6) .NCS__supTargetLst li:last-child{margin-top: -4px;}
+
+.NCS__supTargetLst li{
+  position: relative; padding-left: 10px;
+  font-weight: 500; color: var(--clr_black_mid);
+  word-break: keep-all;
+}
+.NCS__supTargetLst li::before{
+  content: '∙';
+  position: absolute; top: 0; left: 0;
+  font-size: inherit; font-weight: inherit;  
+}
+.NCS__supTargetLst--bgBlue {
+  background-color: var(--clr_blue_mn); border-radius: 6px; 
+  padding: 4px 12px; width: fit-content;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: inherit; font-weight: 500; color: #fff;
+  white-space: nowrap; line-height: normal;
+}
+/* --------- */
+
+/* 지원 내용 및 유의사항 */
+.NCS__supNoti{background-color: #EBF5FF;}
+.NCS__supNotiCont{
+  display: grid; grid-template-columns: repeat(1, 1fr);
+  column-gap: 20px; row-gap: 20px;
+}
+.NCS__supNotiItemGrp{
+  display: grid; row-gap: 20px;
+  grid-template-columns: 1fr; grid-template-rows: 1fr 1fr;
+}
+.NCS__supNotiItem{background-color: #fff; border-radius: 9px;}
+.NCS__supNotiItem--flex{display: flex; align-items: flex-start;}
+
+.NCS__supNotiImg{
+  background-color: #EBF5FF; border-radius: 50px;
+  display: flex; align-items: center; justify-content: center;
+}
+.NCS__supNotiImg img{width: auto;}
+.NCS__supNotiDtl{flex: 1;}
+.NCS__supNotiTit{font-weight: 700; color:var(--clr_blue_mn);}
+.NCS__supNotiChkTxt{
+  padding: 7.5px 20px; background-color: #EBF5FF; border-radius: 9px;
+  display: flex; align-items: center; gap: 12px;
+  font-weight: 500; color: var(--clr_blue_mn);
+}
+.NCS__supNotiChkTxt span:first-child{display: inline-flex;}
+.NCS__supNotiChkTxt span:last-child{flex: 1; word-break: keep-all;}
+.NCS__supNotiTxt{
+  font-weight: 500; color: var(--clr_black_mid);
+  padding-left: 10px; text-indent: -10px; word-break: keep-all;
+}
+.NCS__supNotiTxt:last-child{margin-bottom: unset;}
+
+.NCS__supNotiExTxt{
+  font-weight: 500; color: var(--clr_black_mid);
+  padding-left: 10px; text-indent: -10px; word-break: keep-all;
+}
+.NCS__supNotiItem--dbl .NCS__supNotiExTxt{
+  margin-left: 10px; margin-top: 30px; padding-top: 20px;
+  border-top: var(--mix_brdr_btrDkr);
+}
+.NCS__supNotiTbl{
+  box-shadow: 0 0px 0px 1px var(--mix_clr_dkr); border-radius: 9px; overflow: hidden;
+  word-break: keep-all;
+}
+.NCS__supNotiTbl figure{
+  background-color: #EBF5FF; border-radius: 50px;
+  display: flex; align-items: center; justify-content: center;
+}
+.NCS__supNotiTbl figure img{
+  width: auto;
+  filter: brightness(0) saturate(100%) invert(50%) sepia(89%) saturate(5912%) hue-rotate(198deg) brightness(105%) contrast(105%);
+}
+.NCS__supNotiTbl thead th{
+  font-weight: 700; color: var(--clr_blue_mn); padding: 0 10px;
+  height: 56px; background-color: #EBF5FF; border-bottom: var(--mix_brdr_btrDkr);
+}
+.NCS__supNotiTbl tbody th:first-child{border-right: var(--mix_brdr_btrDkr);}
+.NCS__supNotiTbl tbody td{
+  font-weight: 500; color: var(--clr_black_mid);
+  background-color: #fff; border-bottom: var(--mix_brdr_btrDkr);
+  padding: 6px 13.5px 6px 13.5px; min-height: 60px;
+}
+.NCS__supNotiTbl tbody td p{padding: 12px 0; flex: 1;}
+.NCS__supNotiTbl tbody td:first-child{border-right: var(--mix_brdr_btrDkr);}
+.NCS__supNotiTbl tbody td:last-child{text-align: center;}
+.NCS__supNotiTbl tbody tr:last-child td{border-bottom: unset;}
+.NCS__supNotiTbl--flex{display: flex; align-items: center; justify-content: flex-start;}
+/* ----- */
+
+.NCS__supNotiRate{
+  display: flex; align-items: center; justify-content: center; gap: 20px;
+  background-color: #EBF5FF; border: 1px solid #7CBDFF; border-radius: 9px;
+  padding: 16px 10px 17px 10px; margin-bottom: 19px;
+}
+.NCS__supNotiRate figure{display: flex;}
+.NCS__supNotiRateTxt:first-child{font-weight: 700; color: var(--clr_blue_mn); margin-bottom: 8px;}
+.NCS__supNotiRateTxt:last-child{font-weight: 500; color: var(--clr_black_mid);}
+/* --------- */
+
+/* 카드 발급 및 신청 절차 */
+.NCS__issueProc{background-color: var(--clr_blue_mn);}
+.NCS__issueProc .secTitBox-tp1__bgTxt{color: #fff;}
+.NCS__issueProcMb figure{display: none;}
+.NCS__issueProcPc{position: relative;}
+.NCS__issueProcPc::before{
+  content: ''; width: calc(100% - 72px);
+  background-image: linear-gradient(270deg, #fff, #ffffff1f);
+  position: absolute; top: 54px; left: 0;
+}
+.NCS__issueProcPc::after{
+  content: ''; 
+  background-image: url(../_img/sub/curriculum/supSys/NCS/issueProc_01.svg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  position: absolute; top: -14px; right: 0;
+}
+.NCS__issueProcStepGrp{
+  display: grid; grid-template-columns: repeat(5,1fr);
+  width: calc(100% - 72px);
+}
+.NCS__issueProcStep{
+  position: relative; color: #fff;
+  display: flex; flex-direction: column; align-items: center;
+}
+.NCS__issueProcImg{width: 27px; height: 27px; display: flex;}
+.NCS__issueProcNum{font-weight:700;}
+
+.NCS__issueProcTit,
+.NCS__issueProcTxt{font-weight:500; text-align: center; word-break: keep-all;}
+/* --------- */
+
+/* 훈련장려금 지원 내용 */
+.NCS__alwncTbl{
+  box-shadow: 0 0px 0px 1px var(--mix_clr_dkr); border-radius: 9px; overflow: hidden;
+}
+.NCS__alwncTbl col:nth-child(1){width: 27%;}
+.NCS__alwncTbl col:nth-child(2),
+.NCS__alwncTbl col:nth-child(4){width: 21.2%;}
+.NCS__alwncTbl col:nth-child(3),
+.NCS__alwncTbl col:nth-child(5){width: 15.7%;}
+.NCS__alwncTbl thead th{
+  font-weight: 700; color: var(--clr_blue_mn); word-break: keep-all;
+  height: 60px; background-color: #F0F5FE; padding: 0 10px;
+  border-bottom: var(--mix_brdr_btrDkr); border-right: var(--mix_brdr_btrDkr);
+}
+.NCS__alwncTbl thead th:last-child{border-right: unset;}
+
+.NCS__alwncTbl thead tr:first-child th:nth-child(2),
+.NCS__alwncTbl thead tr:first-child th:nth-child(3){font-weight: 500; color: #fff;}
+.NCS__alwncTbl thead tr:first-child th:nth-child(2){background-color: #6167E9;}
+.NCS__alwncTbl thead tr:first-child th:nth-child(3){background-color: var(--clr_blue_mn);} 
+
+.NCS__alwncTbl tbody figure{display: flex;}
+.NCS__alwncTbl tbody figure img{width: auto;}
+.NCS__alwncTbl tbody th,
+.NCS__alwncTbl tbody td{
+  border-bottom: var(--mix_brdr_btrDkr); border-right: var(--mix_brdr_btrDkr);
+  font-weight: 500; color: var(--clr_black_mid); word-break: keep-all;
+  height: 60px;
+}
+.NCS__alwncTbl tbody th{background-color: #F0F5FE;}
+.NCS__alwncTbl tbody td{background-color: #fff; text-align: center;}
+.NCS__alwncTbl tbody td:last-child:not(:only-child){border-right: unset;}
+.NCS__alwncTbl tbody tr:last-child th,
+.NCS__alwncTbl tbody tr:last-child td{border-bottom: unset;}
+.NCS__alwncTbl tbody td span{font-weight: 700;}
+
+.NCS__alwncTbl--flex{display: flex; align-items: center; justify-content: flex-start; text-align: left;}
+.NCS__alwncTbl--indigo{color: #6167E9;}
+.NCS__alwncTbl--blue{color: var(--clr_blue_mn);}
+
+.NCS__alwncInfo{
+  background-color: #fff; border: var(--mix_brdr_btrDkr); border-radius: 9px;
+  display: flex; align-items: center; column-gap: 23.89px;
+  margin-top: 15.5px;
+}
+.NCS__alwncInfo img{width: auto;}
+.NCS__alwncInfoImg{display: flex;}
+.NCS__alwncInfoImg img{width: 100%;}
+.NCS__alwncInfoDtl{flex: 1; margin-top: -4px;}
+.NCS__alwncInfoTxt{
+  display: flex; align-items: center; column-gap: 12px;
+  font-weight: 700; color: var(--clr_black_exMid); margin-bottom: 23px;
+}
+.NCS__alwncInfoTxt span{
+  width: 20px; height: 20px; display: inline-flex;
+  filter: brightness(0) saturate(100%) invert(47%) sepia(6%) saturate(14%) hue-rotate(46deg) brightness(97%) contrast(88%);
+}
+.NCS__alwncInfoLst{
+  display: flex; row-gap: 20px;
+}
+.NCS__alwncInfoLst li{display: flex; flex-direction: column; row-gap: 18px;}
+.NCS__alwncInfoLi{display: flex; align-items: flex-start; column-gap: 10.11px;}
+.NCS__alwncInfoLst li span:has(img){margin-top: 4px; display: flex;}
+.NCS__alwncInfoLst li p{font-weight: 500; color: var(--clr_black_mid); word-break: keep-all;}
+/* --------- */
+
+/* 특별훈련수당 지원 내용 */
+.NCS__special{background-color: #EBF5FF;}
+.NCS__specialLst{
+  display: grid; grid-template-columns: repeat(4, 1fr);
+}
+.NCS__specialItem{
+  background-color: #fff; border-radius: 9px; word-break: keep-all;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column;
+}
+.NCS__specialItem:first-child{background-color: var(--clr_blue_mn);}
+.NCS__specialBgTxt{font-weight: 700; color: #fff;}
+.NCS__specialSmlTxt{font-weight: 500; color: var(--clr_black_mid);}
+.NCS__specialSmlTxt:nth-child(1){margin-bottom: 24px;}
+.NCS__specialSmlTxt:nth-child(2){
+  margin-bottom: 2px;
+  display: flex; align-items: flex-end; gap: 6px;
+}
+.NCS__specialSmlTxt:nth-child(2) span:first-child,
+.NCS__specialSmlTxt:nth-child(2) span:last-child{margin-bottom: 6px;}
+.NCS__specialSmlTxt--bold{font-weight: 700;}
+.NCS__specialSmlTxt--strong{font-weight: 700; color: var(--clr_blue_mn); letter-spacing: -2%; margin-left: 2px;}
+/* ------------------------------------ */
+
+/* ----- 국민취업지원제도 EES ----- */
+.EES .supportSec__step .comBtn{margin-top: 60px;}
+.EES .supportSec__comStrip{background-color: var(--EES_clr1);}
+.EES .supportSec__comStrip::before {background-image: url(../_img/sub/curriculum/supSys/comImg/comStrip_EES.png);}
+.EES .supportSec__comIntroCont{background-color: var(--EES_clr2);}
+
+.EES .supportSec__comIntroCont,
+.EES__elig,
+.EES__specGrp{margin-bottom: 80px;}
+/* --------- */
+
+/* 제도안내_지원내용 */
+.EES__elig--red{color: #FF0000; font-weight: inherit; font-size: inherit; line-height: inherit;}
+
+.EES__eligTbl{box-shadow: 0 0px 0px 1px var(--mix_clr_dkr); overflow: hidden;}
+.EES__eligTbl:nth-of-type(1){border-radius: 9px 9px 0 0;}
+.EES__eligTbl:nth-of-type(2){border-radius: 0 0 9px 9px;}
+
+.EES__eligTbl tbody th,
+.EES__eligTbl tbody td{
+  border-bottom: var(--mix_brdr_btrDkr);
+  border-right: var(--mix_brdr_btrDkr);
+  padding: 16px 18px; word-break: keep-all;
+}
+.EES__eligTbl tbody th{
+  font-weight: 700; color: var(--clr_blue_mn); height: 62px;
+  background-color: #E5F2FF; 
+}
+.EES__eligTbl tbody td{
+  font-weight: 500; color: var(--clr_black_mid); height: 53px;
+  background-color: #fff; text-align: left; 
+}
+
+.EES__eligTbl:nth-of-type(1) tbody tr:last-child td,
+.EES__eligTbl:nth-of-type(2) tbody tr:last-child td,
+.EES__eligTbl:nth-of-type(2) tbody tr:nth-last-of-type(2) td{height: 129px; text-align: center;} 
+.EES__eligTbl:nth-of-type(1) tbody tr:last-child td span,
+.EES__eligTbl:nth-of-type(2) tbody tr:last-child td span,
+.EES__eligTbl:nth-of-type(2) tbody tr:nth-last-of-type(2) td span{margin-bottom: 12px; display: block; line-height: 21px;} 
+
+.EES__eligTbl tbody td[colspan="3"],
+.EES__eligTbl tbody th:last-child,
+.EES__eligTbl tbody td:last-child:not(:only-child){border-right: unset;}
+.EES__eligTbl tbody tr:last-child th,
+.EES__eligTbl tbody tr:last-child td,
+.EES__eligTbl:nth-of-type(1) tbody th[rowspan="6"],
+.EES__eligTbl:nth-of-type(2) tbody tr:last-child th{border-bottom: unset;}
+
+.EES__eligTbl--bold{font-weight: 700;}
+.EES__eligTbl--blueBold{font-weight: 700; color: var(--clr_blue_mn); display: block;}
+.EES__eligTbl--flex{display: flex; align-items: center;}
+.EES__eligTbl--flex > span:last-child{flex: 1;}
+.EES__eligTbl--width{display: inline-block;}
+
+.EES__info{display: flex; flex-direction: column;}
+.EES__infoTxt{
+  font-weight: 500; color: var(--clr_black_exMid); word-break: keep-all;
+  display: flex; align-items: flex-start; column-gap: 12px;
+  font-variant-numeric: proportional-nums;
+}
+.EES__infoTxt span{width: 26px;}
+/* --------- */
+
+/* 제도안내_중위소득 */
+.comTitHead-tp1-mdTit:has(.EES__medIncUnit){
+  display: flex; align-items: flex-end; justify-content: space-between;
+}
+.EES__medInc{margin-bottom: 75px;}
+.EES__medIncUnit{font-weight: 500; color: var(--clr_black_exMid);}
+.EES__medIncTbl{box-shadow: 0 0px 0px 1px var(--mix_clr_dkr); overflow: hidden; border-radius: 9px;}
+
+.EES__medIncTbl thead th{height: 62px;}
+.EES__medIncTbl thead th,
+.EES__medIncTbl tbody th,
+.EES__medIncTbl tbody td{
+  border-bottom: var(--mix_brdr_btrDkr);
+  border-right: var(--mix_brdr_btrDkr);
+  padding: 10px; word-break: keep-all; text-align: center;
+}
+.EES__medIncTbl thead th:first-child{color: var(--clr_black_mid);}
+.EES__medIncTbl thead th,
+.EES__medIncTbl tbody th{
+  font-weight: 700; color: var(--clr_blue_mn);
+  background-color: #E5F2FF; 
+}
+.EES__medIncTbl tbody td{
+  font-weight: 500; color: var(--clr_black_mid); height: 53px;
+  background-color: #fff;
+}
+.EES__medIncTbl thead th:last-child,
+.EES__medIncTbl tbody td:last-child:not(:only-child){border-right: unset;}
+.EES__medIncTbl tbody tr:last-child > *{border-bottom: unset;}
+/* --------- */
+
+/* 제도안내_특정계층 */
+.EES__specGrpLst{
+  display: grid;
+  grid-template-columns: 1fr; /* 기본 1열 */
+  gap: 12px;
+  background-color: var(--clr_smGray); border-radius: 9px;
+}
+.EES__specGrpLst li{
+  font-weight: 500; color: var(--clr_black_mid);
+}
+.EES__specGrpLst li span{font-weight: 700;}
+.EES__specGrpLst li:nth-child(-n+9){padding-left:15px; text-indent: -15px;}
+.EES__specGrpLst li:nth-child(n+10){padding-left:25px; text-indent: -25px;}
+/* --------- */
+
+/* 제도안내_제외 대상 */
+.EES__eligRules{}
+.EES__eligRulesCont{}
+.EES__eligRulesItemGrp{display: flex; flex-direction: column; row-gap: 12px;}
+.EES__eligRulesItem{
+  flex: 1; background-color: #fff; border-radius: 9px;
+  display: flex; flex-direction: column;
+}
+.EES__eligRulesItem--sgl{border: 1px solid #66B3FF; margin-bottom: 12px;}
+.EES__eligRulesItem--dbl{border: 1px solid #FF7366;}
+
+.EES__eligRulesTit{font-weight: 700; display: flex; align-items: center; gap: 10px;}
+.EES__eligRulesItem--sgl .EES__eligRulesTit{color:var(--clr_blue_mn);}
+.EES__eligRulesItem--dbl .EES__eligRulesTit{color: #FF402E;}
+
+.EES__eligRulesImg{width: 20px; display: flex;}
+.EES__eligRulesItem--sgl .EES__eligRulesImg{
+  filter: brightness(0) saturate(100%) invert(31%) sepia(72%) saturate(2597%) hue-rotate(197deg) brightness(103%) contrast(107%);}
+.EES__eligRulesItem--dbl .EES__eligRulesImg{
+  filter: brightness(0) saturate(100%) invert(45%) sepia(46%) saturate(5977%) hue-rotate(340deg) brightness(97%) contrast(110%);}
+  
+.EES__eligRulesImg img{}
+.EES__eligRulesItem--sgl .EES__eligRulesLst{flex-direction: row; column-gap: 5%;}
+.EES__eligRulesLst{display: flex; flex-direction: column;}
+.EES__eligRulesLst li{
+  position: relative; padding-left: 13px; word-break: keep-all;
+  font-weight: 500; color: var(--clr_black_mid);
+}
+.EES__eligRulesLst li::before{
+  content: '•'; font-size: inherit; font-weight: inherit; color: inherit;
+  position: absolute; top: 0; left: 0;
+}
+/* --------- */
+
+/* 신청 절차 */
+.EES__applyStep{background-color: var(--clr_smGray);}
+.EES__applyStepLst{display: grid;}
+.EES__applyStepItem{
+  background-color: #fff; border: var(--mix_brdr_btrDkr); border-radius: 9px;
+  padding: 30px 20px 40px 20px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  row-gap: 20px;
+}
+.EES__applyStepN{font-weight: 700; color: var(--clr_black_mid);}
+.EES__applyStepTit{font-weight: 700; color: var(--clr_blue_mn);}
+.EES__applyStepTxt{font-weight: 500; color: var(--clr_black_exMid); text-align: center; word-break: keep-all;}
+/* ------------------------------------ */
+
+/* ----- 산업구조변화대응 등 특화훈련 IST ----- */
+.IST .supportSec__comStrip{background-color: var(--IST_clr1);}
+.IST .supportSec__comStrip::before {background-image: url(../_img/sub/curriculum/supSys/comImg/comStrip_IST.png);}
+.IST .supportSec__comIntroCont{background-color: var(--IST_clr1);}
+.IST .supportSec__comProc{background-color: var(--IST_clr5);}
+.IST .supportSec__comProcItem {--comProc-color: #7342ff;}
+.IST .supportSec__comProcItem:nth-child(odd){background-color: var(--IST_clr2);}
+.IST .supportSec__comProcItem:nth-child(even){background-color: var(--IST_clr3);}
+.IST .supportSec__comDifferItem:nth-child(1){background-image: url(../_img/sub/curriculum/supSys/comImg/comDiffer_IST_01.png);}
+.IST .supportSec__comDifferItem:nth-child(2){background-image: url(../_img/sub/curriculum/supSys/comImg/comDiffer_IST_02.png);}
+.IST .supportSec__comDifferItem:nth-child(3){background-image: url(../_img/sub/curriculum/supSys/comImg/comDiffer_IST_03.png);}
+.IST .supportSec__comDifferN{color: var(--IST_clr4);}
+.IST .supportSec__comCrs{background-color: var(--IST_clr5);}
+/* ------------------------------------ */
+
+/* ----- K-디지털 트레이닝 KDT ----- */
+.KDT.supportSec *:not(.supportSec__comProcInfo):not(.supportSec__comDifferItem *):not(.supportSec__comCrs *){color:var(--clr_black_mid);}
+.KDT .supportSec__comStrip{background-color: var(--KDT_clr1);}
+.KDT .supportSec__comStrip::before {background-image: url(../_img/sub/curriculum/supSys/comImg/comStrip_KDT.png);}
+.KDT .supportSec__comIntroCont{background-color: var(--KDT_clr1);}
+.KDT .supportSec__comProc{background-color: var(--KDT_clr5);}
+.KDT .supportSec__comProcItem {--comProc-color: #5ccc8b;}
+.KDT .supportSec__comProcItem:nth-child(odd){background-color: var(--KDT_clr2);}
+.KDT .supportSec__comProcItem:nth-child(even){background-color: var(--KDT_clr3);}
+.KDT .supportSec__comDifferItem:nth-child(1){background-image: url(../_img/sub/curriculum/supSys/comImg/comDiffer_KDT_01.png);}
+.KDT .supportSec__comDifferItem:nth-child(2){background-image: url(../_img/sub/curriculum/supSys/comImg/comDiffer_KDT_02.png);}
+.KDT .supportSec__comDifferItem:nth-child(3){background-image: url(../_img/sub/curriculum/supSys/comImg/comDiffer_KDT_03.png);}
+.KDT .supportSec__comDifferN{color: var(--KDT_clr4) !important;}
+.KDT .supportSec__comCrs{background-color: var(--KDT_clr5);}
+/* ------------------------------------ */
+
+/* ----- K-디지털 트레이닝 심화 KDTA ----- */
+.KDTA .supportSec__comStrip{background-color: var(--KDTA_clr1);}
+.KDTA .supportSec__comStrip::before {background-image: url(../_img/sub/curriculum/supSys/comImg/comStrip_KDTA.png);}
+.KDTA .supportSec__comIntroCont{background-color: var(--KDTA_clr1);}
+.KDTA .supportSec__comProc{background-color: var(--KDTA_clr5);}
+.KDTA .supportSec__comProcItem {--comProc-color: #ab0128;}
+.KDTA .supportSec__comProcItem::before{filter: brightness(0.92) contrast(1.15) grayscale(0.3) hue-rotate(5deg) opacity(0.85);}
+.KDTA .supportSec__comProcItem:nth-child(odd){background-color: var(--KDTA_clr2);}
+.KDTA .supportSec__comProcItem:nth-child(even){background-color: var(--KDTA_clr3);}
+
+.KDTA .supportSec__comDifferItem:nth-child(1){background-image: url(../_img/sub/curriculum/supSys/comImg/comDiffer_KDTA_01.png);}
+.KDTA .supportSec__comDifferItem:nth-child(2){background-image: url(../_img/sub/curriculum/supSys/comImg/comDiffer_KDTA_02.png);}
+.KDTA .supportSec__comDifferItem:nth-child(3){background-image: url(../_img/sub/curriculum/supSys/comImg/comDiffer_KDTA_03.png);}
+.KDTA .supportSec__comDifferN{color: var(--KDTA_clr4);}
+.KDTA .supportSec__comCrs{background-color: var(--KDTA_clr5);}
+/* ------------------------------------ */
+
+/* ----- K-디지털 기초역량훈련 KDC ----- */
+.KDC .supportSec__comStrip{
+  background-image: url(../_img/sub/curriculum/supSys/comImg/comStrip_KDC.png);
+  background-repeat: no-repeat;
+  background-position: center;
+}
+.KDC .supportSec__comStrip::before{content: none;}
+.KDC .supportSec__comIntroCont{background-color: var(--KDC_clr1);}
+.KDC .supportSec__comProc{background-color: var(--KDC_clr5);}
+.KDC .supportSec__comProcItem {--comProc-color: #bffffe;}
+.KDC .supportSec__comProcItem:nth-child(odd){background-color: var(--KDC_clr2);}
+.KDC .supportSec__comProcItem:nth-child(even){background-color: var(--KDC_clr3);}
+.KDC .supportSec__comDifferItem:nth-child(1){background-image: url(../_img/sub/curriculum/supSys/comImg/comDiffer_KDC_01.png);}
+.KDC .supportSec__comDifferItem:nth-child(2){background-image: url(../_img/sub/curriculum/supSys/comImg/comDiffer_KDC_02.png);}
+.KDC .supportSec__comDifferItem:nth-child(3){background-image: url(../_img/sub/curriculum/supSys/comImg/comDiffer_KDC_03.png);}
+.KDC .supportSec__comDifferN{color: var(--KDC_clr4);}
+.KDC .supportSec__comCrs{background-color: var(--KDC_clr5);}
+/* ------------------------------------ */
+
+/* ----- 기업 맞춤형 국기 훈련 CCT ----- */
+.CCT .supportSec__comStrip{background-color: var(--CCT_clr1);}
+.CCT .supportSec__comStrip::before {background-image: url(../_img/sub/curriculum/supSys/comImg/comStrip_CCT.png);}
+.CCT .supportSec__comIntroCont{background-color: var(--CCT_clr1);}
+.CCT .supportSec__comProc{background-color: var(--CCT_clr5);}
+.CCT .supportSec__comProcItem {--comProc-color: #0051ff;}
+.CCT .supportSec__comProcItem:nth-child(odd){background-color: var(--CCT_clr2);}
+.CCT .supportSec__comProcItem:nth-child(even){background-color: var(--CCT_clr3);}
+.CCT .supportSec__comDifferItem:nth-child(1){background-image: url(../_img/sub/curriculum/supSys/comImg/comDiffer_CCT_01.png);}
+.CCT .supportSec__comDifferItem:nth-child(2){background-image: url(../_img/sub/curriculum/supSys/comImg/comDiffer_CCT_02.png);}
+.CCT .supportSec__comDifferItem:nth-child(3){background-image: url(../_img/sub/curriculum/supSys/comImg/comDiffer_CCT_03.png);}
+.CCT .supportSec__comDifferN{color: var(--CCT_clr4);}
+.CCT .supportSec__comCrs{background-color: var(--CCT_clr5);}
+/* ------------------------------------ */
+
+/* ----- 국기 훈련 NCT ----- */
+.NCT .supportSec__comStrip{background-color: var(--NCT_clr1);}
+.NCT .supportSec__comStrip::before {background-image: url(../_img/sub/curriculum/supSys/comImg/comStrip_NCT.png);}
+.NCT .supportSec__comIntroCont{background-color: var(--NCT_clr1);}
+.NCT .supportSec__comProc{background-color: var(--NCT_clr5);}
+.NCT .supportSec__comProcItem {--comProc-color: #0095ff;}
+.NCT .supportSec__comProcItem:nth-child(odd){background-color: var(--NCT_clr2);}
+.NCT .supportSec__comProcItem:nth-child(even){background-color: var(--NCT_clr3);}
+.NCT .supportSec__comDifferItem:nth-child(1){background-image: url(../_img/sub/curriculum/supSys/comImg/comDiffer_NCT_01.png);}
+.NCT .supportSec__comDifferItem:nth-child(2){background-image: url(../_img/sub/curriculum/supSys/comImg/comDiffer_NCT_02.png);}
+.NCT .supportSec__comDifferItem:nth-child(3){background-image: url(../_img/sub/curriculum/supSys/comImg/comDiffer_NCT_03.png);}
+.NCT .supportSec__comDifferN{color: var(--NCT_clr4);}
+.NCT .supportSec__comCrs{background-color: var(--NCT_clr5);}
+/* ------------------------------------ */
+
+
+
+
+
+
+@media (min-width: 540px) {
+  /* 공통_어떻게 진행되나요 */
+  .supportSec__comProcLst{grid-template-columns: repeat(2, 1fr);}
+  .supportSec__comProcItem {padding: clamp(0px, 8%, 30px); height: 180px;}
+  /* ======================================================= */
+}
+
+@media (max-width: 767px) {
+  /* 공통 설정 */
+  .supportSec > section{padding:40px 0;}
+  .supportSec .secTitBox-tp1{margin-bottom: 30px;}
+  .supportSec .secTitBox-tp1__bgTxt{margin-bottom: 10px;}
+  .supportSec .secTitBox-tp1__bgTxt:not(.secTitBox-tp1 .secTitBox-tp1__bgTxt){margin-bottom: 30px;}
+  .supportSec .comBtn:not(.supportSec__step){margin-top: 60px;}
+  /* ------------------------------------ */
+  
+  /* 상단 탭 메뉴 */
+  .sprtTabWrap{top: calc(var(--hdrH_mb) - 1px); height: 50px;}
+  .sprtTabScrollWrap:has(.mnuScroll)::after{right: 4.25%;}
+  /* ------------------------------------ */
+
+  /* 공통_띠배너 */
+  .supportSec__comStrip{position: relative;}
+  .supportSec__comStrip::before{content: none;}
+  .supportSec__comStrip::after {
+    content: ''; width: 100%; height: 100%;
+    position: absolute;
+    top: 0; left: 0; z-index: 0;
+    background-color: rgba(0 0 0 / 50%);
+  }
+  .supportSec__comStripTxt,.supportSec__comStripTit{z-index: 1; color: #fff;}
+  .supportSec__comStripTxt{font-size: 12px; line-height: 19px;}
+  .supportSec__comStripTit{font-size: 17px; line-height: 26px;}
+  /* ------------------------------------ */
+  
+  /* 공통_소개 */
+  .supportSec__comIntroCont{padding: 20px 15px; row-gap: 15px;}
+  .supportSec__comIntroContTit{font-size: 16px; line-height: 24px;}
+  .supportSec__comIntroContTxt{font-size: 13px; line-height: 20px;}
+  /* ------------------------------------ */
+  
+  /* 공통_어떻게 진행되나요 */
+  .supportSec__comProcLst{margin-bottom: 40px;}
+  .supportSec__comProcItem::before{background-size: 15em; mask-size: 15em;}
+  .supportSec__comProcTit{font-size: 16px;} 
+  .supportSec__comProcTxt{row-gap: 7px;}
+  .supportSec__comProcTxt li{font-size: 13px;}
+  .supportSec__comProcInfo{font-size: 13px; width: 80%; margin:0 auto;}
+  /* ------------------------------------ */
+
+  /* 공통_어떤 점이 다른가요 */
+  .supportSec__comDifferLst{grid-template-columns: repeat(1, 1fr); row-gap: 20px;}
+  .supportSec__comDifferItem{padding: clamp(0px, 5%, 30px); row-gap: 30px;}
+  .supportSec__comDifferN{font-size: 13px; margin-bottom: 10px;}
+  .supportSec__comDifferTit{font-size: 16px; line-height: 24px;}
+  .supportSec__comDifferTxt{font-size: 13px; line-height: 20px;}
+  /* ------------------------------------ */
+
+   /* 공통_과정 리스트 */
+  .supportSec__comCrsLst{grid-template-columns: repeat(2, 1fr); column-gap: max(12px, 3%); row-gap: 20px;}
+  /* ======================================================= */
+
+  /* ----- 국민내일배움카드 NCS ----- */
+  /* 제도안내 */
+  .NCS__introCont .supportSec__comWrap{column-gap: 30px; row-gap: 50px;}
+  .NCS__introItem{flex-direction: column; row-gap: 15px; text-align: center;}
+  .NCS__introImg{width: 57px; height: 58px;}
+  .NCS__introImg img{transform: scale(0.8);}
+  .NCS__introTxtGrp{row-gap: 8px;}
+  .NCS__introTit,
+  .NCS__introTxt{justify-content: center;}
+  .NCS__introTit{font-size: 15px; line-height: 22px;}
+  .NCS__introTxt{font-size: 13px; line-height: 20px;}
+/* --------- */
+
+   /* 지원 대상 */
+  .NCS__supTargetCont{gap: 12px;}
+  .NCS__supTargetItem:nth-child(n+5){row-gap: 15px; padding: 15px;}
+  .NCS__supTargetItem:nth-child(6) .NCS__supTargetLst{row-gap: 12px;}
+  .NCS__supTargetBigImg{width: 60px; height: 60px; margin-bottom: 15px;}
+  .NCS__supTargetBigImg img{transform: scale(0.5);}
+  .NCS__supTargetMnTit{font-size: 15px; margin-bottom: 13px;}
+  .NCS__supTargetTxt{font-size: 13px; line-height: 19px;}
+  .NCS__supTargetTxt span > span{display: block;}
+  .NCS__supTargetSbTit{font-size: 14px;}
+  .NCS__supTargetLst li{font-size: 13px; line-height: 19px;}
+  .NCS__supTargetItem:nth-child(6) .NCS__supTargetLst li{column-gap: 5px;}
+/* --------- */
+
+  /* 지원 내용 및 유의사항 */
+  .NCS__supNotiItemGrp{grid-template-rows: unset;}
+  .NCS__supNotiImg{display: none;}
+  .NCS__supNotiItem--flex{column-gap: 15px;}
+  .NCS__supNotiItem--dbl:nth-child(1),
+  .NCS__supNotiItem--dbl:nth-child(2),
+  .NCS__supNotiItem--sgl{padding: 20px 15px;}
+  .NCS__supNotiItem--dbl .NCS__supNotiExTxt{margin-top: 15px; padding-top: 15px;}
+  .NCS__supNotiTit{font-size: 15px; margin-bottom: 12px;}
+  .NCS__supNotiChkTxt{
+    font-size: 13px; line-height: 19px; gap: 10px;
+    padding: 6px 10px; margin-bottom: 12px;
+  }
+  .NCS__supNotiChkTxt span:first-child{width: 15px;}
+  .NCS__supNotiTxt{font-size: 13px; line-height: 19px; margin-bottom: 10px;}
+  .NCS__supNotiExTxt{font-size: 12px; line-height: 17px;}
+  .NCS__supNotiRate{padding: 14px 10px; margin-top: 7px;}
+  .NCS__supNotiRate figure{width: 30px;}
+  .NCS__supNotiRateTxt{font-size: 13px;}
+  .NCS__supNotiRateTxt:first-child{margin-bottom: 5px;}
+  .NCS__supNotiTbl thead th,
+  .NCS__supNotiTbl tbody td{font-size: 13px; line-height: 19px;}
+  .NCS__supNotiTbl thead th span{display: block; white-space: nowrap;}
+  .NCS__supNotiTbl figure{width: 36px; height: 36px;}
+  .NCS__supNotiTbl figure img{transform: scale(0.68);}
+  .NCS__supNotiTbl--flex{column-gap: 12px;}
+/* --------- */
+  
+  /* 카드 발급 및 신청 절차 */
+  .NCS__issueProcMb figure{display: block; max-width: 329px; margin: 0 auto;}
+  .NCS__issueProcPc{display: none;}
+/* --------- */
+  
+  /* 훈련장려금 지원 내용 */
+  .NCS__alwncTbl col:nth-child(1){width: auto;}
+  .NCS__alwncTbl col:nth-child(2),
+  .NCS__alwncTbl col:nth-child(4){min-width: 90px; width: 21.2%;}
+  .NCS__alwncTbl col:nth-child(3),
+  .NCS__alwncTbl col:nth-child(5){min-width: 80px; width: 15.7%;}
+  .NCS__alwncTbl thead th,
+  .NCS__alwncTbl tbody th,
+  .NCS__alwncTbl tbody td{font-size: 13px; line-height: 19px; padding: 7px 10px;}
+  .NCS__alwncTbl tbody figure{display: none;}
+
+  .NCS__alwncInfo{padding: 18px 15px 15px 15px;}
+  .NCS__alwncInfoImg{display: none;}
+  .NCS__alwncInfoTxt span{width: 16px; height: 16px;}
+  .NCS__alwncInfoLst{flex-direction: column; row-gap: 12px;}
+  .NCS__alwncInfoTxt{font-size: 14px; margin-bottom: 15px; column-gap: 10px;}
+  .NCS__alwncInfoLst li{row-gap: 12px;}
+  .NCS__alwncInfoLst li p{font-size: 13px; line-height: 19px;}
+  .NCS__alwncInfoLst li span:has(img){width:15px; height: 16px; margin-top: 1px;}
+  .NCS__alwncInfoLi{column-gap: 8px;}
+/* --------- */
+
+  /* 특별훈련수당 지원 내용 */
+  .NCS__specialItem{height: 122px; padding: 15px 12px;}
+  .NCS__specialLst{row-gap: 12px; column-gap: 12px; grid-template-columns: repeat(2, 1fr);}
+  .NCS__specialBgTxt{font-size: clamp(14px, 3.25vw, 16px); line-height: clamp(23px, 4.64vw, 28px);}
+  .NCS__specialSmlTxt{font-size: 13px;}
+  .NCS__specialSmlTxt:nth-child(1){margin-bottom: 12px;}
+  .NCS__specialSmlTxt:nth-child(3){font-size: 12px;}
+  .NCS__specialSmlTxt--strong{font-size: 20px; line-height: 30px;}
+  /* ------------------------------------ */
+  
+  /* ----- 국민취업지원제도 제도안내 EES ----- */
+  .EES .supportSec__step .comBtn{margin-top: 40px;}
+  .EES .supportSec__comStripTxt,
+  .EES .supportSec__comStripTit{position: relative;}
+
+  .EES .supportSec__comIntroCont,
+  .EES__elig,
+  .EES__medInc,
+  .EES__specGrp{margin-bottom: 50px;}
+  /* --------- */
+  
+  /* 제도안내_지원내용 */
+  .EES__eligTbl col:nth-child(1){width: 18%; min-width: 50px;}
+  .EES__eligTbl col:nth-child(2),
+  .EES__eligTbl col:nth-child(3),
+  .EES__eligTbl col:nth-child(4){width: 27;}
+  .EES__eligTbl tbody tr:first-child th span{display: block;}
+  .EES__eligTbl tbody th,
+  .EES__eligTbl tbody td{font-size: 13px; line-height: 19px; padding: 10px;}
+  .EES__eligTbl tbody th{height: 50px;}
+  .EES__eligTbl tbody td{height: 45px;}
+  
+  .EES__eligTbl tbody th[rowspan="6"],
+  .EES__eligTbl:nth-of-type(2) tbody tr:last-child th{font-size: 14px;}
+  
+  .EES__eligTbl:nth-of-type(1) tbody tr:last-child td,
+  .EES__eligTbl:nth-of-type(2) tbody tr:last-child td,
+  .EES__eligTbl:nth-of-type(2) tbody tr:nth-last-of-type(2) td{line-height: 21px;} 
+
+  .EES__eligTbl:nth-of-type(1) tbody tr:last-child td,
+  .EES__eligTbl:nth-of-type(2) tbody tr:last-child td,
+  .EES__eligTbl:nth-of-type(2) tbody tr:nth-last-of-type(2) td{height: 100px;}
+
+  .EES__eligTbl:nth-of-type(1) tbody tr:last-child td span,
+  .EES__eligTbl:nth-of-type(2) tbody tr:last-child td span,
+  .EES__eligTbl:nth-of-type(2) tbody tr:nth-last-of-type(2) td span{margin-bottom:10px; line-height: 19px;}
+  .EES__eligTbl--flex{
+    column-gap: 10px; row-gap: 10px; flex-direction: column;
+    height: 100%; text-align: center;
+  }
+  .EES__eligTbl--flex > span:last-child > span{display: block;}
+  .EES__eligTbl--width{width: 45px; font-weight: 600;}
+  .EES__info{row-gap: 7px; margin-top: 10px;}
+  .EES__infoTxt{font-size: 13px; line-height: 19px; column-gap: 10px;}
+  .EES__infoTxt span{width: 20px;}
+  /* --------- */
+
+  /* 제도안내_중위소득 */
+  .EES__medInc{margin-bottom: 45px;}
+  .EES__medIncUnit{font-size: 12px;}
+  .EES__medIncTbl thead th{height: 50px;}
+  .EES__medIncTbl tbody td{height: 45px;}
+  .EES__medIncTbl thead th,
+  .EES__medIncTbl tbody th,
+  .EES__medIncTbl tbody td{font-size: 13px; line-height: 19px;}
+  .EES__medIncTbl tbody th span{display: block;}
+  /* --------- */
+
+  /* 제도안내_특정계층 */
+  .EES__specGrpLst{grid-template-columns: 1fr; padding: 20px 16px;}
+  .EES__specGrpLst li{font-size: 13px; line-height: 19px;}
+  /* --------- */
+  
+  /* 제도안내_제외 대상 */
+  .EES__eligRulesImg {width: 16px;}
+  .EES__eligRulesItem{row-gap: 15px; padding: 15px;}
+  .EES__eligRulesTit{font-size: 14px;}
+  .EES__eligRulesLst{row-gap: 13px;}
+  .EES__eligRulesItem--sgl .EES__eligRulesLst{flex-direction: column;}
+  .EES__eligRulesLst li{font-size: 13px; line-height: 19px;}
+  /* --------- */
+
+  /* 신청 절차 */
+  .EES__applyStepLst{grid-template-columns: repeat(2, 1fr); column-gap: 12px; row-gap: 12px;}
+  .EES__applyStepItem{padding: 20px 10px 25px 10px;}
+  .EES__applyStepN{font-size: 13px;}
+  .EES__applyStepTit{font-size: 16px;}
+  .EES__applyStepTxt{font-size: 13px; line-height: 20px;}
+  /* ------------------------------------ */
+  
+  /* ----- K-디지털 트레이닝 KDT ----- */
+  .KDT .supportSec__comStripTit *{color:#fff !important;}
+  /* ------------------------------------ */
+
+  /* ----- K-디지털 기초역량훈련 KDC ----- */
+  .KDC .supportSec__comStrip{background-position-x:58%;}
+}
+
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* 공통 설정 */
+  .supportSec > section{padding:60px 0;}
+  .supportSec .secTitBox-tp1{margin-bottom: 50px;}
+  .supportSec .secTitBox-tp1__bgTxt{line-height: 32px;}
+  .supportSec .secTitBox-tp1__bgTxt:not(.secTitBox-tp1 .secTitBox-tp1__bgTxt){margin-bottom: 50px;}
+  /* ------------------------------------ */
+
+  /* 상단 탭 메뉴 */
+  .sprtTabWrap{top: calc(var(--hdrH_mb) - 1px);}
+  /* ------------------------------------ */
+
+  /* 공통_띠배너 */
+  .supportSec__comStripTxt{font-size: 15px; line-height: 24px;}
+  .supportSec__comStripTit{font-size: 20px; line-height: 30px;}
+  /* ------------------------------------ */
+
+  /* 공통_소개 */
+  .supportSec__comIntroCont{padding: 25px 20px;}
+  .supportSec__comIntroContTit{font-size: 18px; line-height: 24px;}
+  .supportSec__comIntroContTxt{font-size: 14px; line-height: 22px;}
+  /* ------------------------------------ */
+
+  /* 공통_어떻게 진행되나요 */
+  .supportSec__comProcLst{column-gap: 15px;}
+  .supportSec__comProcItem{padding: 20px 0 20px 20px;}
+  .supportSec__comProcTit{font-size: 18px;}
+  .supportSec__comProcTxt li{font-size: 15px;}
+  .supportSec__comProcInfo{font-size: 14px;}
+  /* ------------------------------------ */
+
+  /* 공통_어떤 점이 다른가요 */
+  .supportSec__comDifferLst{grid-template-columns: repeat(2, 1fr); column-gap: 15px; row-gap: 20px;}
+  .supportSec__comDifferItem{height: 250px; padding: 20px;}
+  .supportSec__comDifferN{font-size: 15px;}
+  .supportSec__comDifferTit{font-size: 20px; line-height: 28px;}
+  .supportSec__comDifferTxt{font-size: 15px; line-height: 22px;}
+  /* ------------------------------------ */
+
+  /* 공통_과정 리스트 */
+  .supportSec__comCrsLst{grid-template-columns: repeat(3, 1fr); column-gap: 15px; row-gap: 30px;}
+  /* ======================================================= */
+
+  /* ----- 국민내일배움카드 NCS ----- */
+  /* 제도안내 */
+  .NCS__introCont .supportSec__comWrap{width: fit-content; column-gap: 14vw; row-gap: 50px;}
+  .NCS__introImg{width: 64px; height: 65px;}
+  .NCS__introImg img{transform: scale(0.9);}
+  .NCS__introTit{font-size: 18px;}
+  .NCS__introTxt{font-size: 15px; line-height: 21px;}
+  /* --------- */
+  
+  /* 지원 대상 */
+  .NCS__supTargetCont{gap: 15px;}
+  .NCS__supTargetItem:nth-child(n+5){row-gap: 18px; padding: 20px;}
+  .NCS__supTargetItem:nth-child(6) .NCS__supTargetLst{row-gap: 18px;}
+  .NCS__supTargetBigImg{width: 75px; height: 75px;}
+  .NCS__supTargetBigImg img{transform: scale(0.6);}
+  .NCS__supTargetMnTit{font-size: 18px; margin-bottom: 15px;}
+  .NCS__supTargetTxt{font-size: 15px;}
+  .NCS__supTargetSbTit{font-size: 16px;}
+  .NCS__supTargetLst li{font-size: 15px; line-height: 21px;}
+  /* --------- */
+
+  /* 지원 내용 및 유의사항 */
+  .NCS__supNotiImg{width: 75px; height: 75px;}
+  .NCS__supNotiImg img{transform: scale(0.6);}
+  .NCS__supNotiItem--flex{column-gap: 30px;}
+  .NCS__supNotiItem--dbl:nth-child(1),
+  .NCS__supNotiItem--dbl:nth-child(2),
+  .NCS__supNotiItem--sgl{padding: 24px 20px;}
+  .NCS__supNotiTit{font-size: 17px; margin-bottom: 14px;}
+  .NCS__supNotiChkTxt{font-size: 16px; margin-bottom: 14px;}
+  .NCS__supNotiChkTxt span:first-child{width: 17px;}
+  .NCS__supNotiTxt{font-size: 15px; line-height: 22px; margin-bottom: 12px;}
+  .NCS__supNotiExTxt{font-size: 13px;}
+  .NCS__supNotiRate {margin-top: 10px;}
+  .NCS__supNotiRate figure{width: 36px;}
+  .NCS__supNotiRateTxt{font-size: 15px;}
+  .NCS__supNotiTbl thead th{font-size: 15px;}
+  .NCS__supNotiTbl tbody td{font-size: 14px; line-height: 21px;}
+  .NCS__supNotiTbl figure{width: 40px; height: 40px;}
+  .NCS__supNotiTbl figure img{transform: scale(0.75);}
+  .NCS__supNotiTbl--flex{column-gap: 15px;}
+  /* --------- */
+
+  /* 카드 발급 및 신청 절차 */
+  .NCS__issueProcPc::after{top: -14px; width: 52px; height: 101px;}
+  .NCS__issueProcPc::before{width: calc(100% - 52px); top: 44px; height: 6px;}
+  .NCS__issueProcStepGrp{width: calc(100% - 52px); column-gap: 24px; padding-right: 15px;}
+  .NCS__issueProcNum{font-size: 12px; margin-bottom: 20px;}
+  .NCS__issueProcImg{width: 25px; height: 25px; margin-bottom: 19px;}
+  .NCS__issueProcTit{font-size: 15px; line-height: 23px; margin-bottom: 18px;}
+  .NCS__issueProcTxt{font-size: 13px; line-height: 19px;}
+  /* --------- */
+
+  /* 훈련장려금 지원 내용 */
+  .NCS__alwncInfo{column-gap: 15px; padding: 24px 20px 20px 20px;}
+  .NCS__alwncInfoImg{width: 110px;}
+  .NCS__alwncInfoTxt{font-size: 16px; margin-bottom: 18px;}
+  .NCS__alwncInfoLst{row-gap: 15px; column-gap: 15px;}
+  .NCS__alwncInfoLst li{row-gap: 15px;}
+  .NCS__alwncInfoLst li p{font-size: 14px; line-height: 21px;}
+
+  .NCS__alwncTbl thead th{font-size: 15px;}
+  .NCS__alwncTbl tbody th,
+  .NCS__alwncTbl tbody td{font-size: 14px; line-height: 21px; padding: 7px 15px;}
+  .NCS__alwncTbl tbody figure img{transform: scale(0.75);}
+  .NCS__alwncTbl--flex{column-gap: 15px;}
+  /* --------- */
+  
+  /* 특별훈련수당 지원 내용 */
+  .NCS__specialLst{column-gap: 15px;}
+  .NCS__specialItem{height: 160px; padding: 20px 15px;}
+  .NCS__specialBgTxt{font-size: 17px; line-height: 30px;}
+  .NCS__specialSmlTxt{font-size: 15px;}
+  .NCS__specialSmlTxt:nth-child(1){margin-bottom: 18px;}
+  .NCS__specialSmlTxt:nth-child(3){font-size: 14px;}
+  .NCS__specialSmlTxt--strong{font-size: 30px; line-height: 40px;}
+  /* ------------------------------------ */
+  
+  /* ----- 국민취업지원제도 제도안내 EES ----- */
+  .EES .supportSec__comStrip::before {left: max(50%, calc(70% - 5vw));}
+
+  /* 제도안내_지원내용 */
+  .EES__eligTbl col:nth-child(1){width: 16%;}
+  .EES__eligTbl col:nth-child(2),
+  .EES__eligTbl col:nth-child(3),
+  .EES__eligTbl col:nth-child(4){width: 28%;}
+  .EES__eligTbl tbody th[rowspan="6"],
+  .EES__eligTbl:nth-of-type(2) tbody tr:last-child th{font-size: 16px;}
+  .EES__eligTbl tbody th{font-size: 15px; line-height: 22px;}
+  .EES__eligTbl tbody td{font-size: 14px; line-height: 21px;}
+  .EES__eligTbl:nth-of-type(1) tbody tr:last-child td,
+  .EES__eligTbl:nth-of-type(2) tbody tr:last-child td,
+  .EES__eligTbl:nth-of-type(2) tbody tr:nth-last-of-type(2) td{line-height: 24px;} 
+  .EES__eligTbl:nth-of-type(1) tbody tr:nth-child(5) .EES__eligTbl--blueBold{display: inline;}
+  .EES__info{row-gap: 12px; margin-top: 15px;}
+  .EES__infoTxt{font-size: 14px; line-height: 21px;}
+  .EES__eligTbl--flex{column-gap: 12px;}
+  .EES__eligTbl--width{width: 49px;}
+  /* --------- */
+
+  /* 제도안내_중위소득 */
+  .EES__medIncUnit{font-size: 13px;}
+  .EES__medIncTbl thead th,
+  .EES__medIncTbl tbody th,
+  .EES__medIncTbl tbody td{font-size: 14px; line-height: 21px;}
+  /* --------- */
+
+  /* 제도안내_특정계층 */
+  .EES__specGrpLst{grid-template-columns: repeat(2, 1fr); padding: 20px 30px 25px 20px;}
+  .EES__specGrpLst li{font-size: 14px; line-height: 21px;}
+  /* --------- */
+  
+  /* 제도안내_제외 대상 */
+  .EES__eligRulesItem{row-gap: 18px; padding: 18px;}
+  .EES__eligRulesTit{font-size: 15px;}
+  .EES__eligRulesLst{row-gap: 16px;}
+  .EES__eligRulesLst li{font-size: 14px; line-height: 21px;}
+  /* --------- */
+
+  /* 신청 절차 */
+  .EES__applyStepLst{grid-template-columns: repeat(3, 1fr); column-gap: 15px; row-gap: 15px;}
+  .EES__applyStepItem{padding: 25px 15px 30px 15px;}
+  .EES__applyStepN{font-size: 16px;}
+  .EES__applyStepTit{font-size: 18px;}
+  .EES__applyStepTxt{font-size: 14px; line-height: 21px;}
+  /* ------------------------------------ */
+
+  /* ----- 산업구조변화대응 등 특화훈련 IST ----- */
+  .IST .supportSec__comStrip::before {left: 60%;}
+  /* ------------------------------------ */
+  
+  /* ----- K-디지털 트레이닝 KDT ----- */
+  .KDT .supportSec__comStrip::before {left: 60%; height: 99%; background-size: contain;}
+  /* ------------------------------------ */
+
+  /* ----- K-디지털 트레이닝 심화 KDTA ----- */
+  .KDTA .supportSec__comStrip::before {left: 60%; height: 99%; background-size: contain;}
+  /* ------------------------------------ */
+  
+  /* ----- 기업 맞춤형 국기 훈련 CCT ----- */
+  .CCT .supportSec__comStrip::before {left: 62%;}
+  /* ------------------------------------ */
+  
+  /* ----- 국기 훈련 NCT ----- */
+  .NCT .supportSec__comStrip::before {left: 62%;}
+  /* ------------------------------------ */
+}
+
+
+@media (min-width: 1024px) {
+  /* 공통 설정 */
+  .supportSec .secTitBox-tp1{margin-bottom: 60px;}
+  .supportSec .secTitBox-tp1__bgTxt:not(.secTitBox-tp1 .secTitBox-tp1__bgTxt){margin-bottom: 60px;}
+  /* ------------------------------------ */
+
+  /* 상단 탭 메뉴 */
+  .sprtTabWrap{top: calc(var(--hdrH_midPc) - 1px);}
+  /* ------------------------------------ */
+
+  /* 공통_띠배너 */
+  .supportSec__comStrip{min-height: 150px;}
+  .supportSec__comStripTxt{font-size: 15px;}
+  .supportSec__comStripTit{font-size: 22px;}
+  .supportSec__comStripTit span{display: inline;}
+  /* ------------------------------------ */
+
+  /* 공통_소개 */
+  .supportSec__comIntroContTit{font-size: 20px; line-height: 29px;}
+  .supportSec__comIntroContTxt{font-size: 16px; line-height: 25px;}
+  /* ------------------------------------ */
+
+  /* 공통_어떻게 진행되나요 */
+  .supportSec__comProcItem{height: auto; padding: 30px;}
+  .supportSec__comProcTit{font-size: 20px;}
+  .supportSec__comProcTxt li{font-size: 16px;}
+  .supportSec__comProcInfo{font-size: 16px;}
+  /* ------------------------------------ */
+
+  /* 공통_어떤 점이 다른가요 */
+  .supportSec__comDifferItem{height: 400px;}
+  .supportSec__comDifferN{font-size: 17px;}
+  .supportSec__comDifferTit{font-size: 22px; line-height: 32px;}
+  .supportSec__comDifferTxt{font-size: 17px; line-height: 26px;}
+  /* ------------------------------------ */
+
+  /* 공통_과정 리스트 */
+  .supportSec__comCrsLst{grid-template-columns: repeat(4, 1fr); column-gap: 20px; row-gap: 40px;}
+  .supportSec .ratioBox.cdCrsItem1__img{max-width: 305px; max-height: 200px;}
+  /* ======================================================= */
+
+  /* ----- 국민내일배움카드 NCS ----- */
+  /* 제도안내 */
+  .NCS__introCont .supportSec__comWrap{grid-template-columns: repeat(4, 1fr); column-gap: 15px;}
+  .NCS__introImg{width: 64px; height: 65px;}
+  .NCS__introImg img{transform: scale(0.9);}
+  .NCS__introTit{font-size: 18px; line-height: 26px;}
+  .NCS__introTxt{font-size: 16px; line-height: 24px;}
+  /* --------- */
+
+  /* 지원 대상 */
+  .NCS__supTargetCont{grid-template-columns: repeat(4, 1fr); /* 윗줄 기준 4칸 */ gap: 18px;}
+  .NCS__supTargetItem:nth-child(n+5){row-gap: 20px; padding: 25px 30px;}
+  .NCS__supTargetItem:nth-child(6) .NCS__supTargetLst{font-size: 25px;}
+  .NCS__supTargetBigImg{width: 85px; height: 85px;}
+  .NCS__supTargetBigImg img{transform: scale(0.7);}
+  .NCS__supTargetMnTit{font-size: 18px; margin-bottom:20px;}
+  .NCS__supTargetTxt{font-size: 16px; line-height: 24px;}
+  .NCS__supTargetSbTit{font-size: 18px;}
+  .NCS__supTargetLst li{font-size: 16px; line-height: 24px;}
+  /* --------- */
+
+  /* 지원 내용 및 유의사항 */
+  .NCS__supNotiCont{grid-template-columns: repeat(2, 1fr);}
+  .NCS__supNotiImg{width: 85px; height: 85px;}
+  .NCS__supNotiImg img{transform: scale(0.7);}
+  .NCS__supNotiItem--flex{column-gap: 20px;}
+  .NCS__supNotiItem--dbl:nth-child(1),
+  .NCS__supNotiItem--dbl:nth-child(2),
+  .NCS__supNotiItem--sgl{padding: 25px 30px;}
+  .NCS__supNotiItem--dbl .NCS__supNotiTit{margin-bottom: 16px;}
+  .NCS__supNotiItem--sgl .NCS__supNotiTit{margin-bottom: 18px;}
+  .NCS__supNotiTit{font-size: 19px;}
+  .NCS__supNotiChkTxt{font-size: 17px; line-height: 24px; margin-bottom: 16px;}
+  .NCS__supNotiChkTxt span:first-child{width: 19px;}
+  .NCS__supNotiTxt{font-size: 16px; line-height: 24px; margin-bottom: 14px;}
+  .NCS__supNotiExTxt{font-size: 14px; line-height: 21px;}
+  .NCS__supNotiRate {margin-top: 15.5px;}
+  .NCS__supNotiRate figure{width: 40px;}
+  .NCS__supNotiRateTxt{font-size: 16px;}
+  .NCS__supNotiTbl thead th{font-size: 16px;}
+  .NCS__supNotiTbl tbody td{font-size: 16px; line-height: 22px;}
+  .NCS__supNotiTbl figure img{transform: scale(0.85);}
+  .NCS__supNotiTbl figure{width: 44px; height: 44px;}
+  .NCS__supNotiTbl--flex{column-gap: 18px;}
+  /* --------- */
+
+  /* 카드 발급 및 신청 절차 */
+  .NCS__issueProcPc::after{width: 62px; height: 121px;}
+  .NCS__issueProcPc::before{width: calc(100% - 62px); height: 7px; top: 48px;}
+  .NCS__issueProcStepGrp{width: calc(100% - 62px); column-gap: 28px; padding-right: 20px;}
+  .NCS__issueProcNum{font-size: 14px; margin-bottom: 22px;}
+  .NCS__issueProcImg{width: 27px; height: 27px; margin-bottom: 21.99px;}
+  .NCS__issueProcTit{font-size: 18px; line-height: 28px; margin-bottom: 25.99px;}
+  .NCS__issueProcTxt{font-size: 15px; line-height: 22px;}
+  /* --------- */
+
+  /* 훈련장려금 지원 내용 */
+  .NCS__alwncTbl thead th,
+  .NCS__alwncTbl tbody th{padding: 10px 2.5%;}
+  .NCS__alwncTbl tbody td{padding: 10px 20px;}
+  .NCS__alwncTbl thead th{font-size: 16px;}
+  .NCS__alwncTbl tbody th,
+  .NCS__alwncTbl tbody td{font-size: 16px; line-height: 24px;}
+  .NCS__alwncTbl tbody figure img{transform: scale(0.85);}
+
+  .NCS__alwncTbl--flex{column-gap: 20px;}
+
+  .NCS__alwncInfo{padding: 30px; column-gap:31px;}
+  .NCS__alwncInfoImg{width: 140px;}
+  .NCS__alwncInfoTxt{font-size: 18px; line-height: 24px; margin-bottom: 25px;}
+  .NCS__alwncInfoLst{column-gap: 40px;}
+  .NCS__alwncInfoLst li{row-gap: 20px;}
+  .NCS__alwncInfoLst li p{font-size: 16px; line-height: 24px;}
+  /* --------- */
+
+  /* 특별훈련수당 지원 내용 */
+  .NCS__specialLst{column-gap: 20px;}
+  .NCS__specialItem{height: 180px;}
+  .NCS__specialBgTxt{font-size: 20px; line-height: 34px;}
+  .NCS__specialSmlTxt{font-size: 17px; line-height: 20px;}
+  .NCS__specialSmlTxt:nth-child(1){margin-bottom: 24px;}
+  .NCS__specialSmlTxt:nth-child(2) span:first-child,
+  .NCS__specialSmlTxt:nth-child(2) span:last-child{margin-bottom: 12px;}
+  .NCS__specialSmlTxt--strong{font-size: 40px; line-height: 50px;}
+  /* ------------------------------------ */
+
+  /* ----- 국민취업지원제도 제도안내 EES ----- */
+  .EES .supportSec__comStrip::before {left: 60%;}
+
+  /* 제도안내_지원내용 */
+  .EES__eligTbl col:nth-child(1){width: 18%;}
+  .EES__eligTbl col:nth-child(2),
+  .EES__eligTbl col:nth-child(3),
+  .EES__eligTbl col:nth-child(4){width: 27.3%;}
+  .EES__eligTbl tbody th[rowspan="6"],
+  .EES__eligTbl:nth-of-type(2) tbody tr:last-child th{font-size: 18px;}
+  .EES__eligTbl tbody th,
+  .EES__eligTbl tbody td{font-size: 16px; line-height: 24px;}
+  .EES__eligTbl:nth-of-type(1) tbody tr:last-child td,
+  .EES__eligTbl:nth-of-type(2) tbody tr:last-child td,
+  .EES__eligTbl:nth-of-type(2) tbody tr:nth-last-of-type(2) td{line-height: 28px;} 
+  .EES__eligTbl--flex{column-gap: 15px;}
+  .EES__eligTbl--width{width: 55px;}
+  .EES__eligTbl--blueBold{display: inline;}
+  .EES__info{row-gap: 15px; margin-top: 25px;}
+  .EES__infoTxt{font-size: 16px;}
+  /* --------- */
+
+  /* 제도안내_중위소득 */
+  .EES__medIncUnit{font-size: 15px;}
+  .EES__medIncTbl thead th,
+  .EES__medIncTbl tbody th,
+  .EES__medIncTbl tbody td{font-size: 16px; line-height: 24px;}
+
+  /* 제도안내_특정계층 */
+  .EES__specGrpLst{
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 30px; row-gap: 18px;
+    padding: 30px 30px 35px 30px;
+  }
+  .EES__specGrpLst li{font-size: 16px; line-height: 24px;}
+  .EES__specGrpLst li:nth-child(-n+9){padding-left:19px; text-indent: -19px;}
+  .EES__specGrpLst li:nth-child(n+10){padding-left:29px; text-indent: -29px;}
+  /* --------- */
+
+  /* 제도안내_제외 대상 */
+  .EES__eligRulesItemGrp{flex-direction: row; column-gap: 15px;}
+  .EES__eligRulesItem{row-gap: 20px; padding: 25px 25px 30px 25px;}
+  .EES__eligRulesItem--sgl{margin-bottom: 15px;}
+  .EES__eligRulesTit{font-size: 18px;}
+  .EES__eligRulesLst{row-gap: 18px;}
+  .EES__eligRulesLst li{font-size: 16px; line-height: 24px;}
+  /* --------- */
+
+  /* 신청 절차 */
+  .EES__applyStepLst{grid-template-columns: repeat(5, 1fr); column-gap: 15px;}
+  .EES__applyStepItem{padding: 25px 10px 30px 10px;}
+  .EES__applyStepN{font-size: 15px;}
+  .EES__applyStepTit{font-size: 19px;}
+  .EES__applyStepTxt{font-size: 14px; line-height: 21px;}
+  /* ------------------------------------ */
+
+  /* ----- 산업구조변화대응 등 특화훈련 IST ----- */
+  .IST .supportSec__comStrip::before {left: 55%;}
+  /* ------------------------------------ */
+
+  /* ----- K-디지털 트레이닝 KDT ----- */
+  .KDT .supportSec__comStrip::before {left:62%;}
+  /* ------------------------------------ */
+
+  /* ----- K-디지털 트레이닝 심화 KDTA ----- */
+  .KDTA .supportSec__comStrip::before {left:62%;}
+  /* ------------------------------------ */
+    
+  /* ----- 기업 맞춤형 국기 훈련 CCT ----- */
+  .CCT .supportSec__comStrip::before {left: 56%;}
+  /* ------------------------------------ */
+    
+  /* ----- 국기 훈련 NCT ----- */
+  .NCT .supportSec__comStrip::before {left: 56%;}
+  /* ------------------------------------ */
+}
+
+
+@media (min-width: 1200px) {
+  /* 공통_어떻게 진행되나요 */
+  .supportSec__comProcLst{grid-template-columns: repeat(4, 1fr);}
+  /* ======================================================= */
+
+  /* 제도별 공통 */
+  .EES .supportSec__comStrip::before,
+  .IST .supportSec__comStrip::before,
+  .KDT .supportSec__comStrip::before,
+  .KDTA .supportSec__comStrip::before,
+  .CCT .supportSec__comStrip::before,
+  .NCT .supportSec__comStrip::before {left:50%;}
+  /* ------------------------------------ */
+}
+
+@media (min-width: 1280px) {
+  /* 공통_띠배너 */
+  .supportSec__comStripTxt{font-size: 17px; line-height: 20px;}
+  .supportSec__comStripTit{font-size: 25px; line-height: 30px;}
+  /* ------------------------------------ */
+
+  /* 공통_소개 */
+  .supportSec__comIntroContTit{font-size: 24px;}
+  .supportSec__comIntroContTxt{font-size: 17px; line-height: 27px;}
+  /* ------------------------------------ */
+
+  /* 공통_어떻게 진행되나요 */
+  .supportSec__comProcItem{height: 256px;}
+  .supportSec__comProcTit{font-size: 26px;}
+  /* ------------------------------------ */
+  
+  /* 공통_어떤 점이 다른가요 */
+  .supportSec__comDifferItem{height: 467px;}
+  .supportSec__comDifferN{font-size: 18px;}
+  .supportSec__comDifferTit{font-size: 24px; line-height: 35px;}
+  .supportSec__comDifferTxt{font-size: 18px; height: auto;}
+  /* ======================================================= */
+
+  /* ----- 국민내일배움카드 NCS ----- */
+  /* 제도안내 */
+  .NCS__introImg{width: 67px; height: 68px;}
+  .NCS__introImg img{transform: scale(1);}
+  .NCS__introTit{font-size: 20px; line-height: 28px;}
+  .NCS__introTxt{font-size: 17px; line-height: 25px;}
+  /* --------- */
+
+  /* 지원 대상 */
+  .NCS__supTargetCont{gap: 20px;}
+  .NCS__supTargetItem:nth-child(n+5){padding: 33px 35px 35px 35px;}
+  .NCS__supTargetMnTit{font-size: 20px; margin-bottom: 25px;}
+  .NCS__supTargetTxt{font-size: 17px; line-height: 25px;}
+  .NCS__supTargetSbTit{font-size: 20px;}
+  .NCS__supTargetBigImg{width: 95px; height: 95px;}
+  .NCS__supTargetBigImg img{transform: scale(0.9);}
+  .NCS__supTargetLst li{font-size: 17px; line-height: 25px;}
+  /* --------- */
+  
+  /* 지원 내용 및 유의사항 */
+  .NCS__supNotiImg{width: 95px; height: 95px;}
+  .NCS__supNotiImg img{transform: scale(0.9);}
+  .NCS__supNotiItem--flex{column-gap: 30px;}
+  .NCS__supNotiItem--dbl:nth-child(1){padding: 35px 50px 30px 40px;}
+  .NCS__supNotiItem--dbl:nth-child(2){padding: 35px 50px 35px 40px;}
+  .NCS__supNotiItem--sgl{padding: 35px 31px;}
+  .NCS__supNotiTit{font-size: 22px;}
+  .NCS__supNotiChkTxt{font-size: 18px; height: 39px;}
+  .NCS__supNotiTxt{font-size: 17px; line-height: 25px;}
+  .NCS__supNotiRate figure{width: 44px;}
+  .NCS__supNotiRateTxt{font-size: 17px;}
+  .NCS__supNotiTbl thead th{font-size: 17px;}
+  .NCS__supNotiTbl tbody td{font-size: 17px; line-height: 25px;}
+  .NCS__supNotiTbl figure img{transform: scale(0.95);}
+  .NCS__supNotiTbl figure{width: 47px; height: 47px;}
+  /* --------- */
+  
+  /* 카드 발급 및 신청 절차 */
+  .NCS__issueProcPc::after{width: 72px; height: 140px;}
+  .NCS__issueProcPc::before{width: calc(100% - 72px); height: 8px; top: 52px;}
+  .NCS__issueProcStepGrp{width: calc(100% - 72px); column-gap: 15px; padding-right: 40px;}
+  .NCS__issueProcNum{margin-bottom: 25.99px;}
+  .NCS__issueProcTit{font-size: 20px; line-height: 30px; margin-bottom: 27.99px;}
+  .NCS__issueProcTxt{font-size: 17px; line-height: 25px;}
+  /* --------- */
+
+  /* 훈련장려금 지원 내용 */
+  .NCS__alwncTbl thead th,
+  .NCS__alwncTbl tbody th{padding: 7px 2.9%;}
+  .NCS__alwncTbl thead th{font-size: 17px;}
+  .NCS__alwncTbl tbody th,
+  .NCS__alwncTbl tbody td{font-size: 17px;}
+  .NCS__alwncTbl tbody figure img{transform: scale(0.95);}
+
+  .NCS__alwncInfo{padding: 30px 40px;}
+  .NCS__alwncInfoImg{width: 150px;}
+  .NCS__alwncInfoTxt{font-size: 20px;}
+  .NCS__alwncInfoLst li p{font-size: 17px;}
+  .NCS__alwncInfoLst li p span{display: block;}
+  /* --------- */
+
+  /* 특별훈련수당 지원 내용 */
+  .NCS__specialItem{height: 201px;}
+  .NCS__specialBgTxt{font-size: 24px; line-height: 38px;}
+  .NCS__specialSmlTxt--strong{font-size: 50px; line-height: 60px;}
+  /* ------------------------------------ */
+
+  /* ----- 국민취업지원제도 제도안내 EES ----- */
+  /* 제도안내_지원내용 */
+  .EES__eligTbl tbody th[rowspan="6"],
+  .EES__eligTbl:nth-of-type(2) tbody tr:last-child th{font-size: 20px;}
+
+  .EES__eligTbl tbody th,
+  .EES__eligTbl tbody td{font-size: 18px; line-height: 26px;}
+  .EES__eligTbl--flex{column-gap: 20px;}
+  .EES__eligTbl--width{width: 63px;}
+  /* --------- */
+
+  /* 제도안내_중위소득 */
+  .EES__medIncUnit{font-size: 17px;}
+  .EES__medIncTbl thead th,
+  .EES__medIncTbl tbody th,
+  .EES__medIncTbl tbody td{font-size: 18px; line-height: 21px;}
+  /* --------- */
+
+  /* 제도안내_특정계층 */
+  .EES__specGrpLst{grid-template-columns: auto auto auto auto; column-gap: 1.8%;}
+  .EES__specGrpLst li{font-size: 17px;}
+  .EES__specGrpLst li:nth-child(-n+9){padding-left:22px; text-indent: -22px;}
+  .EES__specGrpLst li:nth-child(n+10){padding-left:32px; text-indent: -32px;}
+
+  /* --------- */
+
+  /* 제도안내_제외 대상 */
+  .EES__eligRulesItemGrp{column-gap: 20px;}
+  .EES__eligRulesItem--sgl{margin-bottom: 20px;}
+  .EES__eligRulesLst{row-gap: 20px;}
+  .EES__eligRulesLst li{font-size: 17px; line-height: 25px;}
+  /* --------- */
+
+  /* 신청 절차 */
+  .EES__applyStepLst{column-gap: 20px;}
+  .EES__applyStepItem{height: 226px; row-gap: 30px; padding: 30px 20px 40px 20px;}
+  .EES__applyStepN{font-size: 18px; line-height: 21px;}
+  .EES__applyStepTit{font-size: 23px; line-height: 27px;}
+  .EES__applyStepTxt{font-size: 16px; line-height: 24px;}
+  /* ------------------------------------ */
+
+  /* ----- K-디지털 트레이닝 KDT ----- */
+  .KDT .supportSec__comStrip::before {left:50%;}
+  /* ------------------------------------ */
+
+  /* ----- K-디지털 트레이닝 심화 KDTA ----- */
+  .KDTA .supportSec__comStrip::before {left:50%;}
+  /* ------------------------------------ */
+}
+
+@media (min-width: 1300px) {
+  html:has(.supportSec), body:has(.supportSec){overflow: visible;}
+
+  /* 상단 탭 메뉴 */
+  .sprtTabWrap{top: calc(var(--hdrH_pc) - 1px);}
+  /* ------------------------------------ */
+}
+
+@media (min-width: 1400px) {
+  /* 공통_어떤 점이 다른가요 */
+  .supportSec__comDifferTit{font-size: 28px; line-height: 38px;}
+  .supportSec__comDifferTxt span{display: block;}
+  /* ------------------------------------ */
+
+  /* ----- 국민내일배움카드 NCS ----- */
+  /* 제도안내 */
+  .NCS__introCont .supportSec__comWrap{column-gap: unset;}
+  /* --------- */
+
+  /* 지원 대상 */
+  .NCS__supTargetItem:nth-child(-n+4) {padding: 49px 20px 31px 20px;}
+  .NCS__supTargetBigImg{width: 103px; height: 103px;}
+  .NCS__supTargetBigImg img{transform: scale(1);}
+  /* --------- */
+  
+  /* 지원 내용 및 유의사항 */
+  .NCS__supNotiImg{width: 103px; height: 103px;}
+  .NCS__supNotiImg img{transform: scale(1);}
+  .NCS__supNotiItem--flex{column-gap: 40px;}
+  .NCS__supNotiTxt span{display: inline-block;}
+  .NCS__supNotiTbl tbody td p span{display: block;}
+  .NCS__supNotiTbl figure img{transform: scale(1);}
+  /* --------- */
+  
+  /* 훈련장려금 지원 내용 */
+  .NCS__alwncTbl--flex{column-gap: 25px;}
+  .NCS__alwncTbl tbody figure img{transform: scale(1);}
+  /* ------------------------------------ */
+
+  /* ----- 국민취업지원제도 EES ----- */
+  /* 제도안내_지원내용 */
+  .EES__eligTbl col:nth-child(1){width: 20.6%;}
+  .EES__eligTbl col:nth-child(2),
+  .EES__eligTbl col:nth-child(3),
+  .EES__eligTbl col:nth-child(4){width: 26.5%;}
+  .EES__eligTbl tbody th[rowspan="6"],
+  .EES__eligTbl:nth-of-type(2) tbody tr:last-child th{font-size: 22px;}
+  /* --------- */
+  
+  /* 제도안내_특정계층 */
+  .EES__specGrpLst{column-gap: 3.2%; row-gap: 22px;}
+  .EES__specGrpLst li{font-size: 18px;}
+  /* --------- */
+
+  /* 제도안내_제외 대상 */
+  .EES__eligRulesItem--sgl .EES__eligRulesLst{column-gap: 60px;}
+  .EES__eligRulesLst span{display: block;}
+  /* ------------------------------------ */
+}

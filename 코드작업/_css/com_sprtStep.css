@@ -1,0 +1,76 @@
+/* 
+---------------------------------------------------------------------
+
+★ 파일 안내 ★
+
+취업지원 절차 영역에 사용되는 공통 css입니다.
+(예: https://renew.greenart.co.kr/jobcenter/jobSupport)
+
+---------------------------------------------------------------------
+*/
+.comSprtStep__lst{
+  display: grid; grid-template-columns: repeat(2, 1fr); row-gap: 20px;
+}
+
+.comSprtStep__item{
+  border-radius: 9px; overflow: hidden; background-color: var(--clr_smGray);
+  background-repeat: no-repeat; background-size: cover; background-position: bottom left;
+}
+.comSprtStep__item:nth-child(1n){
+  background-image: url(../_img/sub/jobcenter/jobSupport/support_step1.png);
+}
+.comSprtStep__item:nth-child(2n){
+  background-image: url(../_img/sub/jobcenter/jobSupport/support_step2.png);
+}
+.comSprtStep__item:nth-child(3n){
+  background-image: url(../_img/sub/jobcenter/jobSupport/support_step3.png);
+}
+.comSprtStep__item:nth-child(4n){
+  background-image: url(../_img/sub/jobcenter/jobSupport/support_step4.png);
+}
+.comSprtStep__item *{color: var(--clr_black_mid);}
+.comSprtStep__itemN{font-weight: 700; color: var(--clr_blue_mn); margin-bottom: 10px;}
+.comSprtStep__itemTit{font-weight: 700;}
+.comSprtStep__itemLst{display: flex; flex-direction: column; row-gap: 10px;}
+.comSprtStep__itemLst li{font-weight: 500; padding-left: 12px; position: relative;}
+.comSprtStep__itemLst li::after{content: '•';  position: absolute; top: 0; left: 0;}
+
+@media (max-width: 767px) {
+  .comSprtStep__lst{grid-template-columns: repeat(1, 1fr);}
+  .comSprtStep__item{padding: clamp(0px, 5%, 30px) }
+  .comSprtStep__itemN{font-size: 13px; margin-bottom: 8px;}
+  .comSprtStep__itemTit{font-size: 16px; margin-bottom: 12px;}
+  .comSprtStep__itemLst{row-gap: 7px;}
+  .comSprtStep__itemLst li{font-size: 13px;}
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .comSprtStep__lst{column-gap: 15px;}
+  .comSprtStep__item{padding: 30px 20px;}
+  .comSprtStep__itemN{font-size: 15px;}
+  .comSprtStep__itemTit{font-size: 18px; margin-bottom: 15px;}
+  .comSprtStep__itemLst{row-gap: 8px;}
+  .comSprtStep__itemLst li{font-size: 14px;}
+}
+
+@media (min-width: 1024px) {
+  .comSprtStep__lst{column-gap: 20px; row-gap: 30px;}
+  .comSprtStep__item{padding: 40px 30px;}
+  .comSprtStep__itemN{font-size: 17px;}
+  .comSprtStep__itemTit{font-size: 20px; margin-bottom: 20px;}
+  .comSprtStep__itemLst{row-gap: 10px;}
+  .comSprtStep__itemLst li{font-size: 16px;}
+}
+
+@media (min-width: 1280px) {
+  .comSprtStep__lst{column-gap: 30px; row-gap: 40px;}
+  .comSprtStep__item{padding: 50px 35px;}
+  .comSprtStep__itemTit{font-size: 22px;}
+}
+
+@media (min-width: 1400px) {
+  .comSprtStep__lst{column-gap: 30px; row-gap: 50px;}
+  .comSprtStep__item{padding: 57px 40px;}
+  .comSprtStep__itemTit{font-size: 25px;}
+
+}

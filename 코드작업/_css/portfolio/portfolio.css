@@ -1,0 +1,75 @@
+/* 
+---------------------------------------------------------------------
+
+★ 파일 안내 ★
+
+[ grid 스타일 동일한 페이지 ]
+
+- 현장면접·작품발표(workPres.css),
+- 포트폴리오(portfolio.css)
+- 언론보도&뉴스(grnNews.css)
+
+  (조금씩 차이가 있을 수는 있습니다.)
+
+---------------------------------------------------------------------
+*/
+
+.portfSec__lst{display: grid; grid-template-columns: repeat(1, 1fr); row-gap: 50px;}
+.portfSec__item{max-width: 350px; margin: 0 auto; display: block;}
+.portfSec__thumb{border-radius: 9px; margin-bottom: 15px;}
+.ratioBox.portfSec__thumb{
+  max-width: 413px; max-height: 240px;
+  --ratio: 1.72 / 1; display: flex;
+}
+.portfSec__tit{
+  font-weight: 700; color: var(--clr_black_mid);
+  margin-bottom: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;/*  라인수 */
+  -webkit-box-orient: vertical;
+  word-wrap:break-word;
+}
+.portfSec__txt{
+  font-weight: 500; color: var(--clr_black_exMid);
+  display: flex; align-items: center; column-gap: 21px;
+}
+.portfSec__txt span{position: relative;}
+.portfSec__txt span:last-child:after{content: none;}
+.portfSec__txt span::after{
+  content: ''; width: 1px; height: 16px;
+  background-color: #d9d9d9;
+  position: absolute; top: 50%; right: -11px;
+  transform: translateY(-50%);
+}
+
+
+@media (min-width: 580px) {
+  .portfSec__lst{grid-template-columns: repeat(2, 1fr); column-gap: 15px;}
+  .portfSec__item{max-width: unset;}
+}
+
+@media (max-width: 767px) {
+  .portfSec__lst{column-gap: 3%;}
+  .portfSec__tit{font-size: 15px; line-height: 22px; height: 44px;}
+  .portfSec__txt{font-size: 13px;}
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .portfSec__lst{grid-template-columns: repeat(2, 1fr); column-gap: 3%;}
+  .portfSec__tit{font-size: 16px; line-height: 23px; height: 46px;}
+  .portfSec__txt{font-size: 14px;}
+}
+
+@media (min-width: 900px) {.portfSec__lst{grid-template-columns: repeat(3, 1fr); column-gap: 15px;}}
+
+@media all and (min-width: 1024px){
+  .portfSec__tit{font-size: 18px; line-height: 24px; height:48px; margin-bottom: 12px;}
+  .portfSec__txt{font-size: 15px;}
+}
+
+@media all and (min-width: 1280px){
+  .portfSec__tit{font-size: 20px; line-height: 28px; height: 56px;}
+  .portfSec__txt{font-size: 16px; line-height: 19px;}
+}

@@ -1,0 +1,405 @@
+
+/* 
+---------------------------------------------------------------------
+
+★ 파일 안내 ★
+
+select box의 '컴포넌트 스타일'을 설정하는 곳 입니다.
+나머지 컴포넌트 스타일은 'component.css'에 설정합니다.
+
+---------------------------------------------------------------------
+*/
+
+/* ===== 공통 (type1, type2) ===== */
+.selBox input[type="text"], .selBox input[type="search"]{border: none;}
+
+.selBox .liSel{width:100%; height:100%; position: relative;}
+.selBox .liSel *{box-sizing: border-box; }
+
+.selBox .liSel__btn--flex{width: 100%;}
+.selBox .liSel__btn p{
+  text-align: left; width: 100%; padding-top: 1px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  word-wrap: break-word;
+}
+.selBox .liSel__btn p span{font-weight: 400; color: var(--clr_black_ex); margin-left: 12px;}
+.selBox .liSel__btn--arrow{
+  transform:rotate(180deg);
+  display: flex; align-items: center; justify-content: center;
+  margin-top: 3px;
+}
+.selBox.active .liSel__btn--arrow{transform:rotate(0deg);}
+.selBox .liSel__btn--arrow img{width: 100%; height: 100%; object-fit: cover;}
+.selBox .liSel__opt {
+  position: absolute; left: 0; z-index: 100;
+  max-height: 0px; width: 100%;
+  list-style-type: none; 
+  overflow: hidden;
+}
+.selBox.active .liSel__optWrap{overflow-y: auto; overflow-x: hidden;}
+.selBox.active .liSel__opt {
+  max-height: fit-content;
+  border: var(--mix_brdr_btrDkr);
+  box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.08);
+}
+.selBox .liSel__optLi {
+  display: flex; align-items: center;
+  cursor: pointer; 
+  /* white-space: nowrap; */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+.selBox .liSel__optLi:first-child{padding-top: 0 !important;}
+.selBox .liSel__optLi:last-child{padding-bottom: 0 !important;}
+
+.selBox .liSel__optLi.selected,
+.selBox.active .liSel__optLi:hover{color: var(--clr_blue_mn) !important;}
+
+@-moz-document url-prefix() {
+  /* firefox 브라우져 css 별도 적용 */
+  .selBox.active .liSel__optWrap{
+    scrollbar-color: rgba(0, 0, 0, 0.5) transparent; /* 스크롤바 색상 (thumb, track) */
+    scrollbar-width: thin; /* 스크롤바 너비 (auto, thin, none) */
+  }
+}
+.selBox.active .liSel__optWrap::-webkit-scrollbar{width: 2px;}
+.selBox.active .liSel__optWrap::-webkit-scrollbar-track {
+  background: var(--mix_clr_dkr);
+}
+.selBox.active .liSel__optWrap::-webkit-scrollbar-thumb {
+  background-color: var(--clr_black_ex);
+}
+/* ------------------------------------------------ */
+
+/* ===== 기본형 + 혼합형 공통 (type1) ===== */
+.selBox-tp1 .liSel,
+.selBox-tp1-cplx .liSel{width: fit-content;}
+.selBox-tp1 .liSel__btn,
+.selBox-tp1-cplx .liSel__btn{
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  height: 32px; outline: none; 
+}
+.selBox-tp1 .liSel__btn--arrow,
+.selBox-tp1-cplx .liSel__btn--arrow{width: 13px;}
+.selBox-tp1 .liSel__btn p,
+.selBox-tp1-cplx .liSel__btn p{font-weight: 500; width: calc(100% - 19px);}
+.selBox-tp1.active .liSel__opt,
+.selBox-tp1-cplx.active .liSel__opt {
+  width: fit-content; min-width: 100%; top: 34px; padding: unset;
+  border-radius: 6px; border: var(--mix_brdr_btrDkr);
+  background: #fff; color: var(--clr_black_mid);
+}
+.selBox-tp1.active .liSel__opt,
+.selBox-tp1-cplx.active .liSel__opt{padding: 9px 0px;}
+.selBox-tp1.active .liSel__optWrap,
+.selBox-tp1-cplx.active .liSel__optWrap{max-height: 289px;}
+.selBox-tp1.active .liSel__optLi,
+.selBox-tp1-cplx.active .liSel__optLi{padding: 9px 12px; font-weight: 500;}
+.selBox-tp1.active .liSel__optLi:first-child,
+.selBox-tp1-cplx.active .liSel__optLi:first-child{padding-top: 0;}
+.selBox-tp1.active .liSel__optLi:last-child,
+.selBox-tp1-cplx.active .liSel__optLi:last-child{padding-bottom: 0;}
+.selBox-tp1.active:has(.liSel__optWrap--scroll) .liSel__opt,
+.selBox-tp1-cplx.active:has(.liSel__optWrap--scroll) .liSel__opt{padding-right: 6px;}
+/* ------------------------------------------------ */
+
+/* ===== 기본형 (type1) ===== */
+.selBox-tp1 .liSel__btn{
+  padding: 8px 12px; background-color: #fff;
+  border-radius: 20px; border: var(--mix_brdr_btrDkr); 
+  min-width: 126px;
+}
+.selBox-tp1 .liSel__btn p{color: var(--clr_black_mid);}
+/* ------------------------------------------------ */
+
+/* ===== 혼합형 (type1) ===== */
+.selBox-tp1-cplx{position: relative;}
+.selBox-tp1-cplx::after{
+  content: ''; width: 1px; height: 18px; background-color: var(--clr_black_exMid);
+  position: absolute; top: 50%; right: -1px;
+  transform: translateY(-50%);
+}
+.selBox-tp1-cplx .liSel__btn{padding-left: 15px; padding-right: 12px;}
+.selBox-tp1-cplx .liSel__btn p{color: var(--clr_black_exMid);}
+.selBox-tp1-cplx .liSel__btn--arrow img{
+  filter: brightness(0) saturate(100%) invert(49%) sepia(2%) saturate(17%) hue-rotate(316deg) brightness(94%) contrast(87%);
+}
+/* ------------------------------------------------ */
+
+/* ===== 기본형 + 혼합형 공통 (type2) ===== */
+.selBox-tp2 .liSel__btn,
+.selBox-tp2-cplx .liSel__btn{
+  color: var(--clr_black_mid); 
+  background: var(--clr_smWhite); border: var(--mix_brdr_btrDkr); border-radius: 9px;
+  display: flex; align-items: center; justify-content: space-between; gap: 15px;
+  outline: none;  padding: 0 18px; width: 100%; 
+}
+.selBox-tp2 .liSel__opt,
+.selBox-tp2-cplx .liSel__opt {
+  background:#fff; border-radius: 9px; color: var(--clr_black_mid);
+  min-width: 100%; width: fit-content;
+}
+.selBox-tp2.active .liSel__optLi,
+.selBox-tp2-cplx.active .liSel__optLi{font-weight: 400; color: var(--clr_black_mid);}
+.selBox-tp2.active .liSel__optWrap{max-height: 308px;}
+.selBox-tp2-cplx.active .liSel__optWrap{max-height: 308px;}
+.selBox-tp2.active .liSel__optLi:first-child{padding-top: 0;}
+.selBox-tp2-cplx.active .liSel__optLi:first-child{padding-top: 0;}
+.selBox-tp2.active .liSel__optLi:last-child{padding-bottom: 0;}
+.selBox-tp2-cplx.active .liSel__optLi:last-child{padding-bottom: 0;}
+.selBox-tp2.active .liSel__optLi:only-child{padding: 0;}
+.selBox-tp2-cplx.active .liSel__optLi:only-child{padding: 0;}
+/* ------------------------------------------------ */
+
+/* ===== 기본 (type2) ===== */
+.selBox-tp2{width: 100%; max-width: 300px; height: fit-content;}
+.selBox-tp2 .liSel__btn p{font-weight: 500; color: var(--clr_black_mid)}
+
+.selBox-tp2.active .liSel__opt:has(.liSel__optLi:only-child){padding: 12px 18px;}
+.selBox-tp2.active:has(.liSel__optWrap--scroll) .liSel__opt{padding: 15px 8px 15px 0px;}
+.selBox-tp2.active:has(.liSel__optWrap--scroll) .liSel__optLi{padding-right: 18px;}
+/* ------------------------------------------------ */
+
+/* ===== 혼합형 (type2) ===== */
+.selBox-tp2-cplx .liSel__btn{border: unset !important; background-color: unset !important;}
+.selBox-tp2-cplx .liSel__opt{top: 38px;}
+.selBox-tp2-cplx.active .liSel__opt{padding: 14px 0;}
+.selBox-tp2-cplx.active .liSel__opt:has(.liSel__optLi:only-child){padding: 12px 14px;}
+.selBox-tp2-cplx.active:has(.liSel__optWrap--scroll) .liSel__optLi{padding-right: 14px;}
+/* ------------------------------------------------ */
+
+/* ===== 별도 페이지 ===== */
+/* -- 설문조사_유입 경로,지역선택, 수강생 만족도, 수요 설문조사 -- */
+.selBox--addr,.selBox--surv{width: fit-content; max-width: unset; min-width: 200px;}
+.selBox--addr .liSel__opt,
+.selBox--surv .liSel__opt{min-width: fit-content; width: 100%;}
+.comSurvTable_v1 .selBox--addr .liSel__btn,
+.comSurvTable_v1 .selBox--surv .liSel__btn{background-color: #fff;}
+/* ------------------------------------------------ */
+
+/* -- 수강생 후기 -- */
+.selBox--stuRvwWrap {display: flex; flex-direction: column; row-gap: 10px; width: 100%;}
+.selBox--stuRvwWrap .liSel__optLi {
+  white-space: wrap; overflow: unset; text-overflow: unset;
+  line-height: 1.5 !important; padding: 6px 0;
+}
+.selBox--stuRvw{width: 250px;}
+.selBox--stuRvwWrap > .selBox--stuRvw{width:100%; max-width: unset; flex: 1;}
+/* ------------------------------------------------ */
+
+/* -- 빠른문의 -- */
+/* .selBox.selBox--vQC .liSel__opt{position: unset; border-radius: 15px; border:unset !important; box-shadow: unset !important; padding: unset !important;} */
+/* ------------------------------------------------ */
+
+/* -- 푸터_패밀리사이트 -- */
+.selBox--fam .liSel__btn{
+  border-radius: 50px; border: 1px solid var(--mix_clr_dkr);
+  background-color: var(--clr_smGray); 
+  gap: 7px; width: fit-content; height: 30px !important;
+  padding: 0 15px !important;
+  display: flex; align-items: center;
+}
+.selBox--fam .liSel__btn p{font-weight: 500; color: var(--clr_black_mid); white-space: nowrap;}
+.selBox--fam .liSel__btn--arrow{width: 11px !important; height: 5px !important; margin-top: unset !important;}
+.selBox--fam .liSel__btn--arrow img{height: auto !important;}
+.selBox--fam .liSel__opt{width: fit-content; border-radius: 6px; bottom: 32px !important;}
+.selBox--fam.active .liSel__opt {box-shadow: 0px -3px 6px rgba(0, 0, 0, 7.8%); padding: 14px !important; background-color: #fff;}
+.selBox--fam .liSel__optLi{font-weight: 500; color: var(--clr_black_mid);; border-bottom: 1px solid var(--mix_clr_btr); padding: 11.5px 0; padding-right: unset;}
+.selBox--fam .liSel__optLi:last-child{border-bottom: unset;}
+
+
+
+/* ---------- 스마트폰용 스타일 ---------- */
+@media (max-width: 767px) {
+  .selBox{max-width: unset;}
+
+  /* ===== 기본형 + 혼합형 공통 (type1) ===== */
+  .selBox-tp1 .liSel__btn,
+  .selBox-tp1-cplx .liSel__btn{height: 30px;}
+  .selBox-tp1 .liSel__btn p,
+  .selBox-tp1-cplx .liSel__btn p{width: calc(100% - 17px); font-size: 12px; line-height: 14px;}
+  .selBox-tp1.active .liSel__opt,
+  .selBox-tp1-cplx.active .liSel__opt{top: 32px;}
+  .selBox-tp1.active .liSel__optLi,
+  .selBox-tp1-cplx.active .liSel__optLi{font-size: 12px; line-height: 14px;}
+  .selBox-tp1 .liSel__btn--arrow,
+  .selBox-tp1-cplx .liSel__btn--arrow{width: 11px;}
+  /* ------------------------------------------------ */
+  
+  /* ===== 기본형 (type1) ===== */
+  .selBox-tp1 .liSel__btn{min-width: 100px;}
+  /* ------------------------------------------------ */
+  
+
+  /* ===== 혼합형 (type1) ===== */
+  .selBox-tp1-cplx .liSel__btn{padding-left: 13px;}
+  /* ------------------------------------------------ */
+
+  /* ===== 기본형 + 혼합형 공통 (type2) ===== */
+  .selBox-tp2 .liSel__btn,
+  .selBox-tp2-cplx .liSel__btn{height: 36px; padding: 0 12px;}
+  .selBox-tp2 .liSel__btn p,
+  .selBox-tp2-cplx .liSel__btn p{width: calc(100% - 27px); font-size: 13px;}
+  .selBox-tp2 .liSel__btn--arrow,
+  .selBox-tp2-cplx .liSel__btn--arrow{width: 12px;}
+  .selBox-tp2.active .liSel__optLi,
+  .selBox-tp2-cplx.active .liSel__optLi{font-size: 13px; padding: 9px 12px;}
+  /* ------------------------------------------------ */
+  
+  /* ===== 기본형 (type2) ===== */
+  .selBox-tp2 .liSel__opt{top: 38px;}
+  .selBox-tp2.active .liSel__opt{padding: 14px 0;}
+  .selBox-tp2.active .liSel__opt:has(.liSel__optLi:only-child){padding: 10px 12px;}
+  .selBox-tp2.active:has(.liSel__optWrap--scroll) .liSel__opt{padding: 14px 6px 14px 0;}
+  /* ------------------------------------------------ */
+
+  /* ===== 혼합형 (type2) ===== */
+  .selBox-tp2-cplx.active .liSel__opt{padding: 12px 0;}
+  .selBox-tp2-cplx.active .liSel__opt:has(.liSel__optLi:only-child){padding: 9px 12px;}
+  .selBox-tp2-cplx.active:has(.liSel__optWrap--scroll) .liSel__opt{padding: 12px 6px 12px 0;}
+  /* ------------------------------------------------ */
+
+  /* ===== 별도 페이지 ===== */
+  /* -- 설문조사_유입 경로,지역선택, 수강생 만족도, 수요 설문조사  -- */
+  .addrBoxGrp{flex-direction: column; width:100%;}
+	.addrBoxGrp .selBox--addr{width:100%;}
+
+  .comSurvTable_v1 .selBox--addr,
+  .comSurvTable_v1 .selBox--surv{width: 100%; min-width: unset;}
+  .comSurvTable_v1 .fxStCt:has(.selBox--addr) {flex-direction: column; align-items: flex-start;}
+  /* ------------------------------------------------ */
+
+  /* -- 수강생 후기 -- */
+  .selBox--stuRvw{width: 100%;}
+  /* ------------------------------------------------ */
+    
+  /* -- 빠른 문의 -- */
+  /* .selBox.selBox--vQC .liSel__opt{border-radius: 10px;} */
+  /* ------------------------------------------------ */
+  
+  /* -- 푸터_패밀리사이트 -- */
+  .selBox--fam .liSel__btn{gap: 6px;}
+  .selBox--fam .liSel__btn p{font-size: 12px; width: calc(100% - 17px);}
+  .selBox--fam .liSel__opt{border-radius: 9px !important;}
+  .selBox--fam.active .liSel__opt{padding: 12px !important;}
+  .selBox--fam .liSel__optLi{font-size: 12px; line-height: 14px;}
+  /* ------------------------------------------------ */
+}
+
+/* ----------- 태블릿용 스타일 ----------- */
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* ===== 기본형 + 혼합형 공통 (type1) ===== */
+  .selBox-tp1 .liSel__btn p,
+  .selBox-tp1.active .liSel__optLi,
+  .selBox-tp1-cplx .liSel__btn p,
+  .selBox-tp1-cplx.active .liSel__optLi{font-size: 13px; line-height: 15px;}
+  /* ------------------------------------------------ */
+
+  /* ===== 기본형 + 혼합형 공통 (type2) ===== */
+  .selBox-tp2 .liSel__btn p,
+  .selBox-tp2-cplx .liSel__btn p{width: calc(100% - 28px); font-size: 14px;}
+  .selBox-tp2 .liSel__btn--arrow,
+  .selBox-tp2-cplx .liSel__btn--arrow{width: 13px;}
+  .selBox-tp2.active .liSel__optLi,
+  .selBox-tp2-cplx.active .liSel__optLi{font-size: 14px;}
+  /* ------------------------------------------------ */
+
+  /* ===== 기본형 (type2) ===== */
+  .selBox-tp2 .liSel__btn{height: 38px; padding: 0 15px;}
+  .selBox-tp2 .liSel__opt{top: 40px;}
+  .selBox-tp2.active .liSel__opt{padding:15px 0;}
+  .selBox-tp2.active .liSel__optLi{padding: 9px 15px;}
+  .selBox-tp2.active .liSel__opt:has(.liSel__optLi:only-child){padding: 10px 15px;}
+  /* ------------------------------------------------ */
+  
+  /* ===== 혼합형 (type2) ===== */
+  .selBox-tp2-cplx .liSel__btn{height: 36px; padding: 0 13px;}
+  .selBox-tp2-cplx.active .liSel__opt{padding: 13px 0;}
+  .selBox-tp2-cplx.active .liSel__optLi{padding: 9px 13px;}
+  .selBox-tp2-cplx.active .liSel__opt:has(.liSel__optLi:only-child){padding: 10px 14px;}
+  .selBox-tp2-cplx.active:has(.liSel__optWrap--scroll) .liSel__opt{padding: 13px 8px 13px 0;}
+  /* ------------------------------------------------ */
+
+  /* ===== 별도 페이지 ===== */
+  /* -- 설문조사_유입 경로,지역선택, 수강생 만족도, 수요 설문조사-- */
+  .comSurvTable_v1 .selBox--addr, .comSurvTable_v1 .selBox--surv{min-width: 147.5px;}
+  /* ------------------------------------------------ */
+
+  /* -- 푸터_패밀리사이트 -- */
+  .selBox--fam .liSel__btn p{font-size: 13px; width: calc(100% - 18px);}
+  .selBox--fam .liSel__optLi{font-size: 13px; line-height: 15px;}
+  /* ------------------------------------------------ */
+}
+
+
+/* ---------- 데스크탑용 스타일 ---------- */
+@media (min-width: 1024px) {
+  /* ===== 기본형 + 혼합형 공통 (type1) ===== */
+  .selBox-tp1 .liSel__btn p,
+  .selBox-tp1.active .liSel__optLi,
+  .selBox-tp1-cplx .liSel__btn p,
+  .selBox-tp1-cplx.active .liSel__optLi{font-size: 14px; line-height: 17px;}
+  /* ------------------------------------------------ */
+
+  /* ===== 기본형 + 혼합형 공통 (type2) ===== */
+  .selBox-tp2 .liSel__btn,
+  .selBox-tp2-cplx .liSel__btn{height: 40px; gap: 18px;}
+  .selBox-tp2 .liSel__btn--arrow,
+  .selBox-tp2-cplx .liSel__btn--arrow{width: 15px;}
+  .selBox-tp2 .liSel__btn--big p,
+  .selBox-tp2-cplx .liSel__btn--big p{font-weight: 700; color: var(--clr_black_mid);}
+  .selBox-tp2 .liSel__opt,
+  .selBox-tp2-cplx .liSel__opt{top: 42px;}
+  .selBox-tp2.active .liSel__opt,
+  .selBox-tp2-cplx.active .liSel__opt{padding: 16px 0;}
+  /* ------------------------------------------------ */
+
+  /* ===== 기본형 (type2) ===== */
+  .selBox-tp2 .liSel__btn p{width: calc(100% - 33px); font-size: 16px;}
+  .selBox-tp2 .liSel__btn--big p{font-size: 16px; line-height: 19px;}
+  .selBox-tp2.active .liSel__optLi{font-size: 16px; padding: 9px 18px;}
+  .selBox-tp2.active .liSel__opt:has(.liSel__optLi:only-child){padding: 12px 18px;}
+  /* ------------------------------------------------ */
+  
+  /* ===== 혼합형 (type2) ===== */
+  .selBox-tp2-cplx .liSel__btn{padding: 0 14px;}
+  .selBox-tp2-cplx .liSel__btn p{width: calc(100% - 30px); font-size: 15px;}
+  .selBox-tp2-cplx .liSel__btn--big p{font-size: 15px;}
+  .selBox-tp2-cplx.active .liSel__optLi{font-size: 15px; padding: 9px 14px;}
+  .selBox-tp2-cplx.active .liSel__opt:has(.liSel__optLi:only-child){padding: 12px 14px;}
+  .selBox-tp2-cplx.active:has(.liSel__optWrap--scroll) .liSel__opt{padding: 14px 8px 14px 0;}
+  /* ------------------------------------------------ */
+
+  /* ===== 별도 페이지 ===== */
+  /* -- 설문조사_유입 경로,지역선택, 수강생 만족도, 수요 설문조사-- */
+  .comSurvTable_v1 .selBox--addr .liSel__btn p,
+  .comSurvTable_v1 .selBox--surv .liSel__btn p{font-size: 15px;}
+  .comSurvTable_v1 .selBox--addr, .comSurvTable_v1 .selBox--surv{min-width: 147.5px;}
+  /* ------------------------------------------------ */
+
+  /* -- 수강생 후기 -- */
+  .selBox--stuRvwWrap .dpFlex {flex-direction: row;}
+  /* ------------------------------------------------ */
+
+  /* -- 푸터_패밀리사이트 -- */
+  .selBox--fam .liSel__btn{min-width: 128px;}
+  .selBox--fam .liSel__btn p{font-size: 14px; width: calc(100% - 20px);}
+  /* .selBox--fam .liSel__btn--big p{font-size: 16px; font-weight: 700; line-height: 19px; color: var(--clr_black_mn);} */
+  /* .selBox--fam .liSel__opt{top: 32px; } */
+  .selBox--fam .liSel__optLi{font-size: 14px; line-height: 17px;}
+  .selBox--fam .liSel__btn--arrow{width: 13px !important; height: 6px !important;}
+  .selBox--fam.active .liSel__opt{padding:14px !important;}
+}
+
+@media (min-width: 1200px) {
+  /* -- 설문조사_유입 경로,지역선택, 수강생 만족도, 수요 설문조사-- */
+  .comSurvTable_v1 .fxStCt .selBox--addr,
+  .comSurvTable_v1 .fxStCt .selBox--surv{max-width: 138.47px;}
+}
+
+

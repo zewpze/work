@@ -1,0 +1,344 @@
+/* 
+---------------------------------------------------------------------
+
+★ 파일 안내 ★
+
+[ 코드 설정 비슷한 페이지 ]
+
+- 기업/단체 교육(corpTrain.css),
+- 대학 맞춤교육(uniCustomEdu.css)
+- 프랜차이즈 안내(frcRecruit.css)
+
+(조금씩 차이가 있을 수는 있습니다.)
+
+---------------------------------------------------------------------
+*/
+
+/* 
+font-size 사이즈 설정
+13px - 14px - 16px
+14px - 16px - 18px
+16px - 18px - 20px - 22~23px
+*/
+
+/* ----- 공통 ----- */
+.corpTrainSec *{word-break: keep-all;}
+.corpTrainSec .comTabCont > section{padding: 80px 0;}
+.corpTrainSec .comTabCont > section:first-child,
+.corpTrainSec .comTabCont#ctTab4{padding-top: 60px;}
+/* .corpTrainSec .comTab03Wrap{margin-top: 30px;} */
+.ctGoToBtn{margin: 0 auto;  min-width: 100px;}
+
+/* 회색 BG */
+.ctTab1Sec02,
+.ctTab2Sec02,
+.ctTab3Sec02{background-color: var(--clr_smGray);}
+
+
+/* 절차안내 */
+.ctTabCom__lst{display: grid;}
+.ctTabCom__item{
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center; background-color: #ffff;
+  border: var(--mix_brdr_btrDkr); border-radius: 9px;
+}
+.ctTabCom__num{font-weight: 700; color: var(--clr_black_mid);}
+.ctTabCom__tit{font-weight: 700; color: var(--clr_blue_mn);}
+.ctTabCom__txt{font-weight: 500; color: var(--clr_black_exMid);}
+/* --------------------------- */
+
+
+/* ----- 기업/단체 교육 ----- */
+/* 교육 소개 */
+.ctTab1Sec01__lst{display: grid;}
+.ctTab1Sec01__item{
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+  row-gap: 20px; text-align: center;
+  border: var(--mix_brdr_btrDkr); border-radius: 9px;
+}
+.ctTab1Sec01_img{margin-bottom: 10px;}
+.ctTab1Sec01_img img{width: auto;}
+.ctTab1Sec01__tit{font-weight: 700; color: var(--clr_black_mid);}
+.ctTab1Sec01__txt{font-weight: 500; color: var(--clr_black_exMid);}
+/* --------------------------- */
+
+/* ----- 맞춤형 교육서비스 ----- */
+/* 서비스 소개 */
+.ctTab2Sec01__item{
+  background-color: var(--clr_smGray); border-radius: 9px;
+  display: flex; flex-direction: column;
+}
+.ctTab2Sec01__item--sgl{align-items: center; row-gap: 10px; text-align: center;}
+.ctTab2Sec01__item--dbl{align-items: flex-start; row-gap: 15px;}
+.ctTab2Sec01__itemGrp{display: grid; grid-template-columns: repeat(1, 1fr);}
+.ctTab2Sec01__mnTit{font-weight: 700; color: var(--clr_blue_mn);}
+.ctTab2Sec01__sbTit{font-weight: 700; color: var(--clr_black_mid);}
+.ctTab2Sec01__txt{font-weight: 500; color: var(--clr_black_exMid);}
+
+/* 교육방식 */
+.ctTab2Sec02__cont{
+  margin-bottom: 25px;
+  display: grid; grid-template-columns: repeat(2, 1fr);
+}
+.ctTab2Sec02__item{
+  border: var(--mix_brdr_btrDkr); border-radius: 9px; 
+  overflow: hidden; background-color: #fff;
+}
+.ctTab2Sec02__txtGrp{display: flex; flex-direction: column; row-gap: 12px;}
+.ctTab2Sec02__tit{font-weight: 700; color: var(--clr_black_mid);}
+.ctTab2Sec02__txt{font-weight: 500; color: var(--clr_black_exMid);}
+.ctTab2Sec02__img img{height: 100%;}
+.ctTab2Sec02__infoTxt{display: flex; flex-direction: column; row-gap: 12px;}
+.ctTab2Sec02__infoTxt p{
+  font-weight: 500; color: var(--clr_black_mid);
+  padding-left: 12px; text-indent: -12px;
+}
+/* --------------------------- */
+
+/* ----- 교육체계 수립 서비스 ----- */
+/* 서비스 소개 */
+.ctTab3Sec01__item{
+  background-color: var(--clr_smGray); border-radius: 9px;
+  text-align: center;
+  display: flex; flex-direction: column;
+  align-items: center; row-gap: 20px;
+}
+.ctTab3Sec01__item--sgl{row-gap: 10px;}
+.ctTab3Sec01__itemGrp{display: grid;}
+.ctTab3Sec01__mnTit{font-weight: 700; color: var(--clr_blue_mn);}
+.ctTab3Sec01__mnTxt{font-weight: 500; color: var(--clr_black_exMid);}
+.ctTab3Sec01__num{font-weight: 700; color: var(--clr_black_mid);}
+.ctTab3Sec01__img{margin-bottom: 5px;}
+.ctTab3Sec01__sbTit{font-weight: 700; color: var(--clr_blue_mn);}
+.ctTab3Sec01__sbTxt{font-weight: 500; color: var(--clr_black_exMid);}
+/* --------------------------- */
+
+
+@media (max-width: 767px) {
+  /* 공통 */
+  .corpTrainSec .comTabCont > section{padding: 60px 0;}
+  .corpTrainSec .comTabCont > section:first-child,
+  .corpTrainSec .comTabCont#ctTab4{padding-top: 40px;}
+  /* .corpTrainSec .comTab03Wrap{margin-top: 25px;} */
+  .ctGoToBtn{margin-top: 40px;}
+
+  /* 공통_절차안내 */
+  .ctTabCom__lst{grid-template-columns: repeat(1, 1fr); column-gap: 12px; row-gap: 12px;}
+  .ctTabCom__item{row-gap: 15px; padding: 15px 12px 20px 15px;}
+  .ctTabCom__num{font-size: 14px;}
+  .ctTabCom__tit{font-size: 16px; line-height: 24px;}
+  .ctTabCom__txt{font-size: 13px; line-height: 19px;}
+  /* --------------------------- */
+    
+  /* ----- 기업/단체 교육 ----- */
+  /* 교육 소개 */
+  .ctTab1Sec01__lst{grid-template-columns: repeat(1, 1fr); column-gap: 12px; row-gap: 12px;}
+  .ctTab1Sec01__item{row-gap: 15px; padding: 25px 12px 25px 12px;}
+  .ctTab1Sec01_img{margin: unset;}
+  .ctTab1Sec01_img img{transform: scale(0.7);}
+  .ctTab1Sec01__tit{font-size: 16px; line-height: 24px;}
+  .ctTab1Sec01__txt{font-size: 13px; line-height: 19px;}
+  /* --------------------------- */
+
+  /* ----- 맞춤형 교육서비스 ----- */
+  /* 서비스 소개 */
+  .ctTab2Sec01__itemGrp{row-gap: 12px;}
+  .ctTab2Sec01__item{padding: 20px 15px;}
+  .ctTab2Sec01__item--sgl{margin-bottom: 12px;}
+  .ctTab2Sec01__item--dbl{row-gap: 12px;}
+  .ctTab2Sec01__mnTit{font-size: 16px; line-height: 24px;}
+  .ctTab2Sec01__sbTit{font-size: 15px;}
+  .ctTab2Sec01__txt{font-size: 13px; line-height: 21px;}
+  .ctTab2Sec01__img{width: 20px; height: 20px;}
+
+  /* 교육방식 */
+  .ctTab2Sec02__cont{
+    margin-bottom: 20px;
+    grid-template-columns: repeat(1, 1fr); 
+    grid-template-rows: repeat(2, 1fr); row-gap: 12px;
+  }
+  .ctTab2Sec02__txtGrp{padding: 15px; padding-bottom: 20px; row-gap: 12px;}
+  .ctTab2Sec02__tit{font-size: 15px; line-height: 22px;}
+  .ctTab2Sec02__txt{font-size: 13px; line-height: 21px;}
+  .ctTab2Sec02__img{height: 150px;}
+  .ctTab2Sec02__infoTxt{row-gap: 10px;}
+  .ctTab2Sec02__infoTxt p{font-size: 13px; line-height: 19px;}
+  /* --------------------------- */
+
+  /* ----- 교육체계 수립 서비스 ----- */
+  /* 서비스 소개 */
+  .ctTab3Sec01__item--sgl{margin-bottom: 12px; padding: 20px 15px;}
+  .ctTab3Sec01__item--mult{row-gap: 15px; padding: 20px 15px 25px;}
+  .ctTab3Sec01__mnTit{font-size: 16px; line-height: 24px;}
+  .ctTab3Sec01__mnTxt{font-size: 13px; line-height: 21px;}
+  .ctTab3Sec01__itemGrp{grid-template-columns: repeat(1, 1fr); column-gap: 12px; row-gap: 12px;}
+  .ctTab3Sec01__num{font-size: 14px;}
+  .ctTab3Sec01__img{width: 70px; height: 70px;}
+  .ctTab3Sec01__sbTit{font-size: 16px; line-height: 24px;}
+  .ctTab3Sec01__sbTxt{font-size: 13px; line-height: 19px;}
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* 공통_절차안내 */
+  .ctTabCom__lst{grid-template-columns: repeat(2, 1fr); column-gap: 15px; row-gap: 15px;}
+  .ctTabCom__item{row-gap: 20px; padding: 20px 15px 30px 20px;}
+  .ctTabCom__num{font-size: 16px;}
+  .ctTabCom__tit{font-size: 18px; line-height: 25px;}
+  .ctTabCom__txt{font-size: 14px; line-height: 21px;}
+  .ctGoToBtn{margin-top: 60px;}
+  /* --------------------------- */
+    
+  /* ----- 기업/단체 교육 ----- */
+  /* 교육 소개 */
+  .ctTab1Sec01__lst{grid-template-columns: repeat(2, 1fr); column-gap: 15px; row-gap: 15px;}
+  .ctTab1Sec01__item{padding: 40px 20px 30px 20px;}
+  .ctTab1Sec01_img img{transform: scale(0.8);}
+  .ctTab1Sec01__tit{font-size: 18px; line-height: 25px;}
+  .ctTab1Sec01__txt{font-size: 14px; line-height: 21px;}
+  /* --------------------------- */
+
+  /* ----- 맞춤형 교육서비스 ----- */
+  /* 서비스 소개 */
+  .ctTab2Sec01__itemGrp{row-gap: 15px;}
+  .ctTab2Sec01__item{padding: 20px;}
+  .ctTab2Sec01__item--sgl{margin-bottom: 15px;}
+  .ctTab2Sec01__mnTit{font-size: 18px; line-height: 25px;}
+  .ctTab2Sec01__sbTit{font-size: 17px;}
+  .ctTab2Sec01__txt{font-size: 14px; line-height: 22px;}
+  .ctTab2Sec01__img{width: 25px; height: 25px;}
+
+  /* 교육방식 */
+  .ctTab2Sec02__cont{column-gap: 15px;}
+  .ctTab2Sec02__txtGrp{padding: 15px; padding-bottom: 20px;}
+  .ctTab2Sec02__tit{font-size: 17px; line-height: 25px;}
+  .ctTab2Sec02__txt{font-size: 14px; line-height: 22px;}
+  .ctTab2Sec02__img{height: 180px;}
+  .ctTab2Sec02__infoTxt p{font-size: 14px; line-height: 21px;}
+  /* --------------------------- */
+
+  /* ----- 교육체계 수립 서비스 ----- */
+  /* 서비스 소개 */
+  .ctTab3Sec01__item--sgl{margin-bottom: 15px; padding: 20px;}
+  .ctTab3Sec01__item--mult{padding: 20px 15px 30px;}
+  .ctTab3Sec01__mnTit{font-size: 18px; line-height: 26px;}
+  .ctTab3Sec01__mnTxt{font-size: 14px; line-height: 22px;}
+  .ctTab3Sec01__itemGrp{grid-template-columns: repeat(2, 1fr); column-gap: 15px; row-gap: 15px;}
+  .ctTab3Sec01__num{font-size: 16px;}
+  .ctTab3Sec01__img{width: 90px; height: 90px;}
+  .ctTab3Sec01__sbTit{font-size: 18px; line-height: 26px;}
+  .ctTab3Sec01__sbTxt{font-size: 14px; line-height: 21px;}
+}
+
+@media (min-width: 1024px) {
+  
+  /* 공통_절차안내 */
+  .ctTabCom__lst{grid-template-columns: repeat(2, 1fr); column-gap: 15px; row-gap: 15px;}
+  .ctTabCom__item{row-gap: 30px; padding: 30px 12px 40px 12px;}
+  .ctTabCom__num{font-size: 18px;}
+  .ctTabCom__tit{font-size: 20px; line-height: 27px;}
+  .ctTabCom__txt{font-size: 16px; line-height: 24px;}
+  .ctGoToBtn{margin-top: 80px;}
+  /* --------------------------- */
+    
+  /* ----- 기업/단체 교육 ----- */
+  /* 교육 소개 */
+  .ctTab1Sec01__lst{grid-template-columns: repeat(2, 1fr); column-gap: 15px; row-gap: 15px;}
+  .ctTab1Sec01__item{padding: 40px 20px 30px 20px;}
+  .ctTab1Sec01_img img{transform: scale(0.9);}
+  .ctTab1Sec01__tit{font-size: 20px; line-height: 27px;}
+  .ctTab1Sec01__txt{font-size: 16px; line-height: 24px;}
+  /* --------------------------- */
+
+  /* ----- 맞춤형 교육서비스 ----- */
+  /* 서비스 소개 */
+  .ctTab2Sec01__itemGrp{grid-template-columns: repeat(2, 1fr); column-gap: 15px;}
+  .ctTab2Sec01__item{padding: 25px;}
+  .ctTab2Sec01__item--sgl{margin-bottom: 15px; row-gap: 20px;}
+  .ctTab2Sec01__mnTit{font-size: 20px; line-height: 27px;}
+  .ctTab2Sec01__sbTit{font-size: 19px;}
+  .ctTab2Sec01__txt{font-size: 16px; line-height: 26px;}
+  .ctTab2Sec01__img{width: 28px; height: 28px;}
+
+  /* 교육방식 */
+  .ctTab2Sec02__cont{column-gap: 15px;}
+  .ctTab2Sec02__txtGrp{padding: 20px 25px 25px 25px; row-gap: 15px;}
+  .ctTab2Sec02__tit{font-size: 19px; line-height: 27px;}
+  .ctTab2Sec02__txt{font-size: 16px; line-height: 26px;}
+  .ctTab2Sec02__img{height: 200px;}
+  .ctTab2Sec02__infoTxt p{font-size: 15px;}
+  /* --------------------------- */
+
+  /* ----- 교육체계 수립 서비스 ----- */
+  /* 서비스 소개 */
+  .ctTab3Sec01__item--sgl{margin-bottom: 15px; padding: 25px; row-gap: 20px;}
+  .ctTab3Sec01__item--mult{padding: 25px 15px 30px;}
+  .ctTab3Sec01__mnTit{font-size: 20px; line-height: 27px;}
+  .ctTab3Sec01__mnTxt{font-size: 16px; line-height: 26px;}
+  .ctTab3Sec01__itemGrp{grid-template-columns: repeat(2, 1fr); column-gap: 15px; row-gap: 15px;}
+  .ctTab3Sec01__num{font-size: 18px;}
+  .ctTab3Sec01__img{width: 100px; height: 100px;}
+  .ctTab3Sec01__sbTit{font-size: 20px; line-height: 27px;}
+  .ctTab3Sec01__sbTxt{font-size: 16px; line-height: 24px;}
+}
+
+@media (min-width: 1280px) {
+  /* 공통_절차안내 */
+  .ctTabCom__lst{grid-template-columns: repeat(4, 1fr);}
+
+  /* --------------------------- */
+
+  .ctTabCom__txt span,
+  .ctTab1Sec01__tit span,
+  .ctTab2Sec01__txt span,
+  .ctTab3Sec01__mnTxt span,
+  .ctTab3Sec01__sbTit span{display: block;}
+
+  /* ----- 기업/단체 교육 ----- */
+  .ctTab1Sec01__lst{grid-template-columns: repeat(4, 1fr);}
+  .ctTab1Sec01__item{height: 355px; padding: 0px 20px 40px 20px;}
+  .ctTab1Sec01_img{margin-bottom: 20px;}
+  .ctTab1Sec01_img img{transform: scale(1);}
+  /* --------------------------- */
+
+  /* ----- 맞춤형 교육서비스 ----- */
+  .ctTab2Sec01__item{padding: 30px;}
+  .ctTab2Sec02__img{height: 220px;}
+  .ctTab2Sec02__txtGrp{padding: 20px 30px 30px 30px;}
+  .ctTab2Sec02__infoTxt p{font-size: 16px;}
+
+  /* ----- 교육체계 수립 서비스 ----- */
+  .ctTab3Sec01__item--sgl{padding: 30px;}
+  .ctTab3Sec01__item--mult{padding: 30px 20px 40px;}
+  .ctTab3Sec01__itemGrp{grid-template-columns: repeat(4, 1fr);}
+  .ctTab3Sec01__img{width: 120px; height: 120px;}
+}
+
+@media (min-width: 1400px) {
+  .ctTabCom__lst,
+  .ctTab1Sec01__lst,
+  .ctTab2Sec02__cont,
+  .ctTab2Sec01__itemGrp,
+  .ctTab3Sec01__itemGrp{column-gap: 20px;}
+  
+  .ctTab2Sec01__item--sgl,
+  .ctTab3Sec01__item--sgl{margin-bottom: 20px;}
+  
+  .ctTabCom__tit,
+  .ctTab1Sec01__tit,
+  .ctTab2Sec01__mnTit,
+  .ctTab3Sec01__mnTit,
+  .ctTab3Sec01__sbTit{font-size: 23px;}
+
+  .ctTab1Sec01__tit,
+  .ctTab3Sec01__sbTit{line-height: 31px;}
+  .ctTab3Sec01__img{width: 145px; height: 145px;}
+
+  .ctTab2Sec01__sbTit,
+  .ctTab2Sec02__tit{font-size: 22px;}
+
+  .ctTabCom__txt span,
+  .ctTab1Sec01__txt span,
+  .ctTab2Sec02__txt span,
+  .ctTab3Sec01__sbTit span,
+  .ctTab3Sec01__sbTxt span{display: block;}
+}

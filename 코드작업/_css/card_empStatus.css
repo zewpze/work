@@ -1,0 +1,98 @@
+/* 
+---------------------------------------------------------------------
+
+★ 파일 안내 ★
+
+취업현황 공통 영역에 스타일을 적용합니다.
+단, 페이지별로 취업현황 박스의 사이즈, 슬라이드의 개수 등은 달리 설정할 수 있습니다.
+
+<연결된 뷰>
+- mainPage.php
+- empStatus.php
+---------------------------------------------------------------------
+*/
+
+.empStatusSec__lst{display: grid;}
+.empStatusSec .empStatusSec__lst:last-child {margin-bottom: unset;}
+.cdEmpStatItem--white{background-color: #fff !important; border: var(--brdr_blue);}
+.cdEmpStatItem{
+	display: flex; flex-direction: column; justify-content: space-between;
+	background-color: var(--clr_smWhite);
+}
+.cdEmpStatItem{min-width: 312px; min-height: 141px;}
+.cdEmpStatItem__loc{font-weight: 700; color: var(--clr_blue_mn); margin-bottom: 10px;}
+.cdEmpStatItem__tit{display: flex; align-items: flex-end; gap: 8px;}
+.cdEmpStatItem:has(.cdEmpStatItem__loc) .cdEmpStatItem__tit{margin-bottom: 8px;}
+.cdEmpStatItem__stuN{
+	display: flex; align-items: center; gap: 6px;
+}
+.cdEmpStatItem__stuN *{	font-weight: 700; color: var(--clr_black_mid);}
+.cdEmpStatItem__tit p{font-weight: 500; color: var(--clr_black_mid);}
+.cdEmpStatItem__crsName{
+	font-size: 14px; font-weight: 500; color: var(--clr_black_exMid);
+	line-height: 21px;
+	width: 100%;             
+  display: -webkit-box;
+  -webkit-line-clamp: 2;      
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: normal;   
+}
+.cdEmpStatItem__employed{
+	display: flex; align-items: center; justify-content: flex-end; column-gap: 4px;
+	font-weight: 500; color: var(--clr_black_mid);
+}
+.cdEmpStatItem__employed--blue{font-size: inherit; font-weight: inherit; color: var(--clr_blue_mn);}
+
+@media (max-width: 767px) {
+	/* ===== 취업 현황 공통 ===== */
+	.empStatusSec__lst{grid-template-columns:minmax(0, 1fr); column-gap: 12px; row-gap: 16px;}
+	.empStatusSec .empStatusSec__lst {margin-bottom: 16px;}
+	.cdEmpStatItem{width: 100%; border-radius: 9px; padding: 12px; gap: 12px;}
+
+	.cdEmpStatItem__loc{font-size: 12px; line-height: 18px; margin-bottom: 8px;}
+	.cdEmpStatItem__tit{margin-bottom: 8px; gap: 6px;}
+	.cdEmpStatItem__stuN{ gap: 4px;}
+	.cdEmpStatItem__stuN *{font-size: 14px; line-height: 17px;}
+	.cdEmpStatItem__tit p{font-size: 12px; line-height: 14px;}
+	.cdEmpStatItem__crsName{font-size: 12px; line-height: 18px;}
+	.cdEmpStatItem__employed{font-size: 13px; line-height: 16px;}
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  	/* ===== 취업 현황 공통 ===== */
+	.empStatusSec__lst{grid-template-columns:repeat(2, minmax(0, 1fr)); column-gap: 15px; row-gap: 19px;}
+	.empStatusSec .empStatusSec__lst {margin-bottom: 19px;}
+	.cdEmpStatItem{border-radius: 15px; padding: 15px;}
+	.cdEmpStatItem__loc{font-size: 13px; line-height: 18px;}
+	.cdEmpStatItem__tit{margin-bottom: 10px;}
+	.cdEmpStatItem__stuN *{font-size: 16px; line-height: 19px;}
+	.cdEmpStatItem__tit p{font-size: 13px; line-height: 16px;}
+	.cdEmpStatItem__crsName{font-size: 14px; line-height: 21px;}
+	.cdEmpStatItem__employed{font-size: 15px; line-height: 17px;}
+	/* ---------------------------------------- */
+} 
+
+@media all and (min-width: 1024px){
+	/* ===== 취업 현황 공통 ===== */
+	.empStatusSec__lst{grid-template-columns:repeat(2, minmax(0, 1fr)); column-gap: 21px; row-gap: 25px;}
+	.empStatusSec .empStatusSec__lst {margin-bottom: 25px;}
+	.cdEmpStatItem{border-radius: 18px; padding: 20px; gap: 20px;}
+	.cdEmpStatItem__loc{font-size: 15px; line-height: 18px;}
+	.cdEmpStatItem__tit{margin-bottom: 12px;}
+	.cdEmpStatItem__stuN *{font-size: 18px; line-height: 21px;}
+	.cdEmpStatItem__tit p{font-size: 15px; line-height: 18px;}
+	.cdEmpStatItem__crsName{font-size: 15px; line-height: 23px;}
+	.cdEmpStatItem__employed{font-size: 16px; line-height: 19px;}
+
+	.cdEmpStatItem--fs-big .cdEmpStatItem__stuN *{font-size: 19px; line-height: 23px;}
+	.cdEmpStatItem--fs-big .cdEmpStatItem__tit p{font-size: 16px; line-height: 19px;}
+	.cdEmpStatItem--fs-big .cdEmpStatItem__crsName{font-size: 16px; line-height: 24px;}
+	.cdEmpStatItem--fs-big .cdEmpStatItem__employed{font-size: 17px; line-height: 20px;}
+	/* ---------------------------------------- */
+}
+@media all and (min-width: 1200px){
+	.empStatusSec__lst{grid-template-columns:repeat(3, minmax(0, 1fr));}
+	.cdEmpStatItem{max-height: 187px; max-width: 413px;}
+}

@@ -1,0 +1,43 @@
+/* 
+---------------------------------------------------------------------
+
+★ 파일 안내 ★
+
+브랜드 로고 슬라이딩 영역에 사용되는 공통 css입니다.
+(예: https://renew.greenart.co.kr/green/whyGreen)
+
+---------------------------------------------------------------------
+*/
+.comLogoSldGrp {
+  width: 100%; height:auto; overflow: hidden;
+  display: flex; flex-direction: column; gap: 45px;
+}
+.comLogoSld1,.comLogoSld2 {height: 48px;}
+.swiper_logo .swiper-slide{width: fit-content;}
+.swiper-wrapperLogo{transition-timing-function:linear; align-items: center;}
+.comLogoSldGrp .slider-span {display: inline-block; height: max-content; width: fit-content; padding:0 40px 0 40px ;}
+.logoImg{width: fit-content;}
+
+
+@media (max-width: 767px) {
+  .swiper_logo .swiper-slide{margin: 0 20px;}
+  .logoImg img{width: 85%;}
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .swiper_logo .swiper-slide{margin: 0 32px;}
+  .logoImg img{width: 95%;}
+}
+
+
+@media all and (min-width:1024px){
+  .swiper_logo .swiper-slide{margin: 0 45px;}
+  .logoImg img{width: 100%;}
+}
+
+
+@media all and (min-width:1200px){
+  .swiper_logo .swiper-slide{margin: 0;}
+  .logoImg{ margin-right:80px;}
+
+}

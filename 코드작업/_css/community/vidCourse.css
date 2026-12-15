@@ -1,0 +1,195 @@
+/* 
+---------------------------------------------------------------------
+
+★ 파일 안내 ★
+
+[ grid 스타일 동일한 페이지 ]
+
+- 과정 목록(curriList.css)
+- 동영상 강좌 목록(vidCourse.css)
+
+(조금씩 차이가 있을 수는 있습니다.)
+
+---------------------------------------------------------------------
+*/
+
+/* ----- 동영상 강좌 목록 ----- */
+.vidCourseSec__lst{
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  column-gap: 20px; row-gap: 40px;
+}
+.ratioBox.vidCourseSec__thumb{--ratio: var(--ratio_course);}
+.vidCourseSec__dtlTit{font-weight: 500; color: var(--clr_black_mid); margin-bottom: 12px;}
+/* --------------------------- */
+
+/* ----- 동영상 강좌 목록 & 상세 공통 ----- */
+.vidCourseSec__dtlInfo,
+.vidCourseViwSec__dtlInfo{
+  display: flex; align-items: center; column-gap: 18px; row-gap: 5px;
+  flex-wrap: wrap;
+}
+.vidCourseSec__dtlInfo p,
+.vidCourseViwSec__dtlInfo p{font-weight: 500; display: flex; align-items: center; gap: 5px;}
+.vidCourseSec__dtlInfo p:first-child,
+.vidCourseViwSec__dtlInfo p:first-child{position: relative;}
+.vidCourseSec__dtlInfo p:first-child::after,
+.vidCourseViwSec__dtlInfo p:first-child::after{
+  content: ''; width: 1px; background-color: #d9d9d9;
+  position: absolute; top: 50%; right: -10px; transform: translateY(-50%);
+}
+.vidCourseSec__dtlInfo span:first-child,
+.vidCourseViwSec__dtlInfo span:first-child{color: var(--clr_black_exMid);}
+.vidCourseSec__dtlInfo span:last-child,
+.vidCourseViwSec__dtlInfo span:last-child{color: var(--clr_black_mid);}
+/* --------------------------- */
+
+
+/* ----- 동영상 강좌 상세 ----- */
+.vidCourseViwSec__cont{margin-bottom: 50px;}
+.vidCourseViwSec__contInner{
+  display: flex; align-items: center; row-gap: 12px;
+  flex-direction: column; margin-bottom: 30px;
+}
+.ratioBox.vidCourseViwSec__thumb{--ratio: var(--ratio_course);}
+.vidCourseViwSec__dtl{flex: 1;}
+.vidCourseViwSec__dtlInfo{margin-bottom: 15px;}
+.vidCourseViwSec__dtlTit{font-weight: 700; color: var(--clr_black_mid);}
+.vidCourseViwSec__applyBtn{
+  display: flex; align-items: center; justify-content: center; 
+  font-weight: 700; color: #fff; padding: 11px 0;
+  background-color: var(--clr_blue_mn); border-radius: 9px;
+  width: 100%;
+}
+.vidCourseViwSec__noti{
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 30px;
+  width: 100%; padding: 13px 30px; line-height: 19px;
+  background-color: var(--clr_smGray); border: var(--mix_brdr_btrDkr);
+  border-radius:9px;
+}
+.vidCourseViwSec__noti p:first-child{
+  font-weight: 700; color: var(--clr_blue_mn); white-space: nowrap;
+  display: flex; align-items: center; gap: 8px;
+}
+.vidCourseViwSec__noti p:last-child{font-weight: 500; color: var(--clr_black_mid); word-break: keep-all; text-align: center;}
+.vidCourseViwSec__notiImg{
+  width: 20px; display: flex;
+  filter: brightness(0) saturate(100%) invert(39%) sepia(56%) saturate(4963%) hue-rotate(196deg) brightness(101%) contrast(108%);
+}
+
+.vidCourseViwSec .ctTable-tp1.ctTable__topHead .ctTableRow__td{padding-top: 16px; padding-bottom: 16px; display: flex; align-items: center;}
+.vidCourseViwSec__playBtn{
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; color: #fff;
+  background-color: #D2D2D2; border-radius: 9px;
+}
+.vidCourseViwSec__playBtn--blue{background-color: var(--clr_blue_mn);}
+/* --------------------------- */
+
+
+@media (min-width: 580px) {
+  .vidCourseViwSec__contInner{column-gap: 20px; flex-direction: row; margin-bottom: 20px;}
+  .ratioBox.vidCourseViwSec__thumb{width: 35%;}
+  .vidCourseViwSec__applyBtn{width: 140px; padding: 9px 0;}
+  .vidCourseViwSec__noti{flex-direction: row; align-items: flex-start; justify-content: flex-start;}
+  .vidCourseViwSec__noti p:last-child{text-align: left;}
+}
+
+@media (max-width: 767px) {
+  /* ----- 동영상 강좌 목록 ----- */
+  .vidCourseSec__lst{grid-template-columns: repeat(2, 1fr); column-gap: max(12px, 3%); row-gap: 20px;}
+  .vidCourseSec__thumb{border-radius: 9px; margin-bottom: 12px;}
+  .vidCourseSec__dtlTit,
+  .vidCourseSec__dtlInfo p{
+    font-size: clamp(12px, 2vw, 14px);
+    line-height: clamp(17px, 2.8vw, 22px);
+  }
+  .vidCourseSec__dtlTit{margin-bottom: 8px;}
+  /* --------------------------- */
+
+  /* ----- 동영상 강좌 목록 & 상세 공통 ----- */
+  .vidCourseSec__dtlInfo,
+  .vidCourseViwSec__dtlInfo{column-gap: 15px;}
+  .vidCourseSec__dtlInfo p,
+  .vidCourseViwSec__dtlInfo p{gap: 4px;}
+  .vidCourseSec__dtlInfo p:first-child::after,
+  .vidCourseViwSec__dtlInfo p:first-child::after{height: 11px; right: -8px;}
+  /* --------------------------- */
+
+  /* ----- 동영상 강좌 상세 ----- */
+  .vidCourseViwSec__thumb{border-radius: 9px;}
+  .vidCourseViwSec__dtl{width: 100%;}
+  .vidCourseViwSec__dtlTit{margin-bottom: 15px; font-size: 16px;}
+  .vidCourseViwSec__dtlInfo{margin-bottom: 8px;}
+  .vidCourseViwSec__dtlInfo p{font-size: 13px;}
+  .vidCourseViwSec__applyBtn{font-size: 14px; border-radius: 6px;}
+  .vidCourseViwSec__noti{font-size: 13px; gap: 15px; padding: 20px 15px;  }
+  .vidCourseViwSec__noti p:first-child{gap: 5px;}
+  .vidCourseViwSec__notiImg{width: 14px;}
+  .vidCourseViwSec__playBtn{font-size: 12px; line-height: 18px; padding: 6px 15px; border-radius: 6px;}
+  /* --------------------------- */
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* ----- 동영상 강좌 목록 ----- */
+  .vidCourseSec__lst{grid-template-columns: repeat(3, 1fr); column-gap: 15px; row-gap: 30px;}
+  .vidCourseSec__thumb{border-radius: 15px; margin-bottom: 10px;}
+  .vidCourseSec__dtlTit,
+  .vidCourseSec__dtlInfo p{font-size: 14px;}
+  /* --------------------------- */
+  
+  /* ----- 동영상 강좌 목록 & 상세 공통 ----- */
+  .vidCourseSec__dtlInfo p:first-child::after,
+  .vidCourseViwSec__dtlInfo p:first-child::after{height: 13px;}
+  /* --------------------------- */
+
+  /* ----- 동영상 강좌 상세 ----- */
+  .vidCourseViwSec__contInner{column-gap: 30px;}
+  .vidCourseViwSec__thumb{border-radius: 15px;}
+  .vidCourseViwSec__dtlTit{margin-bottom: 30px; font-size: 20px;}
+  .vidCourseViwSec__dtlInfo p{font-size: 14px;}
+  .vidCourseViwSec__applyBtn{font-size: 15px; width: 160px;}
+  .vidCourseViwSec__noti{font-size: 14px; line-height: 21px;}
+  .vidCourseViwSec__playBtn{font-size: 14px; padding: 7px 20px;}
+  /* --------------------------- */
+}
+
+@media all and (min-width: 1024px) {
+  /* ----- 동영상 강좌 목록 ----- */
+  .vidCourseSec__lst{grid-template-columns: repeat(4, 1fr); column-gap: 20px; row-gap: 40px;}
+  .vidCourseSec__thumb{border-radius: 18px; margin-bottom: 15px;}
+  .ratioBox.vidCourseSec__thumb{max-width: 305px; max-height: 200px;}
+  .vidCourseSec__dtlTit,
+  .vidCourseSec__dtlInfo p{font-size: 16px;}
+  /* --------------------------- */
+  
+  /* ----- 동영상 강좌 목록 & 상세 공통 ----- */
+  .vidCourseSec__dtlInfo p:first-child::after,
+  .vidCourseViwSec__dtlInfo p:first-child::after{height: 16px;}
+  /* --------------------------- */
+
+  /* ----- 동영상 강좌 상세 ----- */
+  .vidCourseViwSec__contInner{column-gap: 40px;}
+  .vidCourseViwSec__thumb{border-radius: 18px;}
+  .ratioBox.vidCourseViwSec__thumb{width: 35%; max-width: 427px; max-height: 280px;}
+  .vidCourseViwSec__dtlTit{margin-bottom: 40px; font-size: 24px;}
+  .vidCourseViwSec__dtlInfo p{font-size: 16px;}
+  .vidCourseViwSec__applyBtn{font-size: 16px; width: 184px; height: 41px;}
+  .vidCourseViwSec__noti{font-size: 16px; height: 45px;}
+  .vidCourseViwSec .ctTable-tp1.ctTable__topHead .ctTableRow__td{
+    padding-top: 19px; padding-bottom: 19px;
+  }
+  .vidCourseViwSec__playBtn{font-size: 15px; line-height:18px; height: 34px; padding: 8px 30px;}
+  /* --------------------------- */
+}
+
+@media all and (min-width: 1280px) {
+  .ratioBox.vidCourseViwSec__thumb{width: auto;}
+  .vidCourseViwSec__dtlTit{font-size: 26px;}
+}
+
+@media all and (min-width: 1400px) {
+  .vidCourseViwSec__thumb{width: auto;}
+  .vidCourseViwSec__dtlTit{font-size: 28px;}
+}
+

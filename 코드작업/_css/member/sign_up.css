@@ -1,0 +1,285 @@
+/* 공통 */
+.signUpSec *{font-family:'Pretendard Variable';}
+.signUpSec__stepGrp{
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 80px; height: 70px; width: 100%;
+}
+.signUpSec__stepGrp li:is(.signUpSec__stepGrp--on):first-child {
+  border-left: 1px solid #379bff;
+}
+.signUpSec__stepGrp li:not(.signUpSec__stepGrp--on):first-child {
+  border-left: 1px solid #dbdbdb;
+}
+.signUpSec__stepGrp li{
+  position: relative;
+  height: 100%; width: 33.3%;
+  background-color: #fdfdfd; color: #777;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid #dbdbdb; 
+  border-left: unset; 
+}
+.signUpSec__stepGrp li:first-child{border-right:1px solid #379bff; border-radius: 18px 0 0 18px;}
+.signUpSec2 .signUpSec__stepGrp li:first-child,
+.signUpSec3 .signUpSec__stepGrp li:first-child{border-right:1px solid transparent;}
+.signUpSec__stepGrp li::after{
+  content: "";
+  position: absolute; top: 0px; right: -21px;
+  width: 0; height: 0;
+  border-top: 34.5px solid transparent;
+  border-bottom: 34.5px solid transparent;
+  border-left: 21px solid #fdfdfd;
+  z-index: 20;
+}
+.signUpSec__stepGrp li:last-child{border-radius: 0 18px 18px 0;}
+.signUpSec__stepGrp li:last-child::after{content: none;}
+.signUpSec__stepGrp li::before {
+  content: "";
+  position: absolute; top: 0px; right: -22px;
+  width: 0; height: 0;
+  border-top: 34.5px solid transparent;
+  border-bottom: 34.5px solid transparent;
+  border-left: 21px solid #dbdbdb;
+  box-shadow: -1px 0px 0px #dbdbdb, -5px 0px 0px -1px #fdfdfd;
+  z-index: 10;
+}
+.signUpSec__stepGrp li:last-child::before{content: none;}
+.signUpSec2 .signUpSec__stepGrp li:first-child::before,
+.signUpSec3 .signUpSec__stepGrp li:nth-child(2)::before{
+  border-left: 21px solid #fdfdfd;
+  box-shadow: -1px 0px 0px #fdfdfd, -5px 0px 0px -1px #fdfdfd;
+}
+
+.signUpSec__stepGrp li.signUpSec__stepGrp--on{background-color: #379bff; color: #fff; box-shadow: unset; border: 1px solid #379bff;}
+.signUpSec__stepGrp li.signUpSec__stepGrp--on:after{border-left: 21px solid #379bff;}
+.signUpSec__stepGrp li.signUpSec__stepGrp--on::before{border-left: 21px solid #379bff; box-shadow: -1px 0px 0px #379bff, -5px 0px 0px -1px #379bff;}
+
+.signUpSec__stepGrp li h2{font-weight: 400;}
+.signUpSec__stepGrp li h2 span:first-child{display: block; margin-bottom: 5px; text-align: center;}
+.signUpSec__stepGrp li h2 span:last-child{display: inline;}
+.signUpSec__tit{font-weight: 700; line-height: 24px;}
+/* ------------------------------------------- */
+
+/* -------회원정보 입력------- */
+.signupTypeGrp{margin-bottom: 100px;}
+.signupTypeGrp:last-child{margin-bottom: unset;}
+.signupTypeGrp__wrap{display: flex; align-items: center; justify-content: center; column-gap: 30px; flex-wrap: wrap;}
+.signupTypeGrp__sel{
+  height: 150px; width: 300px; max-width: 300px;
+  background-color: #fff; border: var(--mix_brdr_btrDkr); border-radius: 18px;
+  display: flex; align-items: center; justify-content: center; flex-direction: column;
+  row-gap: 10px; font-weight: 400; cursor: pointer;
+}
+.signupTypeGrp__sel:hover,
+.signupTypeGrp__sel.on{border: var(--brdr_blue); color: var(--clr_blue_mn);}
+.signupTypeGrp__sel.on .signupTypeGrp__sel--img img,
+.signupTypeGrp__sel:hover .signupTypeGrp__sel--img img{
+  filter: brightness(0) saturate(100%) invert(34%) sepia(54%) saturate(3710%) hue-rotate(196deg) brightness(101%) contrast(108%);
+}
+.signupTypeGrp__sel:hover span,
+.signupTypeGrp__sel.on span{color: #3a9beb;}
+.signupTypeGrp__sel:has(span){padding-top: 10px;}
+.signupTypeGrp__sel--type{font-size: 16px; text-align: center;}
+.signupTypeGrp__sel span{
+  display: block; margin-top: 5px;
+  font-size: 14px; color: var(--clr_black_ex);
+}
+.signupTypeGrp__sel--img{width: 35px;}
+.signupTypeGrp__sel--img img{
+  width: 100%; object-fit: cover;
+  filter: brightness(0) saturate(100%) invert(4%) sepia(10%) saturate(9%) hue-rotate(314deg) brightness(106%) contrast(90%);
+}
+.signUpSec__form{
+  display: flex; flex-direction: column; row-gap: 30px;
+  /* margin-bottom: 60px; */
+  border: 1px solid var(--mix_clr_btr); border-radius: 18px;
+}
+.signUpSec__form--info{color: var(--clr_blue_mn); font-weight: 400; padding-left: 10px;
+    text-indent: -10px;}
+.signUpSec__form--info span{color: #2994ff;}
+.signUpSec__form--tit{font-weight: 600;}
+.signUpSec__form--tit .fsSmall{color: var(--clr_black_exMid); font-weight: 400; display: block;}
+.signUpSec__form--tit:has(.mustFill){display: flex; gap: 3px;}
+
+.signUpSec__form--flex{display: flex; align-items: center; gap: 10px;}
+.signUpSec__form--grid2{display: grid; grid-template-columns: repeat(2, 1fr);}
+.signUpSec__form--chk{
+  flex: 1; display: grid; grid-template-columns: repeat(2, 1fr);
+  row-gap: 20px; column-gap: 30px;
+}
+.signUpSec__form--chk label{ width: 125px;}
+
+.signUpSec__form--flex:has(>.gap5 #m_year){gap: 14px;} 
+.signUpSec label:has(#m_year),.signUpSec label:has(#m_month),.signUpSec label:has(#m_day){padding: unset;}
+.signUpSec label:has(#m_year){width: 40%;}
+.signUpSec label:has(#m_month), .signUpSec label:has(#m_day){width: 30%;}
+
+.signUpSec__form--flex:has(>.signUpSec__form--cNo){flex:1;}
+.signUpSec__form--cNo{width: 300px;}
+.signUpSec #c_no::before{content: attr(data-placeholder); color: #888; font-size: inherit;}
+.signUpSec #c_no.noPlaceholder::before {content: "";}
+.signUpSec #c_no{
+  background-color: var(--clr_smWhite); border: var(--mix_brdr_btrDkr);
+  border-radius: 8px; height: 40px;
+  display: flex; align-items: center; justify-content: flex-start;
+}
+.signUpSec #c_no1,.signUpSec #c_no2,.signUpSec #c_no3{text-align: center; padding: unset;}
+.signUpSec #c_no1{width: 30%;}
+.signUpSec #c_no2{width: 20%;}
+.signUpSec #c_no3{width: 50%;}
+/* ------------------------------------------- */
+
+/* -------회원가입 완료------- */
+.signUpSec3{display:flex; align-items:center; justify-content:center;}
+.signUpDone{text-align:center; word-break: keep-all;}
+.signUpDone_img{margin:0 auto; margin-bottom:15px; width:220px; height:220px;}
+.signUpDone_img img{width:100%; height:100%; object-fit:cover;}
+.signUpDone_tit{margin-bottom:20px; font-weight:700; color:var(--clr_black_mid);}
+.signUpDone_txt{font-weight:400; color:var(--clr_black_ex); margin-bottom:40px;}
+.signUpDone .comBtn-tp3-5{margin-top:40px;}
+
+
+/* ------------------------------------------- */
+@media (max-width: 400px) {.signUpSec__form--chk label{width:auto; min-width: 100px;}}
+@media (min-width: 540px){
+  .signUpSec__form--chk{display: flex; flex-wrap: wrap; justify-content: space-around;}
+  .signUpSec label:has(#m_year){max-width: 90px;}
+  .signUpSec label:has(#m_month), .signUpSec label:has(#m_day){max-width: 70px;}
+  .signUpSec label:has(#m_year) input, .signUpSec label:has(#m_month) input, .signUpSec label:has(#m_day) input{width: calc(100% - 20px);}
+}
+
+@media (max-width: 767px) {
+  /* 공통 */
+  .signUpSec__tit{margin-bottom: 12px; font-size: 17px;}
+  .signUpSec__stepGrp{height: 68px; margin-bottom: 60px;}
+  .signUpSec__stepGrp li:first-child{border-radius: 9px 0 0 9px;}
+  .signUpSec__stepGrp li:last-child{border-radius: 0 9px 9px 0;}
+  .signUpSec__stepGrp li::after,
+  .signUpSec__stepGrp li::before{
+    border-top: 33.5px solid transparent; border-bottom: 33.5px solid transparent;
+  }
+  .signUpSec__stepGrp li::after{right: -17px; border-left: 17px solid #fdfdfd;}
+  .signUpSec__stepGrp li.signUpSec__stepGrp--on:after{border-left: 17px solid #379bff;}
+  .signUpSec__stepGrp li::before{
+    right: -18px;  border-left: 17px solid #dbdbdb;
+    box-shadow: -0.5px 0px 0px #dbdbdb, -5px 0px 0px -1px #fdfdfd;
+  }
+  .signUpSec2 .signUpSec__stepGrp li:first-child::after,
+  .signUpSec3 .signUpSec__stepGrp li:nth-child(2)::after{right: -18px;}
+  .signUpSec2 .signUpSec__stepGrp li:first-child::before,
+  .signUpSec3 .signUpSec__stepGrp li:nth-child(2)::before{
+    border-left: 17px solid #fdfdfd;
+    box-shadow: -1px 0px 0px #fdfdfd, -5px 0px 0px -1px #fdfdfd;
+  }
+  .signUpSec__stepGrp li.signUpSec__stepGrp--on::before{border-left: 17px solid #379bff;}
+  .signUpSec__stepGrp li h2{font-size: 13px; line-height: 15px; padding-left: 12px;}
+  .signUpSec__stepGrp li h2 span:first-child{font-size: 11px; margin-bottom: 3px;}
+  .signUpSec__stepGrp li h2 span:last-child{display: block; text-align: center;}
+  /* ------------------------------------------- */
+  
+  /* 회원정보 입력 */
+  .signupTypeGrp{margin-bottom: 60px;}
+  .signupTypeGrp__wrap{row-gap: 15px;}
+  .signupTypeGrp__sel{width: 100%; height: 110px;}
+  .signupTypeGrp__sel--img{width: 25px;}
+  .signupTypeGrp__sel--type{font-size: 14px;}
+  .signupTypeGrp__sel span{font-size: 12px;}
+
+  .signUpSec__form{padding: 15px; padding-left: 5%;}
+
+  .signUpSec__form--info{font-size: 13px; line-height: 18px;}
+  .signUpSec__form--info span{font-size: 14px;}
+  .signUpSec__form--tit{width: 20%; min-width: 60px; font-size: 14px; line-height: 19px; word-break: keep-all;}
+  .signUpSec__form--tit:has(.mustFill){position: relative;}
+  .signUpSec__form--tit span:last-child{display: block;}
+  .signUpSec__form--tit .mustFill{position: absolute; top: -7px; left: -7px;}
+  .signUpSec__form > .signUpSec__form--flex:last-child{
+    flex-direction: column;
+    align-items: flex-start;
+    row-gap: 30px;
+    margin-top: 10px;
+  }
+  .signUpSec__form > .signUpSec__form--flex:last-child .signUpSec__form--tit{
+    display: flex; align-items: flex-end; gap: 15px; width: fit-content;
+  }
+  .signUpSec__form--chk{
+    width: 100%;
+    column-gap: 10px; row-gap: 24px; font-size: 13px; line-height: 15px;
+  }
+  .signUpSec__form--flex:has(.msgType){position: relative;}
+  .msgType {
+    display: block; position: absolute; top: 38px; right: 3px;
+    text-align: right; word-break: keep-all;
+  }
+  .msgType
+  .signUpSec__form--flex:has(>.gap5 #m_year){gap: 8px;} 
+  .signUpSec label:has(#m_year){max-width: 80px;}
+  .signUpSec label:has(#m_month), .signUpSec label:has(#m_day){max-width: 60px;}
+  .signUpSec label:has(#m_year) input, .signUpSec label:has(#m_month) input, .signUpSec label:has(#m_day) input{width: calc(100% - 17px); padding: 0 8px;}
+  .signUpSec__form--cNo{gap: 5px; width: auto;}
+  .signUpSec #c_no{height: 35px; padding: 0 12px; border-radius: 7px; font-size: 13px;}
+  .signUpSec #c_no1{width: 30%; max-width: 72px; min-width: 55px;}
+  .signUpSec #c_no2{width: 15%; max-width: 60px; min-width: 45px;}
+  .signUpSec #c_no3{width: 55%; max-width: 90px; min-width: 65px;}
+  /* ------------------------------------------- */
+
+  /* 회원가입 완료 */
+  .signUpDone{min-height:75vh;}
+  .signUpDone_img{width:180px; height:180px;}
+  .signUpDone_tit{font-size:24px; line-height:32px;}
+  .signUpDone_txt{font-size:15px; line-height:24px;}
+}
+
+
+
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* 공통 */
+  .signUpSec__tit{font-size: 20px; margin-bottom: 18px;}
+  .signUpSec__stepGrp li h2{font-size: 15px;}
+  /* ------------------------------------------- */
+  
+  /* 회원정보 입력 */
+  .signUpSec__form{padding: 30px;}
+  .signUpSec__form--info{font-size: 14px;}
+  .signUpSec__form--info span{font-size: 15px;}
+  .signUpSec__form--tit{font-size: 15px; line-height: 20px; width: 150px;}
+  .signUpSec__form--chk {justify-content: unset; line-height: 16px;}
+  .signUpSec__form--chk label{width: 140px;}
+  .signUpSec #c_no{padding: 0 15px; font-size: 14px;}
+  /* ------------------------------------------- */
+
+  /* 회원가입 완료 */
+  .signUpDone_tit{font-size:30px; line-height:35px;}
+  .signUpDone_txt{font-size:16px; line-height:26px;}
+  /* ------------------------------------------- */
+}
+
+@media all and (min-width:1024px) {
+  /* 공통 */
+  .signUpSec__tit{font-size: 22px; margin-bottom: 20px;}
+  .signUpSec__stepGrp li h2{font-size: 18px;}
+  .signUpSec__stepGrp li h2 span:first-child{font-size: 16px;}
+  /* ------------------------------------------- */
+
+  /* 회원정보 입력 */
+  .signupTypeGrp__wrap{column-gap: 40px;}
+  .signUpSec__form{padding: 45px 30px;}
+  .signUpSec__form--info{font-size: 15px;}
+  .signUpSec__form--info span{font-size: 16px;}
+  .signUpSec__form--tit{width: 180px; font-size: 16px; line-height: 21px;}
+  .signUpSec__form--chk {column-gap: 40px; line-height: 18px;}
+  .signUpSec__form--chk label{width: 150px;}
+  .signUpSec__form--cNo{max-width: 300px;}
+
+  .signUpSec label:has(#m_year){max-width: 100px;}
+  .signUpSec label:has(#m_month), .signUpSec label:has(#m_day){max-width: 80px;}
+  .signUpSec #c_no{padding: 0 18px; font-size: 15px;}
+  .signUpSec #c_no1{max-width: 85px;}
+  .signUpSec #c_no2{max-width: 75px;}
+  .signUpSec #c_no3{max-width: 105px;}
+  /* ------------------------------------------- */
+
+  /* 회원가입 완료 */
+  .signUpDone_tit{font-size:34px; line-height:45px;}
+  .signUpDone_txt{font-size:18px; line-height:28px;}
+}

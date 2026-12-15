@@ -1,0 +1,151 @@
+/* 
+---------------------------------------------------------------------
+
+★ 파일 안내 ★
+
+채용정보 목록, 작성, 상세, 등록 완료, 관리 페이지 css 입니다.
+line-height 설정으로 인해 gap, margin 등이 시안과 다르게 설정되어 있을 수 있습니다.
+
+---------------------------------------------------------------------
+*/
+
+.comLocInfo__cont{
+  position: relative;
+  min-height: 550px;
+  display: flex; 
+  flex-direction: column-reverse;
+  border-radius: 9px;
+  border: var(--mix_brdr_btrDkr);
+}
+.comLocInfo__dtl{
+  width: 100%; height: auto;
+  background-color: var(--clr_smGray); border-radius: 0 0 9px 9px;
+  display: flex; flex-direction: column; align-items: stretch;
+  z-index: 2;
+}
+.comLocInfo__dtlTop{padding: 20px 25px 0 25px;}
+.comLocInfo__campN{font-weight: 700; color:var(--clr_black_mid);}
+.comLocInfo .selBox-tp1{
+  position: absolute; top: 15px; left: 25px;
+  width: calc(100% - 50px);
+}
+.comLocInfo .selBox-tp1 .liSel,
+.comLocInfo .selBox-tp1 .liSel__btn{width: 100%;}
+.comLocInfo .selBox-tp1 .liSel__btn{height: 32px; padding: 7px 15px 7px 15px; box-shadow: 0px 4px 6px 0px rgba(0 0 0 / 6%);}
+.comLocInfo .selBox-tp1 .liSel__btn p, 
+.comLocInfo .selBox-tp1.active .liSel__optLi{font-size: 14px; line-height: 17px; color: var(--clr_black_exMid);}
+.comLocInfo .selBox-tp1.active .liSel__opt{top: 34px; padding: 11px 0;}
+.comLocInfo .selBox-tp1.active:has(.liSel__optWrap--scroll) .liSel__opt{padding-right: 7.5px;}
+.comLocInfo .selBox-tp1.active .liSel__optLi{padding: 9px 15px;}
+.comLocInfo .selBox-tp1 .liSel__btn--arrow{width: 13px; margin-top: unset;}
+.comLocInfo .selBox .liSel__btn--arrow img{filter: brightness(0) saturate(100%) invert(51%) sepia(3%) saturate(25%) hue-rotate(314deg) brightness(91%) contrast(97%);}
+.comLocInfo .comTab02Wrap{display: flex; flex-direction: column; align-items: stretch;}
+.comLocInfo .comTabScrollWrap{padding: 0px 25px;}
+.comLocInfo .comTab02Scroll {margin-bottom: unset; border-bottom: unset;}
+.comLocInfo .comTab02Wrap .comTabScrollWrap:has(.mnuScroll)::before{right: 0; background-image: linear-gradient(90deg, transparent, var(--clr_smGray) 50%);}
+.comLocInfo .comTab02Wrap .comTabScrollWrap:has(.mnuScroll)::after{
+  top: 3px; right: 20px;
+}
+.comLocInfo .comTab02{gap: 12px;}
+.comLocInfo__tabCont{height: 100%; background-color: #fff; border-radius: 0 0 9px 9px;}
+.comLocInfo__tabCont .comTabCont.active{display: flex; flex-direction: column; row-gap: 30px;}
+.comLocInfo__item{display: flex; flex-direction: column; row-gap: 6px;}
+.comLocInfo__itemTit{font-weight: 500; color: var(--clr_black_mid); line-height: normal;}
+.comLocInfo__itemTxtGrp{display: flex; flex-direction: column; row-gap: 16px;}
+.comLocInfo__itemTxt{font-weight: 500; color: var(--clr_black_exMid);}
+.comLocInfo__itemTxt--flex{display: flex; flex-direction: row; column-gap: 8px; align-items: flex-start;}
+
+.comLocInfo__busTp-1, .comLocInfo__busTp-2,
+.comLocInfo__busTp-3, .comLocInfo__busTp-4,
+.comLocInfo__busTp-5, .comLocInfo__busTp-6,
+.comLocInfo__busTp-7, .comLocInfo__busTp-8{white-space: nowrap;}
+
+.comLocInfo__busTp-1{color: #6175F5;}
+.comLocInfo__busTp-2{color: #FF451E;}
+.comLocInfo__busTp-3{color: #896B57;}
+.comLocInfo__busTp-4{color: #47AF1B;}
+.comLocInfo__busTp-5{color: #0C85F2;}
+.comLocInfo__busTp-6{color: #2391EE;}
+.comLocInfo__busTp-7{color: #7094E2;}
+.comLocInfo__busTp-8{color: #FF451E;}
+
+/*
+간선 #6175F5 
+광역 #FF451E 
+직행 #FF451E 
+공항 #896B57 
+지선 #47AF1B 
+마을 #47AF1B 
+일반 #00AFBD 
+좌석 #2391EE 
+시외 #7094E2 
+급행 #FF451E 
+*/
+
+.comLocInfo__busNum{word-break: keep-all;}
+.comLocInfo__map{width: 100%; height: 380px; border-radius: 9px 9px 0 0;}
+
+
+@media (max-width: 767px) {
+  .comLocInfo__dtlTop{padding: 20px 12px 0 12px; margin-bottom: 25px;}
+  .comLocInfo .selBox-tp1{
+    top: 12px; left: 12px;
+    width: calc(100% - 24px);
+  }
+  .comLocInfo__campN{font-size: 17px; line-height: 20px;}
+  .comLocInfo .comTabScrollWrap{padding: 0px 12px;}
+  .comLocInfo__tabCont{padding: 25px 12px;}
+
+  .comLocInfo__tabCont .comTabCont.active{row-gap: 25px;}
+  .comLocInfo .comTab02Wrap .comTabScrollWrap:has(.mnuScroll)::after{
+    right: 12px;
+  }
+  .comLocInfo__itemTxtGrp{row-gap: 12px;}
+  .comLocInfo__item{row-gap: 4px;}
+  .comLocInfo__itemTit,
+  .comLocInfo__itemTxt{font-size: 14px;}
+  .comLocInfo__itemTxt{line-height: 22px;}
+}
+
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .comLocInfo__dtlTop{margin-bottom: 32px;}
+  .comLocInfo__campN{font-size: 19px; line-height: 23px;}
+  .comLocInfo__tabCont{padding: 30px 25px;}
+  .comLocInfo__itemTit,
+  .comLocInfo__itemTxt{font-size: 15px;}
+  .comLocInfo__itemTxt{line-height: 23px;}
+}
+
+
+@media all and (min-width: 1024px){
+  .comLocInfo__cont{height: calc(100vh - var(--hdrH_midPc) - 120px); flex-direction: row; position: unset;}
+  
+  .comLocInfo__dtl{ width: 400px; height: 100%; border-radius: 9px 0 0 9px; box-shadow: 4px 0px 6px 0 rgba(0 0 0 / 6%);}
+  .comLocInfo__dtlTop{margin-bottom: 40px;}
+  .comLocInfo .selBox-tp1{position: unset; top: unset; left: unset; width: 100%;}
+  .comLocInfo .selBox-tp1 .liSel__btn{height: 40px; padding: 10px 20px; box-shadow: unset;}
+  .comLocInfo .selBox-tp1 .liSel__btn p{font-size: 17px; line-height: 20px;}
+  .comLocInfo .selBox-tp1.active:has(.liSel__optWrap--scroll) .liSel__opt{padding-right: 10px;}
+  .comLocInfo .selBox-tp1.active .liSel__opt{top: 42px; padding: 15px 0;}
+  .comLocInfo .selBox-tp1.active .liSel__optLi{font-size: 16px; line-height: 19px; padding: 10px 20px;}
+  .comLocInfo__campN{margin-top: 30px; font-size: 22px; line-height: 26px;}
+  .comLocInfo__tabCont{border-radius: 0 0 0 9px; padding: 15px 10px; overflow: hidden;}
+  .comLocInfo__tabCont .comTabCont.active{overflow-y: auto; height: 100%; padding: 15px;}
+  .comLocInfo .comTab02Wrap .comTabScrollWrap:has(.mnuScroll)::after{
+    top: 5px;
+  }
+  .comLocInfo .comTab02{gap: 15px;}
+  .comLocInfo__tabCont .comTabCont.active::-webkit-scrollbar{width: 2px !important;}
+  .comLocInfo__tabCont .comTabCont.active::-webkit-scrollbar-thumb{background-color: var(--clr_black_exMid) !important; border-radius: 10px !important;}
+  .comLocInfo__tabCont .comTabCont.active::-webkit-scrollbar-track{background-color: var(--mix_clr_dkr) !important;}
+  .comLocInfo__itemTit,
+  .comLocInfo__itemTxt{font-size: 17px;}
+  .comLocInfo__itemTxt{line-height: 25px;}
+  .comLocInfo__map{flex: 1; height: 100%; border-radius: 0 9px 9px 0;}
+}
+
+
+@media all and (min-width: 1280px){
+  .comLocInfo__cont{height: calc(100vh - var(--hdrH_pc) - 120px);}
+}

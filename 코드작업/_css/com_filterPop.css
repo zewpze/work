@@ -1,0 +1,275 @@
+
+/* 
+---------------------------------------------------------------------
+
+★ 파일 안내 ★
+
+필터 left 박스에 사용하는 css 입니다.
+현재 과정 리스트 페이지에 연결되어 있습니다.
+
+---------------------------------------------------------------------
+*/
+/* ---------검색 리스트--------- */
+/* 필터버튼 */
+html.filterScrollLock{overflow: hidden;}
+
+.comFiltBtn span{display: flex; width: 16px; height: 16px;}
+.comFiltGrp form{height:100%;}
+.comFiltGrp {
+  display: none;
+  background-color: rgb(0 0 0 / 50%);
+  width: 100vw; height: 100%;
+  position: fixed; top: 0; left: 0; z-index: 5000;
+}
+.comFiltGrp.filtOn{display: block;}
+
+.comFiltGrp__wrap{
+  position: absolute; left: 0; bottom: 0;
+  width: 100%; height: calc(100% - 82px);
+  background: #fff;
+  border-radius: 18px 18px 0 0; overflow: hidden;
+  cursor: grab;
+  transition: transform 0.2s ease-out;
+}
+.comFiltGrp__wrap.dismiss{transform: translateY(100%);}
+.comFiltGrp__wrap:active{cursor: grabbing;}
+.comFiltGrp__wrap::after{
+  content: '';
+  width: 60px; height: 5px;
+  background-color: #B3B8C0; border-radius: 30px;
+  position: absolute; left: 50%; top: 8px; transform: translateX(-50%);
+  z-index: 2;
+}
+.comFiltGrp__wrap::before {
+  content: '';
+  width: 100%; height: 30px;
+  position: absolute; top: 0; left: 0;
+  z-index: 1;
+}
+.comFiltGrp__cont{
+  height: calc(100% - 80px);
+  padding:40px 10px 30px 20px;
+}
+.comFiltGrp__cont::-webkit-scrollbar{
+  width: 0; height: 0; display: none; /* Chrome, Safari */
+}
+.comFiltGrp__titWrap{
+  display: flex; align-items: center; justify-content: space-between;
+  padding-bottom: 25px;
+}
+.comFiltGrp__tit{font-weight: 700; color: var(--clr_black_mid);}
+/* PC용 필터 닫기 버튼: 모바일에서는 숨김 */
+.comFiltGrp__close{
+  display: none; width: 16px; height: 16px; margin-right: 10px;
+}
+.comFiltGrp__close img{
+  filter: brightness(0) saturate(100%) invert(12%) sepia(3%) saturate(0%) hue-rotate(250deg) brightness(100%) contrast(98%);
+}
+.comFiltGrp__scrollWrap{height: calc(100% - 107px);  overflow-y: auto; padding-right: 8px;}
+.comFiltGrp__scrollWrap::-webkit-scrollbar{width: 2px;}
+.comFiltGrp__scrollWrap::-webkit-scrollbar-track {background: var(--mix_clr_dkr);}
+.comFiltGrp__scrollWrap::-webkit-scrollbar-thumb {background-color: var(--clr_black_exMid);}
+.comFiltGrp__srchBg{
+  position: sticky;
+  top: 0; left: 0;
+  background-color: #fff;
+  padding-bottom: 10px; padding-top: 5px;
+}
+.comFiltGrp__srch{
+  display: flex;
+  width: 100%; height: 34px;
+  border-radius: 30px;
+  border: var(--mix_brdr_btrDkr);
+  background-color: var(--clr_smGray);
+  position: relative;
+}
+.comFiltGrp__srch #comFiltSrch{
+  width: 100%; height: 100%; overflow: hidden;
+  padding: 0px 47px 0 15px;
+  font-weight: 700;
+  color: var(--clr_black_mid);
+}
+.comFiltGrp__srch #comFiltSrch::placeholder{
+  color: var(--clr_black_exMid);
+  font-weight: 500;
+}
+.comFiltGrp__srch #comFiltSrchBtn{
+  width: 17px; height: 18px;
+  position: absolute; top: 50%; right: 15px; transform: translateY(-50%);
+}
+.comFiltGrp__srch #comFiltSrchBtn span{width: 16px; height: 16px;}
+.comFiltGrp__srch #comFiltSrchBtn img{
+  filter: brightness(0) saturate(100%) invert(12%) sepia(3%) saturate(0%) hue-rotate(250deg) brightness(100%) contrast(98%);
+}
+.comFiltGrp__optGrp{
+  display: flex; flex-direction: column; 
+}
+.comFiltGrp__optItem--more.hasMore .comFiltGrp__optBtnGrp{
+  max-height:170px;
+  overflow:hidden;
+  transition:max-height 0.2s ease;
+}
+.comFiltGrp__optItem--more.hasMore .comFiltGrp__optBtnGrp.isOpen{
+  max-height:none;
+}
+/* .comFiltGrp__optGrp.hasMore .comFiltGrp__optBtnGrp{
+  max-height:var(--collapsed-height);
+  overflow:hidden;
+  transition:max-height 0.2s ease;
+}
+.comFiltGrp__optGrp.hasMore .comFiltGrp__optBtnGrp.isOpen{
+  max-height:var(--expanded-height);
+} */
+.comFiltGrp__more{display: none;}
+.comFiltGrp__optItem{
+  padding-top: 30px; padding-bottom: 30px;
+  border-bottom: 1px solid var(--mix_clr_btr);
+}
+.comFiltGrp__optItem:first-child {padding-top: 20px;}
+.comFiltGrp__optItem:last-child{border-bottom: unset; padding-bottom: unset;}
+.comFiltGrp__optTitWrap{
+  display: flex; align-items: flex-end; justify-content: space-between;
+  margin-bottom: 12px;
+}
+.comFiltGrp__optTit{font-weight: 700; color: var(--clr_black_mid);}
+.comFiltGrp__optChkAll{
+  font-weight: 500; color: var(--clr_black_exMid);
+}
+.comFiltGrp__optBtnGrp{
+  display: flex; align-items: center; justify-content: flex-start; flex-wrap: wrap;
+  column-gap: 8px; row-gap: 12px;
+}
+.comFiltGrp__optBtnGrp button{
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.comFiltGrp__optBtnGrp button span{height: 16px; display: flex;}
+.comBtn-tp1-1.optBtnOn{background-color: var(--clr_blue_mn); border-color: var(--clr_blue_mn); color: #fff;}
+.comBtn-tp1-1.optBtnOn img{
+  filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(1302%) hue-rotate(328deg) brightness(111%) contrast(101%);
+}
+.comFiltGrp__more{
+  width: 100%; height: 36px; 
+  border-radius: 9px; border: var(--mix_brdr_btrDkr); background-color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 500; line-height: 17px; color: var(--clr_black_mid);
+  margin-top: 30px;
+}
+
+/* 모바일 -> 초기화, 결과보기 버튼 */
+.comFiltGrp__btnGrp{
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px 20px;
+  background-color: #fff;
+  border-top:var(--mix_brdr_btrDkr);
+  position: fixed; bottom: 0; left: 0; z-index: 5;
+  width: 100%; height: 80px;
+}
+.comFiltGrp__btnGrp button{
+  height: 44px; border-radius: 9px; font-size: 15px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+}
+.comFiltGrp__reset{
+  width:35%; font-weight: 500;
+  color: var(--clr_black_exMid);
+  background-color:#fff; border:var(--mix_brdr_btrDkr);
+}
+.comFiltGrp__result{
+  width:65%; font-weight: 700; color: #fff; 
+  background-color:var(--clr_blue_mn); border: var(-brdr_blue);
+}
+
+@media (max-width: 767px) {
+  .comFiltBtn span{width: 14px; height: 14px;}
+  .comFiltGrp__cont{height: calc(100% - 65px); padding: 39px 10px 20px 18px;}
+  .comFiltGrp__titWrap{padding-bottom: 13px;}
+  .comFiltGrp__tit{font-size:17px; line-height: 20px;}
+  .comFiltGrp__scrollWrap{
+    height: calc(100% - 87px);
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE, Edge */
+  }
+  .comFiltGrp__srch #comFiltSrch,
+  .comFiltGrp__srch #comFiltSrch::placeholder{font-size: 12px; line-height: 14px;}
+  .comFiltGrp__srch #comFiltSrchBtn span{width: 14px; height: 14px;}
+  .comFiltGrp__optItem{padding-top: 20px; padding-bottom: 20px;}
+  .comFiltGrp__optTitWrap{margin-bottom: 10px;}
+  .comFiltGrp__optTit{font-size: 15px; line-height: 18px;}
+  .comFiltGrp__optChkAll{font-size: 12px; line-height: 14px;}
+  .comFiltGrp__optBtnGrp{row-gap: 10px;}
+  .comFiltGrp__more{height: 34px; font-size: 13px; line-height: 16px; margin-top: 20px;}
+  .comFiltGrp__optItem--more.hasMore .comFiltGrp__optBtnGrp{max-height: 152px;}
+  .comFiltGrp__btnGrp{padding: 8px 12px; height: 65px;}
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .comFiltGrp__tit{font-size: 18px; line-height: 22px;}
+  .comFiltGrp__srch #comFiltSrch,
+  .comFiltGrp__srch #comFiltSrch::placeholder{font-size: 13px; line-height: 15px;}
+  .comFiltGrp__optTit{font-size: 16px; line-height: 19px;}
+  .comFiltGrp__optChkAll{font-size: 13px; line-height: 16px;}
+}
+@media (min-width: 1024px){
+  /* 필터 팝업 전체 영역 */
+  .comFiltGrp{
+    display: block;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      background-color 0.2s ease,
+      opacity 0.2s ease,
+      visibility 0s linear 0.2s;
+      z-index: 5000;
+  }
+
+  /* 필터 팝업 활성화 */
+  .comFiltGrp.filtOn{
+    display: block;
+    background-color: rgb(0 0 0 / 50%);
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transition:
+      background-color 0.2s ease,
+      opacity 0.3s ease,
+      visibility 0s;
+  }
+
+  /* 오른쪽 슬라이드 필터 패널 */
+  .comFiltGrp__wrap{
+    width: 510px;
+    height: 100%;
+    border-radius: 0;
+    top: 0;
+    right: 0;
+    bottom: auto;
+    left: auto;
+    cursor: default;
+    transform: translateX(100%);
+  }
+
+  /* 오른쪽에서 화면 안으로 열림 */
+  .comFiltGrp.filtOn .comFiltGrp__wrap{transform: translateX(0);}
+
+  /* 모바일 닫기 클래스가 PC 스타일에 영향 주지 않도록 초기화 */
+  .comFiltGrp__wrap.dismiss{transform: translateX(100%);}
+
+  .comFiltGrp.filtOn .comFiltGrp__wrap.dismiss{transform: translateX(0);  }
+
+  .comFiltGrp__wrap:active{cursor: default;}
+
+  /* 모바일 드래그 핸들 제거 */
+  .comFiltGrp__wrap::before,
+  .comFiltGrp__wrap::after{display: none;}
+
+  .comFiltGrp__tit{font-size: 20px; line-height: 24px;}
+  .comFiltGrp__srch #comFiltSrch,
+  .comFiltGrp__srch #comFiltSrch::placeholder{font-size: 14px; line-height: 17px;}
+
+  /* PC용 X 닫기 버튼 */
+  .comFiltGrp__close{display: flex;}
+  .comFiltGrp__srch{height: 38px;}
+  .comFiltGrp__optTit{font-size: 17px; line-height: 20px;}
+  .comFiltGrp__optChkAll{font-size: 14px; line-height: 17px;}
+  .comFiltGrp__btnGrp button{height: 56px; font-size: 17px;}
+}

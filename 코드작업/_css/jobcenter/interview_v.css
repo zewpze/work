@@ -1,0 +1,103 @@
+/* 
+---------------------------------------------------------------------
+
+★ 파일 안내 ★
+
+- 취업인터뷰 뷰 CSS 설정
+- 취업인터뷰 뷰 UI는 공통 게시판 스타일과(com_board.css) 인터뷰용 별도 스타일이 혼합되어 있습니다.
+
+---------------------------------------------------------------------
+*/
+
+.brdInterv__intro{border-bottom: var(--mix_brdr_btrDkr);}
+
+/* 인터뷰 사진 슬라이드 */
+.brdInterv__introImgGrp{
+  position: relative; margin-bottom: 30px;
+  display: flex; align-items: center; justify-content: center;
+}
+.brdInterv_nvgBtn{
+  display: flex;
+  position: absolute; top: 50%; z-index: 100;
+}
+.brdInterv_nvgBtn--prev{left: 0; transform: translateY(-50%) rotate(180deg);}
+.brdInterv_nvgBtn--next{right: 0;}
+.swiper_brdInterv__img{display: flex; align-items: center; justify-content: center;}
+.swiper_brdInterv__img.ratioBox{
+  --ratio: 2.86 / 1; max-height: 360px; min-height: 125px;
+}
+.swiper_brdInterv__img.ratioBox figure{display: flex; height: 100%;}
+
+.brdInterv__introTit{font-weight: 700; color: var(--clr_black_mid); margin-bottom: 12px;}
+.brdInterv__introTxt{font-weight: 500; color: var(--clr_black_mid);}
+
+.brdInterv__QA li{border-bottom: var(--mix_brdr_btrDkr);}
+.brdInterv__QA li:last-child{border-bottom: unset; padding-bottom: unset;}
+
+.brdInterv__Q{font-weight: 700; color: var(--clr_blue_mn); margin-bottom: 12px; word-break: keep-all;}
+.brdInterv__A{font-weight: 500; color: var(--clr_black_mid);}
+
+.brdInterv__exImg{display: flex; margin:0 auto; margin-top: 30px; max-width: 950px;}
+
+.brdInterv__corpinfo{display: flex; align-items: flex-start; column-gap: 12px;}
+.brdInterv__corpinfo > span{
+  width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  background-color: var(--clr_smGray); border :var(--mix_brdr_btrDkr); border-radius: 6px;
+}
+.brdInterv__corpinfo > span > span{height: 19px; display: flex;}
+.brdInterv__corpinfo p{font-weight: 500; color: var(--clr_black_exMid); flex: 1; margin-top: 4px;}
+
+
+@media (max-width: 767px) {
+  .brdInterv__intro{padding-bottom: 30px;}
+  .brdInterv__introImgGrp{margin-bottom: 20px;}
+  .brdInterv_nvgBtn{height: 25px;}
+  .brdInterv__introTit,
+  .brdInterv__Q{font-size: 15px; line-height: 22px; margin-bottom: 10px;}
+  .brdInterv__introTxt,
+  .brdInterv__A,
+  .brdInterv__corpinfo p{font-size: 13px; line-height: 20px;}
+  .brdInterv__QA li{padding: 30px 0;}
+  /* .brdInterv__Q{padding-left: 17px; text-indent: -17px;} */
+  .brdInterv__exImg{margin-top: 20px;}
+  .brdInterv__corpinfo{column-gap: 6px; margin-top: 30px;}  
+  .brdInterv__corpinfo > span{width: 26px; height: 26px;}
+  .brdInterv__corpinfo > span > span{height: 14px;}
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .brdInterv_nvgBtn{height: 30px;}
+  .brdInterv__intro{padding-bottom: 40px;}
+  .brdInterv__introTit,
+  .brdInterv__Q{font-size: 18px; line-height: 26px;}
+  .brdInterv__introTxt,
+  .brdInterv__A,
+  .brdInterv__corpinfo p{font-size: 15px; line-height: 24px;}
+  .brdInterv__QA li{padding: 40px 0;}
+  /* .brdInterv__Q{padding-left: 21px; text-indent: -21px;} */
+  .brdInterv__corpinfo{margin-top: 40px;}
+  .brdInterv__corpinfo > span{width: 28px; height: 28px;}
+  .brdInterv__corpinfo > span > span{height: 16px;}
+}
+
+@media all and (min-width:1024px) {
+  .brdInterv_nvgBtn{height: 36px;}
+  .brdInterv__intro{padding-bottom: 50px;}
+  .brdInterv__introTit,
+  .brdInterv__Q{font-size: 20px; line-height: 30px;}
+  .brdInterv__introTxt,
+  .brdInterv__A,
+  .brdInterv__corpinfo p{font-size: 17px; line-height: 27px;}
+  .brdInterv__QA li{padding: 50px 0;}
+  /* .brdInterv__Q{padding-left: 23px; text-indent: -23px;} */
+  .brdInterv__corpinfo{margin-top: 50px;}
+  .brdInterv__corpinfo > span{width: 32px; height: 32px;}
+  .brdInterv__corpinfo > span > span{height: 19px;}
+}
+
+@media all and (min-width:1280px) {
+  .brdInterv__introTit,
+  .brdInterv__Q{font-size: 22px; line-height: 32px;}
+  /* .brdInterv__Q{padding-left: 25px; text-indent: -25px;} */
+}

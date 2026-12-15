@@ -1,0 +1,528 @@
+/* 
+---------------------------------------------------------------------
+
+★ 파일 안내 ★
+
+공홈에서 사용 중인 모든 '설문조사 폼'에 공통 부분과 별도 부분에 스타일이 사용됩니다.
+
+- customSurv_w.php       (관리자 등록 설문)
+- demdSurv_v26y.php      (수요 설문조사)
+- inflowSurvey_v26y.php  (유입 경로 설문조사)
+- jobDemdSurv_v26y.php   (2026년 직종별 요구조사)
+- satAwareSurv_v26y.php  (상담 만족도 및 기관 인지도 설문조사)
+- stuSatSurv_v26y.php    (수강생 만족도 설문조사)
+
+---------------------------------------------------------------------
+*/
+main{padding: unset;}
+section{padding: 80px 0; margin-bottom: 40px;}
+.comSurvWrtSec{background-color: #f9fbff;}
+
+.comSurvWrtSec__mnTwrap{text-align:center; margin-bottom:50px;}
+.comSurvWrtSec__mnTit{font-size:28px; font-weight:700; color:var(--clr_black_mn); line-height:38px; margin-bottom:15px;}
+.comSurvWrtSec__mnTxt{font-size:18px; font-weight:400; color:var(--clr_black_ex); line-height:26px; max-width: 90%; margin: 0 auto;}
+.comSurvWrtSec__qstGrp{display: flex; flex-direction:column; row-gap:18px;}
+.comSurvWrtSec__qstGrpTit{color: var(--clr_black_mn); font-weight: 700; text-indent: -10px; padding-left: 10px;}
+
+.comSurvWrtSec__qst{
+  background-color: #fefefe; background-color: #fff;
+  box-shadow: 0px 0px 7px -1px rgb(0 0 0 / 7%), 0px 0px 2px 0px rgb(0 11 34 / 15%), 0px 1px 1px 1px rgb(0 11 34 / 3%);
+  border-radius: 10px;
+}
+.comSurvWrtSec_flexCol{display: flex; flex-direction: column; row-gap: 70px;}
+
+.comSurvWrtSec__qstTit{
+	margin-bottom:15px;
+	font-weight:600; color:var(--clr_black_mn);
+	padding-left: 15px; text-indent: -15px;
+}
+.comSurvWrtSec__qstTit--Indt28{padding-left: 28px !important; text-indent: -28px !important;}
+.comSurvWrtSec__qstTit--Indt32{padding-left: 32px !important; text-indent: -32px !important;}
+.comSurvWrtSec__qstMnTxt{font-weight: 400; color: var(--clr_black_ex);}
+.comSurvWrtSec__qstSbTxt,
+.comSurvWrtSec__qstSbLst{font-size: 15px; font-weight: 400; line-height: 23px; color: var(--clr_black_ex);}
+.comSurvWrtSec__qstSbLst{display: flex; flex-direction: column; row-gap: 2px;}
+.comSurvWrtSec__qstSbLst--bold{font-weight: 500;}
+.comSurvWrtSec__qstSbLst li{
+	padding-left: 12px; text-indent: -12px;
+}
+.comSurvWrtSec__qstOpt{
+	width: fit-content;	display: flex;
+	flex-direction: column; row-gap: 15px;
+}
+.comSurvWrtSec__qstOpt label:has(input[value="기타"]),
+.comSurvWrtSec__qstOpt label:has(input[value="온라인커뮤니티"]){flex-wrap: wrap; row-gap: 0;}
+.comSurvWrtSec__qstOpt input[value="기타"],
+.comSurvWrtSec__qstOpt input[value="온라인커뮤니티"]{margin-bottom: 10px;}
+.comSurvWrtSec__qstOpt label:has(input[value="기타"]) input[type="text"],
+.comSurvWrtSec__qstOpt label:has(input[value="온라인커뮤니티"]) input[type="text"] {
+	border: unset;
+	border-bottom: 1px solid #c9c9c9;
+	border-radius: 2px;
+	height: 28px; line-height: 28px; margin-top: -6px;
+	font-size: inherit; font-weight: inherit; color: inherit; 
+	padding-right: 10px; padding-left: 10px;
+}
+.comSurvWrtSec__qstOpt label:has(input[value="기타"]) input[type="text"]:disabled,
+.comSurvWrtSec__qstOpt label:has(input[value="온라인커뮤니티"]) input[type="text"]:disabled{background-color: #fafafa;}
+.comSurvWrtSec__qstOpt label[for="i_name"], .comSurvWrtSec__qstOpt label[for="i_phone"] {width:100px;}
+.comSurvWrtSec__qstOpt input{flex: unset !important;}
+
+.comSurvWrtSec__qstOpt--flexRow{flex-direction: row;}
+.comSurvWrtSec__qstOpt--grid{width: 100%; display: grid;}
+.comSurvWrtSec__qstOpt--yesNo{flex-direction: row; margin-left: 10px; margin-top: 30px; column-gap: 50px;}
+
+.comSurvWrtSec__colspan1{grid-column: span 1;}
+.comSurvWrtSec__colspan2{grid-column: span 2;}
+
+.comSurvWrtSec__extra{
+	color: var(--clr_black_ex); margin-right: 5px;
+	font-size: 0.9em;	font-weight: 500; white-space: nowrap;
+}
+.comSurvWrtSec__must{color: var(--clr_red_prim) !important;}
+
+.comSurvWrtSec__info{
+	white-space: pre-wrap; word-break: break-all;
+	display: flex; align-items: center; justify-content: flex-end; 
+	text-indent: -11px; padding-left: 11px;
+	color: var(--clr_black_ex);
+	font-size: 14px; font-weight: 400; line-height: 19px; margin-top: 25px;
+	width: fit-content;
+}
+.comSurvWrtSec__info--left{margin-left: auto;}
+.comSurvWrtSec__info--right{margin-right: auto;}
+
+.comSurvWrtSec__agrGrp{border-top: 1px solid #e8e8e8; padding-top: 60px;}
+
+/* 리커트 척도 (Likert Scale) */
+.comSurvWrtSec__likertScGrp{
+	width: fit-content; margin: 0 auto; margin-top: 40px; margin-bottom: 20px;
+}
+.comSurvWrtSec__likertScTxtGrp{
+	display: flex; align-items: center;	justify-content: space-between;
+	margin-bottom: 15px;
+}
+.comSurvWrtSec__likertScTxt{font-size: 15px; font-weight: 500; color: var(--clr_black_ex);}
+.comSurvWrtSec__likertScLst{
+	display: flex; align-items: center; justify-content: center;
+	position: relative; z-index: 0;
+}
+.comSurvWrtSec__likertScLst::before {
+	content: none; width: 100%;	height: 1px;
+	border-bottom: 1px solid #e6e6e6;
+	position: absolute;	top: 50%;	left: 0; transform: translateY(-50%);	z-index: -1;
+}
+.comSurvWrtSec__likertScLst label:has(input:checked) {
+	background-color: var(--clr_blue_mn); border: var(--brdr_blue); color: #fff;
+}
+.comSurvWrtSec__likertScLst label{
+	width: 35px; height: 40px;
+	border: 1px; border: 1px solid #e6e6e6; background-color: #f7f8fa;
+	display: flex; align-items: center; justify-content: center;
+	border-radius: 7px;	font-weight: 700; color: var(--clr_black_mn);
+}
+.comSurvWrtSec__likertScLst input[type="radio"]{display: none;}
+
+
+/* -- 테이블 형태 v1 ( demdSurv_수요조사, stuSatSurv_수강생 만족도 설문조사 ) -- */
+.comSurvTable_v1{
+	width: 100%;
+	border-collapse: separate;
+	border-spacing: 0;
+}
+.comSurvTable_v1 tr {display: flex; flex-wrap: wrap;}
+.comSurvTable_v1 th,.demandSurvTable td {display: table-cell;}
+.comSurvTable_v1 tr:nth-child(1) th:first-child{border-radius: 12px 0 0 0;}
+.comSurvTable_v1 tr:nth-child(1) td:nth-child(2){border-radius: 0 12px 0 0;}
+.comSurvTable_v1 tr:last-child th:last-of-type{border-radius: 0 0 0 12px;}
+.comSurvTable_v1 tr:last-child td:last-child{border-radius: 0 0 12px 0;}
+.comSurvTable_v1 th{
+	flex: 0 0 150px;
+  width: 10%;
+	min-width: 150px;
+  background-color: var(--clr_smWhite);
+  border: 1px solid var(--clr_smWhite);
+	border-bottom: unset;
+  padding: 10px;
+  color: var(--clr_black_mn); box-sizing:border-box;
+	white-space: nowrap;
+	overflow: hidden; text-overflow: ellipsis;
+}
+.comSurvTable_v1 tr:last-child td:last-child{border-bottom:var(--mix_brdr_btrDkr);}
+.comSurvTable_v1 th span{
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  max-width: 100%;
+  height: 100%;
+}
+.comSurvTable_v1 td{
+	--width: calc(100% - 150px);
+	flex: 0 0 var(--width);
+	border: var(--mix_brdr_btrDkr); border-bottom:unset;
+	padding: 10px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.comSurvTable_v1 td[colspan] { --width: calc(100% - 150px); flex: 0 0 var(--width);}
+/* -- */
+
+/* -- 테이블 형태 v2 ( jobDemdSurv_직종별 요구조사 ) -- */
+.comSurvTable_v2{
+  width: 100%; margin: 0 auto; margin-top: 30px; font-size: 14px; line-height: 18px; color: #333;
+}
+.comSurvTable_v2 thead th{
+  word-break: keep-all; text-align: center;
+  padding-bottom: 10px; font-weight: 500;
+}
+.comSurvTable_v2 tbody tr{border-bottom: 1px solid #e5ecf1;}
+.comSurvTable_v2 tbody th{
+  font-weight:500; text-align: left;
+  padding-right: 10px; padding-top: 15px; padding-bottom: 15px; box-sizing: border-box;
+}
+.comSurvTable_v2 tbody td{position: relative;}
+.comSurvTable_v2_input{
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  width: 100%; height: 100%; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center;
+}
+/* -- */
+
+/* -- 설문 제출 완료 안내 박스 -- */
+.comSurvNoti{
+	position: fixed; top: 0; left: 0; z-index: 10000;
+	width: 100%; height: 100%;
+	background-color: rgb(0 0 0 / 40%);
+	display: flex; align-items: center;	justify-content: center;
+}
+.comSurvNoti__cont {
+	background-color: #fff;
+	display: flex; align-items: center;	justify-content: center; flex-direction: column; gap: 22px;
+	padding: 35px 20px; border-radius: 18px;
+	width: 91.5%; max-width: 400px;
+}
+.comSurvNoti__img{width: 38px; display: flex;}
+.comSurvNoti__txt{text-align: center;}
+.comSurvNoti__txt > p:first-child{font-size: 18px; font-weight: 700; color: var(--clr_black_mn);}
+.comSurvNoti__txt--blue{color: var(--clr_blue_mn); letter-spacing: 0.5px;}
+.comSurvNoti__txt > p:last-child{font-size: 16px; font-weight: 500; color: var(--clr_black_ex); margin-top: 12px;}
+.comSurvNoti__cont:has(.comSurvNoti__close){padding: 35px 20px 25px 20px; gap: 30px; max-width: 450px;}
+.comSurvNoti__close{margin-top: 5px;}
+/* -- */
+
+/* ===== 별도 페이지 ===== */
+/* -- 수강생 만족도 설문조사 -- */
+.stuSatSurvSec .ctTable__topHead{grid-template-columns: repeat(2, 1fr); padding-bottom: unset; margin-top: unset; margin-bottom: unset;}
+.stuSatSurvSec .ctTable__topHead .ctTableRow{display: flex !important; flex-direction: column;}
+.stuSatSurvSec .ctTable__topHead .ctTableRow:last-child .ctTableRow__th{border-radius: 0 12px 0 0;}
+.stuSatSurvSec .ctTable__topHead .ctTableRow .ctTableRow__td{padding: 10px;}
+.stuSatSurvSec .ctTable__topHead .ctTableRow .ctTableRow__td:has(.textareaWrap){padding: 7px !important;}
+.stuSatSurvSec .ctTable__topHead .ctTableRow .ctTableRow__td .textareaWrap{padding: unset; border: unset;}
+.stuSatSurvSec .ctTable__topHead .ctTableRow:first-child .ctTableRow__td{
+	border-radius: 0 0 0 12px !important;
+	border-left: var(--mix_brdr_btrDkr); border-bottom: var(--mix_brdr_btrDkr);
+}
+.stuSatSurvSec .ctTable__topHead .ctTableRow:last-child .ctTableRow__td{border-radius: 0 0 12px 0 !important;}
+
+/* -- 수요 설문조사 demdSurv -- */
+.demdSurvSec .comSurvWrtSec__qstOpt label:has(input[value="기타"]) input[type="text"]{width:100%;}
+/* ----- */
+
+/* -- 상담 만족도 및 기관 인지도 설문조사 satAwareSurv -- */
+.satAwareSurvSec .comSurvWrtSec__qstOpt label:has(input[value="기타"]) input[type="text"],
+.satAwareSurvSec .comSurvWrtSec__qstOpt label:has(input[value="온라인커뮤니티"]) input[type="text"]{width: auto;}
+/* 검색 키워드 */
+.satAwareSurvSec .sourceNumAddBox{
+	display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start;
+	gap: 12px; row-gap: 6px;
+}
+.satAwareSurvSec .sourceNumAddCont {display: flex; align-items: center; justify-content: center; gap: 4px;}
+.satAwareSurvSec .sourceNumAddCont_btn{
+	font-size: 20px; font-weight: 500;
+	height: 35px;	width: 35px;
+	color: #fff;	background-color: var(--clr_blue_mn);
+	border: var(-mix_brdr_btrDkr); border-radius: 8px;
+	display: flex; align-items: center; justify-content: center;
+	box-sizing: border-box;
+}
+.satAwareSurvSec .sourceNumAddCont_btn span {line-height: 14px;}
+.satAwareSurvSec .sourceNumAddCont_btn--delete{background-color: var(--clr_red_soft);}
+
+/* fireforx 별도 적용 */
+@-moz-document url-prefix() { 
+  .satAwareSurvSec .sourceNumAddCont_btn span{height: 14px; line-height: 11px;}
+}
+
+/* 아이폰 별도 적용 */
+@supports (-webkit-touch-callout: none) {
+  .satAwareSurvSec .sourceNumAddCont_btn{
+    width: 27px !important; height: 27px !important; 
+    padding:  unset !important; 
+  }
+  .satAwareSurvSec .sourceNumAddCont_btn span{margin-bottom: 2.5px;}
+}
+
+/* 별점 */
+.comSurvWrtSec__rateGrp{
+	display: flex; align-items: flex-start; justify-content: flex-start;
+	flex-direction: column; column-gap: 15px; row-gap: 6px;
+}
+.comSurvWrtSec__rateGrp:last-child{margin-top: 24px;}
+.comSurvWrtSec__rateTit{
+	font-weight: 400; color: var(--clr_black_mn);
+}
+.comSurvWrtSec__rateStar {
+	/* 하위 별점 이미지들이 있는 영역만 자리를 차지함.*/
+	display: flex;
+	direction: rtl;	/* 이모지 순서 반전 */
+	border: 0;/* 필드셋 테두리 제거 */
+}
+.comSurvWrtSec__rateStar input[type=radio] {display: none;}
+.comSurvWrtSec__rateStar label{
+	font-size: 28px;/* 이모지 크기 */
+	color: transparent;/* 기존 이모지 컬러 제거 */
+	text-shadow: 0 0 0 #a7aeb4ab;/* 새 이모지 색상 부여 */
+	cursor: pointer;
+	padding: 0 9px;
+}
+.comSurvWrtSec__rateStar label:hover {text-shadow: 0 0 0 #0082ff;}
+.comSurvWrtSec__rateStar label:hover~label {text-shadow: 0 0 0 #0082ff;/* 마우스 호버 뒤에오는 이모지들 */}
+.comSurvWrtSec__rateStar input[type=radio]:checked~label {text-shadow: 0 0 0 #0082ff;/* 마우스 클릭 체크 */}
+
+/* 개인정보수집동의 & 유의사항 */
+.satAwareSurvSec__fin{font-weight: 500; color: var(--clr_black_ex); word-break: keep-all; margin-top: 60px; text-align: center;}
+
+
+
+/* --------------------------------- */
+
+@media (max-width: 767px) {
+	section{padding: 60px 0;}
+	.comSurvWrtSec__mnTwrap{margin-bottom:40px;}
+	.comSurvWrtSec__mnTit{font-size:18px; line-height:24px;}
+	.comSurvWrtSec__mnTxt{font-size:14px; line-height:21px;}
+
+	.comSurvWrtSec__qstGrp{row-gap: 12px;}
+	.comSurvWrtSec__qstGrpTit{font-size: 16px; line-height: 24px;}
+
+	.comSurvWrtSec__qst{padding: 4%; border-radius: 8px;}
+	.comSurvWrtSec_flexCol{row-gap: 60px;}
+
+	.comSurvWrtSec__qstTit{font-size:15px; line-height:22px;}
+	.comSurvWrtSec__qstMnTxt,
+	.comSurvWrtSec__qstSbTxt,
+	.comSurvWrtSec__qstSbLst{font-size: 14px; line-height: 21px;}
+	.comSurvWrtSec__qstOpt label[for="i_name"], .comSurvWrtSec__qstOpt label[for="i_phone"] {width:65px;}
+	#i_name,#i_phone{flex:1;}
+
+	.comSurvWrtSec__qstOpt--grid{grid-template-columns: repeat(2, 1fr); column-gap: 9px;}
+	
+	.comSurvWrtSec__qstOpt--gridMx3,
+	.comSurvWrtSec__qstOpt--gridMx3Odd{grid-template-columns: repeat(1, 1fr);}
+	.comSurvWrtSec__qstOpt--gridNl4{grid-template-columns: repeat(2, 1fr);}
+	.comSurvWrtSec__qstOpt--gridNl5{grid-template-columns: repeat(2, 1fr); column-gap: 5px;}
+	.comSurvWrtSec__qstOpt--gridMx5{grid-template-columns: repeat(3, 1fr); column-gap: 5px;}
+	.comSurvWrtSec__colspan2{grid-column: span 1;}
+	.comSurvWrtSec__colspan3{grid-column: span 2;}
+
+	.comSurvWrtSec__qstOpt--yesNo{margin:0 auto; margin-top: 35px; margin-bottom: 30px; column-gap: 20px;}
+	.comSurvWrtSec__qstOpt--yesNo input{display: none;}
+	.comSurvWrtSec__qstOpt--yesNo label{
+		width: 90px;	height: 36px;
+		display: flex;	align-items: center;	justify-content: center;
+		border-radius: 9px;	border: var(--mix_brdr_btrDkr);	background-color: var(--clr_smWhite);
+		font-weight: 500;
+	}
+	.component .comSurvWrtSec__qstOpt--yesNo label:has(input[type="radio"]:checked) {
+    border: var(--brdr_blue); background-color: var(--clr_blue_mn); color: #fff;
+	}
+
+	/* 리커트 척도 (Likert Scale) */
+	.comSurvWrtSec__likertScTxt{font-size: 13px;}
+	.comSurvWrtSec__likertScLst{ gap: 1.3vw;}
+
+	/* -- 테이블 형태 v1 ( demdSurv_수요조사, stuSatSurv_수강생 만족도 설문조사 ) -- */
+	.comSurvTable_v1 th{flex: 0 0 78px; min-width: 78px; min-height: 57px; font-size: 14px; font-weight: 600; padding: 8px 3%;}
+	.comSurvTable_v1 tr:nth-child(1) th:first-child{border-radius: 8px 0 0 0;}
+	.comSurvTable_v1 tr:nth-child(1) td:nth-child(2){border-radius: 0 8px 0 0;}
+	.comSurvTable_v1 tr:last-child th:last-of-type{border-radius: 0 0 0 8px;}
+	.comSurvTable_v1 tr:last-child td:last-child{border-radius: 0 0 8px 0;}
+	.comSurvTable_v1 td{--width: calc(100% - 78px); }
+	.comSurvTable_v1 td[colspan] { --width: calc(100% - 78px); flex: 0 0 var(--width);}
+	
+	/* -- 설문 제출 완료 안내 박스 -- */
+	.comSurvNoti__cont{border-radius: 9px; padding: 30px 15px;}
+	.comSurvNoti__img {width: 35px;}
+	.comSurvNoti__txt > p:first-child{font-size: 16px;}
+	.comSurvNoti__txt > p:last-child{font-size: 14px;}
+	.comSurvNoti__cont:has(.comSurvNoti__close){padding:30px 15px 20px 15px; gap: 25px;}
+
+
+
+	/* ===== 별도 페이지 ===== */
+	/* -- 수강생 만족도 설문조사 -- */
+	.stuSatSurvSec.component textarea{min-height: 120px;}
+	.stuSatSurvSec .ctTable__topHead{grid-template-columns: repeat(1, 1fr); row-gap: 15px;}
+	.stuSatSurvSec .ctTable__topHead .ctTableRow .ctTableRow__th{border-radius: 8px 8px 0 0 !important; min-height: 45px;}
+	.stuSatSurvSec .ctTable__topHead .ctTableRow .ctTableRow__td{border:var(--mix_brdr_btrDkr);}
+	.stuSatSurvSec .ctTable__topHead .ctTableRow .ctTableRow__td:has(.textareaWrap){padding: 5px !important;}
+	
+	.stuSatSurvSec .ctTable__topHead .ctTableRow:first-child .ctTableRow__td{border-radius: 0 0 8px 8px !important;}
+	.stuSatSurvSec .ctTable__topHead .ctTableRow:last-child .ctTableRow__td{border-radius: 0 0 8px 8px !important;}
+
+	/* -- 수요 설문조사 demdSurv -- */
+	.demdSurvSec .comSurvTable_v1 th{padding: 8px 10px; flex: 0 0 80px; min-width: 80px;}
+	.demdSurvSec .comSurvTable_v1 td{--width:calc(100% - 80px);}
+
+	/* -- 상담 만족도 및 기관 인지도 설문조사 satAwareSurv -- */
+	.satAwareSurvSec .comSurvWrtSec__qstOpt--gridNl4 .comSurvWrtSec__colspan2{
+		grid-column: span 2;
+	}
+	/* 검색 키워드 */
+	.satAwareSurvSec .sourceNumAddCont_btn{width: 35px; height: 35px;}
+
+	/* 별점 */
+	.comSurvWrtSec__rateTit{font-size: 14px;}
+	.comSurvWrtSec__rateStar {margin: 0 auto; margin-bottom: 15px; margin-top: 10px;}
+
+	/* 개인정보수집동의 & 유의사항 */
+	.satAwareSurvSec__fin{font-size: 14px; line-height: 21px;}
+}
+
+@media (min-width: 580px){
+	.comSurvWrtSec__rateGrp{flex-direction: row; align-items: center;}
+	.comSurvWrtSec__rateStar{margin:unset; margin-bottom: 5px;}
+	.comSurvWrtSec__rateStar label{font-size: 22px; padding: 0 5px;}
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+	.comSurvWrtSec__mnTwrap{margin-bottom:50px;}
+	.comSurvWrtSec__mnTit{font-size:22px; line-height:28px;}
+	.comSurvWrtSec__mnTxt{font-size:16px; line-height:23px;}
+
+	.comSurvWrtSec__qstGrpTit{font-size: 18px; line-height: 26px;}
+	.comSurvWrtSec__qst{padding: 30px;}
+	.comSurvWrtSec__qstTit{font-size:16px; line-height:24px;}
+	.comSurvWrtSec__qstMnTxt{font-size: 15px; line-height: 23px;}
+	.comSurvWrtSec__qstOpt--grid{grid-template-columns: repeat(3, 1fr);	column-gap:80px;}
+
+	.comSurvWrtSec__qstOpt--gridMx3,
+	.comSurvWrtSec__qstOpt--gridMx3Odd{grid-template-columns: repeat(2, 1fr);}
+	.comSurvWrtSec__qstOpt--gridNl4{grid-template-columns: repeat(3, 1fr);}
+	.comSurvWrtSec__qstOpt--gridNl5{grid-template-columns: repeat(3, 1fr);}
+	.comSurvWrtSec__qstOpt--gridMx5{grid-template-columns: repeat(4, 1fr);}
+	.comSurvWrtSec__colspan3{grid-column: span 3;}
+
+	/* 리커트 척도 (Likert Scale) */
+	.comSurvWrtSec__likertScLst {gap: 2vw;}
+	.comSurvWrtSec__likertScLst label{width: 45px; height: 50px;}
+
+	/* -- 테이블 형태 v1 ( demdSurv_수요조사, stuSatSurv_수강생 만족도 설문조사 ) -- */
+	.comSurvTable_v1 th{font-size: 15px; min-height: 59px; padding: 10px 3.5%;}
+
+
+	/* ===== 별도 페이지 ===== */
+	/* -- 수강생 만족도 설문조사 -- */
+	.stuSatSurvSec.component textarea{min-height: 140px;}
+	.stuSatSurvSec .ctTable__topHead .ctTableRow .ctTableRow__th{min-height: 55px;}
+	.stuSatSurvSec .ctTable__topHead .ctTableRow .ctTableRow__td{padding: 10px;}
+
+	/* -- 상담 만족도 및 기관 인지도 설문조사 satAwareSurv -- */
+	/* 검색 키워드 */
+	.satAwareSurvSec .sourceNumAddCont_btn{width: 37px; height: 37px;}
+	
+	/* 별점 */
+	.comSurvWrtSec__rateTit{font-size: 15px;}
+
+	/* 개인정보수집동의 & 유의사항 */
+	.satAwareSurvSec__fin{font-size: 15px; line-height: 23px;}
+}
+
+@media all and (min-width:1024px){
+	.comSurvWrtSec__qst{
+		padding: 35px;
+		box-shadow: 0px 0px 7px -1px rgb(0 0 0 / 7%), 0px 0px 2px 0px rgb(0 11 34 / 16%), 0px 1px 1px 1px rgb(0 11 34 / 1%);
+	}
+	.comSurvWrtSec__qstGrpTit{font-size: 20px; line-height: 28px;}
+	.comSurvWrtSec__qstTit{font-size: 17px; line-height: 24px; margin-bottom: 20px;}
+	.comSurvWrtSec__qstMnTxt{font-size: 16px; line-height: 24px;}
+
+	.comSurvWrtSec__qstOpt{row-gap: 22px;}
+	.comSurvWrtSec__qstOpt--grid{grid-template-columns: repeat(4, 1fr); column-gap: unset;}
+
+	.comSurvWrtSec__qstOpt--gridMx3,
+	.comSurvWrtSec__qstOpt--gridMx3Odd{grid-template-columns: repeat(3, 1fr); column-gap: 20px;}
+	.comSurvWrtSec__qstOpt--gridNl4{grid-template-columns: repeat(4, 1fr);}
+	.comSurvWrtSec__qstOpt--gridNl5{grid-template-columns: repeat(4, 1fr);}
+	.comSurvWrtSec__qstOpt--gridMx5{grid-template-columns: repeat(5, 1fr); column-gap: 50px;}
+	.comSurvWrtSec__colspan3{grid-column: span 3;}
+
+	/* -- 테이블 형태 v1 ( demdSurv_수요조사, stuSatSurv_수강생 만족도 설문조사 ) -- */
+	.comSurvTable_v1 th{font-size: 16px; min-height: 61px; padding: 12px 25px;}
+
+
+	/* 리커트 척도 (Likert Scale) */
+	.comSurvWrtSec__likertScLst{gap: min(2vw, 40px);}
+	.comSurvWrtSec__likertScLst::before{content: '';}
+	.comSurvWrtSec__likertScLst label{width: 50px; height: 55px;}
+
+	/* ====== 별도 페이지 ====== */
+	/* -- 수강생 만족도 설문조사 -- */
+	.stuSatSurvSec.component textarea{min-height: 160px;}
+	.stuSatSurvSec .ctTable__topHead .ctTableRow .ctTableRow__th{min-height: 60px;}
+	.stuSatSurvSec .ctTable__topHead .ctTableRow .ctTableRow__td{padding: 15px;}
+
+	/* -- 직종별 요구조사 -- */
+	.jobDemdSurvSec .comSurvWrtSec__colspan3{grid-column: span 2;}
+	.jobDemdSurvSec .comSurvWrtSec__colspan2,
+	.jobDemdSurvSec .comSurvWrtSec__qstOpt--gridNl5 .comSurvWrtSec__colspan2{grid-column: span 1;}
+
+	/* -- 상담 만족도 및 기관 인지도 설문조사 satAwareSurv -- */
+	/* 검색 키워드 */
+	.satAwareSurvSec .sourceNumAddCont_btn{width: 39px; height: 39px;}
+
+	/* 별점 */
+	.comSurvWrtSec__rateTit{font-size: 16px;}
+	.comSurvWrtSec__rateStar{margin-bottom: 7px;}
+	
+	/* 개인정보수집동의 & 유의사항 */
+	.satAwareSurvSec__fin{font-size: 16px; line-height: 24px;}
+}
+
+@media all and (min-width:1200px){
+	.comSurvWrtSec__qst{padding: 40px;}
+
+	/* -- 테이블 형태 v1 ( demdSurv_수요조사, stuSatSurv_수강생 만족도 설문조사 ) -- */
+	.comSurvTable_v1 tr {display: table-row;}
+
+	.comSurvTable_v1 tr:nth-child(1) td:nth-child(2){border-radius: unset;}
+	.comSurvTable_v1 tr:last-child th:last-of-type{border-radius: unset;}
+
+	.comSurvTable_v1 tr:nth-child(1) th:first-child{border-radius: 12px 0 0 0;}
+	.comSurvTable_v1 tr:nth-child(1) td:last-child{border-radius: 0 12px 0 0;}
+	.comSurvTable_v1 tr:last-child th:first-child{border-radius: 0 0 0 12px;}
+	.comSurvTable_v1 tr:last-child td:last-child{border-radius: 0 0 12px 0;}
+	.comSurvTable_v1 tr:last-child td:not(:last-child){border-bottom: var(--mix_brdr_btrDkr);}
+
+	.comSurvTable_v1 th{
+		flex: unset; width: 8%; min-width: auto;
+		border-bottom: 1px solid var(--clr_smWhite);
+	}
+	.comSurvTable_v1 td{flex: unset; width: 25.3%;}
+	.comSurvTable_v1 td[colspan] {flex: unset;}
+
+	.comSurvTable_v1 .selBox--addr,
+	.comSurvTable_v1 .selBox--surv{width: auto; min-width: unset; flex:1;}
+	.comSurvTable_v1 .fxStCt .selBox--addr,
+	.comSurvTable_v1 .fxStCt .selBox--surv{width: 50%;}
+	.component .comSurvTable_v1 input[type="text"]{width: 100%;}
+
+	/* ====== 별도 페이지 ====== */
+	/* -- 상담 만족도 및 기관 인지도 설문조사 satAwareSurv -- */
+	/* 개인정보수집동의 & 유의사항 */
+	.satAwareSurvSec__fin{font-size: 17px; line-height: 25px;}
+
+	/* -- 수요 설문조사 demdSurv -- */
+	.demdSurvSec .comSurvTable_v1 th {padding:12px;}
+	.demdSurvSec .comSurvTable_v1 th span{justify-content: center;}
+}

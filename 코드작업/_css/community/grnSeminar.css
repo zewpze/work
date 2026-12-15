@@ -1,0 +1,259 @@
+
+/* 
+---------------------------------------------------------------------
+★ 파일 안내 ★
+
+- grnSeminar, grnSeminar_v css 설정
+
+- card_channel.css, jobManager.css 와 동일하게 적용된 부분이 있음
+
+- grnSeminar_v에 '세미나 신청' 문의 팝업 css가 quickConsult.css에서 파생됨
+(*수정 시 위 파일과 동일하게 수정되어야 함)
+---------------------------------------------------------------------
+*/
+
+
+/* ======= 그린세미나 목록 (grnSeminar.php) ======= */
+.grnSeminarSec__lst{
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 4%; row-gap: 40px;
+}
+.grnSeminarSec__thumb{margin-bottom: 12px;}
+.ratioBox.grnSeminarSec__thumb{position: relative; max-width: 305px; max-height: 450px; --ratio: 68 / 100; display: flex;}
+.grnSeminarSec__newMark{
+  position: absolute;
+  font-weight: 500;
+  color: #fff;
+  white-space: nowrap;
+  background-color: rgba(0 0 0 / 70%);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.grnSeminarSec__tit{
+  font-weight: 700; color: var(--clr_black_mid); margin-bottom: 10px;
+  overflow: hidden;
+	text-overflow: ellipsis;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	word-wrap: break-word;
+}
+.grnSeminarSec__txt{
+  font-weight: 500; color: var(--clr_black_exMid);
+  display: flex; align-items: center; gap: 17px; flex-wrap: wrap; row-gap: 8px;
+}
+.grnSeminarSec__txt span{position: relative; white-space: nowrap;} 
+.grnSeminarSec__txt span::after{
+  content: ''; width: 1px; height: 16px;
+  background-color: #d9d9d9;
+  position: absolute; top: 50%; right: -9px; transform: translateY(-50%);
+}
+.grnSeminarSec__txt span:last-child::after{content: none;}
+/* ============================================ */
+
+/* ======= 세미나 신청 팝업 (grnSeminar_v.php) ======= */
+#modal_grnSemAp{background-color: var(--clr_smWhite);}
+.grnSemAp__frmWrap{display: flex; flex-direction: column; row-gap: 20px;}
+.grnSemAp__agrDtlWrap{border: var(--mix_brdr_btrDkr); border-radius: 9px; background-color: #FFFFFF;}
+.grnSemAp__agrGrp{
+  border: unset; border-bottom: var(--mix_brdr_btrDkr);
+  background-color: unset; border-radius: unset;
+}
+
+/* ----- 공통 title ----- */
+.grnSemAp__frmTit{font-weight: 700; color: var(--clr_black_mid); margin-bottom: 12px;}
+
+/* ----- 폰트 설정 공통 ----- */
+.grnSemAp__frmIpt,
+.grnSemAp__frmWrt {font-weight:700; color: var(--clr_black_mid);}
+.grnSemAp__frmWrt::placeholder,
+.grnSemAp__frmIpt::placeholder{font-weight: 500; color: var(--clr_black_exMid);}
+
+/* ----- 작성란(이름,전화번호,이메일,문의내용,동의) ------ */
+.grnSemAp__frmIpt,
+.grnSemAp__frmWrtBox{
+  border: var(--mix_brdr_btrDkr); border-radius: 9px; background-color: #FFFFFF;
+  outline: none; font-family: inherit; width: 100%;
+}
+
+/* ----- 문의 , 동의체크 공통 ----- */
+.grnSemAp__frmWrtBox{height: 160px;}
+textarea.grnSemAp__frmWrt{resize: none; width: 100%;}
+textarea.grnSemAp__frmWrt::-webkit-scrollbar{width: 2px;}
+textarea.grnSemAp__frmWrt::-webkit-scrollbar-track {background: var(--mix_clr_dkr);}
+textarea.grnSemAp__frmWrt::-webkit-scrollbar-thumb {background-color: var(--clr_black_exMid);}
+
+/* ----- 문의 ----- */
+.grnSemAp__frmWrt{
+  word-break: keep-all; width: 100%; height: 100%; 
+  box-sizing: border-box; border: none;
+}
+
+/* ----- 약관동의 ----- */
+.grnSemAp__agrGrp{
+  display: flex; align-items: center; justify-content: space-between;
+  position: relative;
+}
+.grnSemAp__agrLabel span{color: var(--clr_blue_mn);}
+.grnSemAp__cheinp{display: none;}
+.grnSemAp__cheinp + .grnSemAp__agrLabel{
+  cursor: pointer;
+  position: absolute; top: 50%; transform: translateY(-50%);
+  background-image: url(../_img/com/check_icon_gray.svg);
+  background-repeat: no-repeat; background-position: center; background-size:cover;
+}
+.grnSemAp__cheinp:checked + .grnSemAp__agrLabel::after{
+  content:''; width: 22px; height: 22px;
+  background-image: url(../_img/com/check_icon_blue.svg);
+  position: absolute; left: 0; top:0;
+  background-repeat: no-repeat; background-position: center; background-size: cover;
+}
+.grnSemAp__dtlTxtGrp{font-weight: 500; color: var(--clr_black_exMid); padding: 12px 20px;}
+.grnSemAp__dtlTxt{margin-bottom: 12px;}
+.grnSemAp__dtlTxt:last-child{margin-bottom: unset;}
+.grnSemAp__dtlTxt span{font-weight: 700;}
+/* ----------------- */
+
+/* ----- 문의 등록 버튼 ----- */
+.inquiryBtn{margin-top: 30px;}
+/* ----------------- */
+/* ============================================ */
+
+@media (min-width: 580px) {
+	.grnSeminarSec__lst{grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 3%;}
+} 
+
+@media (max-width: 767px) {
+  /* ======= 그린세미나 목록 (grnSeminar.php) ======= */
+  .grnSeminarSec__thumb{margin-bottom: 8px; border-radius: 9px;}
+  .grnSeminarSec__newMark{top: 12px; left: 12px; font-size: 11px; line-height: 15px; padding: 4px 6px 3px;}
+  .grnSeminarSec__tit{font-size: 13px; line-height: 19px; height: 38px; margin-bottom: 8px;}
+  .grnSeminarSec__txt{font-size: 12px; line-height: 14px;}
+  /* ============================================ */
+
+  /* ======= 세미나 신청 팝업 (grnSeminar_v.php) ======= */
+  .grnSemAp__frmWrap{row-gap: 30px;}
+
+  /* ----- 공통 title ----- */
+  .grnSemAp__frmTit{font-size: 15px; line-height: 19px; margin-bottom: 10px;}
+
+  /* ----- 폰트 설정 공통 ----- */
+  .grnSemAp__frmIpt,
+  .grnSemAp__frmIpt::placeholder,
+  .grnSemAp__frmWrt,
+  .grnSemAp__frmWrt::placeholder,
+  .grnSemAp__agrGrp,
+  .grnSemAp__agrLabel {font-size: 14px; line-height: 21px;}
+
+  /* ----- padding 공통 ----- */
+  .grnSemAp__frmIpt,
+  .grnSemAp__agrGrp {padding:0 12px;}
+  .grnSemAp__frmWrtBox,
+  .grnSemAp__frmWrt{padding: 6px;}
+
+  /* ----- 인풋, 약관 동의 공통 height ---- */
+  .grnSemAp__frmIpt, .grnSemAp__agrGrp {height: 36px;}
+
+  /* ----- 문의 , 동의체크 공통 ----- */
+  .grnSemAp__frmWrtBox{height: 210px;}
+  
+  /* ----- 약관동의 ----- */
+  .grnSemAp__cheinp + .grnSemAp__agrLabel{width: 18px; height: 18px; right: 12px;}
+  .grnSemAp__cheinp:checked + .grnSemAp__agrLabel::after{width: 18px; height: 18px;}
+  .grnSemAp__dtlTxtGrp{padding: 10px 15px; font-size: 13px; line-height: 17px;}
+  .grnSemAp__dtlTxt{margin-bottom: 10px;}
+  /* ============================================ */
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* ======= 그린세미나 목록 (grnSeminar.php) ======= */
+  .grnSeminarSec__thumb{border-radius: 15px;}
+  .grnSeminarSec__newMark{top: 15px; left: 15px; font-size: 12px; line-height: 16px; padding: 4px 8px;}
+  .grnSeminarSec__tit{font-size: 15px; line-height: 22px; height: 44px;}
+  .grnSeminarSec__txt{font-size: 14px; line-height: 17px;}
+  /* ============================================ */
+
+
+  /* ----- 공통 title ----- */
+  .grnSemAp__frmTit{font-size: 17px; line-height: 20px;}
+
+  /* ----- 폰트 설정 공통 ----- */
+  .grnSemAp__frmIpt,
+  .grnSemAp__frmIpt::placeholder,
+  .grnSemAp__frmWrt,
+  .grnSemAp__frmWrt::placeholder,
+  .grnSemAp__agrGrp,
+  .grnSemAp__agrLabel {font-size: 15px; line-height: 23px;}
+  
+  /* ----- padding 공통 ----- */
+  .grnSemAp__frmIpt, .grnSemAp__agrGrp {padding:0 16px;}
+  .grnSemAp__frmWrtBox{padding: 8px;}
+  .grnSemAp__frmWrt{padding: 5px 8px;}
+
+  /* ----- 인풋, 약관동의 공통 height ---- */
+  .grnSemAp__frmIpt, .grnSemAp__agrGrp{height: 40px;}
+
+  /* ----- 약관동의 ----- */
+  .grnSemAp__cheinp + .grnSemAp__agrLabel{right: 16px; width: 20px; height: 20px;}
+  .grnSemAp__cheinp:checked + .grnSemAp__agrLabel::after{width: 20px; height: 20px;}
+  .grnSemAp__dtlTxtGrp{padding: 18px; font-size: 14px; line-height: 21px;}
+  /* ============================================ */
+}
+
+@media (min-width: 900px) {
+	.grnSeminarSec__lst{grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 20px;}
+}
+
+@media all and (min-width:1024px){
+  /* ======= 그린세미나 목록 (grnSeminar.php) ======= */
+  /* .grnSeminarSec__lst{row-gap: 40px;} */
+  .grnSeminarSec__thumb{border-radius: 18px;}
+  .grnSeminarSec__newMark{top: 20px; left: 20px; font-size: 14px; line-height: 18px; border-radius: 6px; padding: 4px 10px;}
+  .grnSeminarSec__tit{font-size: 16px; line-height: 24px; height: 48px;}
+  .grnSeminarSec__txt{font-size: 16px; line-height: 19px;}
+  /* ============================================ */
+
+  /* ----- 공통 title ----- */
+  .grnSemAp__frmTit{font-size: 18px; line-height: 21px;}
+
+  /* ----- 폰트 설정 공통 ----- */
+  .grnSemAp__frmIpt,
+  .grnSemAp__frmIpt::placeholder,
+  .grnSemAp__frmWrt,
+  .grnSemAp__frmWrt::placeholder,
+  .grnSemAp__agrGrp,
+  .grnSemAp__agrLabel {font-size: 16px; line-height: 25px;}
+
+  /* ----- padding 공통 ----- */
+  .grnSemAp__frmIpt, .grnSemAp__agrGrp {padding:0 18px;}
+  .grnSemAp__frmWrtBox{padding: 9px;}
+  .grnSemAp__frmWrt{padding: 5px 9px;}
+
+  /* ----- 인풋, 셀렉트 공통 height  ---- */
+  .grnSemAp__frmIpt, .grnSemAp__agrGrp{height: 42px;}
+
+  /* ----- 약관동의 ----- */
+  .grnSemAp__cheinp + .grnSemAp__agrLabel{width:22px; height: 22px; right: 18px;}
+  .grnSemAp__cheinp:checked + .grnSemAp__agrLabel::after{width:22px; height: 22px;}
+  .grnSemAp__dtlTxtGrp{padding: 20px; font-size: 16px; line-height: 25px;
+  }
+  /* ============================================ */
+}
+
+
+@media all and (min-width:1280px){
+  /* ======= 그린세미나 목록 (grnSeminar.php) ======= */
+  .grnSeminarSec__lst{row-gap: 50px;}
+  /* ============================================ */
+
+  /* ======= 세미나 신청 팝업 (grnSeminar_v.php) ======= */
+  /* ----- padding 공통 ----- */
+  .grnSemAp__frmIpt, .grnSemAp__agrGrp {padding:0 20px;}
+  .grnSemAp__frmWrtBox{padding: 10px;}
+  .grnSemAp__frmWrt{padding: 5px 10px;}
+
+  /* ----- 약관동의 ----- */
+  .grnSemAp__cheinp + .grnSemAp__agrLabel{right: 20px;}
+  /* ============================================ */
+}

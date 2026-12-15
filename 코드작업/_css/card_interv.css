@@ -1,0 +1,89 @@
+/* 
+---------------------------------------------------------------------
+
+★ 파일 안내 ★
+
+취업 인터뷰 공통 영역에 스타일을 적용합니다.
+단, 페이지별로 인터뷰 박스의 사이즈, 슬라이드의 개수 등은 달리 설정할 수 있습니다.
+따라서 인터뷰 슬라이드 스크립트는 페이지 별도로 설정합니다.
+
+<연결된 뷰>
+- mainPage.php
+- grnCrs_v3v4_common.php
+
+<인터뷰 슬라이드 스크립트>
+- mainPage.php
+- grnCrs_v3_inquiry.php
+- grnCrs_v3v4_navi.php
+
+---------------------------------------------------------------------
+*/
+
+
+.cdIntervItem{
+  background-color: white;
+  overflow: hidden;
+  position: relative;
+  display: flex; flex-direction: column;
+  width: 100%;
+}
+.cdIntervItem a{display: flex; flex-direction: column; height: 100%;}
+.cdIntervItem__img{display: flex;}
+.cdIntervItem__txtGrp{padding: 20px 30px 20px 24px; flex: 1; align-items: stretch;}
+.cdIntervItem__tit{
+  font-weight: 700; color: #000000;
+  word-break: keep-all; overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+.cdIntervItem__txt{
+  font-weight: 500; color: var(--clr_black_exMid);
+  width: 94.577%; height: auto;
+  word-break: keep-all;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+.cdIntervItem__more {
+  background-color: #d9d9d9;
+  position: absolute;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50px;
+}
+.cdIntervItem__more:hover{background-color: #cfcfcf;}
+
+/* 과정 상세 인터뷰 css랑 통일해야함 */
+
+@media (max-width: 767px) {
+  .cdIntervItem{border-radius: 9px;}
+  .cdIntervItem__txtGrp{padding: 12px; padding-right: 38px; padding-bottom: 38px;}
+  .cdIntervItem__tit{font-size: 16px; line-height: 19px; margin-bottom: 8px;}
+  .cdIntervItem__txt{font-size: 13px; line-height: 19px; -webkit-line-clamp: 3;} 
+  .cdIntervItem__more{width: 26px; height: 26px; right: 12px; bottom: 12px;}
+  .cdIntervItem__more img{width:13.8px; height: 13.8px;}
+
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .cdIntervItem{border-radius: 15px;}
+  .cdIntervItem__txtGrp{padding: 15px; padding-right: 45px;}
+  .cdIntervItem__tit{font-size: 18px; line-height: 22px; margin-bottom: 12px;}
+  .cdIntervItem__txt{font-size: 14px; line-height: 21px;}
+  .cdIntervItem__more{width: 28px; height: 28px; right: 15px; bottom: 15px;}
+  .cdIntervItem__more img{width:15px; height: 15px;}
+  .interv_aTag img{width:14px;}
+
+}
+@media (min-width: 1024px) {
+  .cdIntervItem{border-radius: 18px;}
+  .cdIntervItem__txtGrp{padding: 20px; padding-right: 52px;}
+  .cdIntervItem__tit{font-size: 20px; line-height: 25px; margin-bottom: 15px;}
+  .cdIntervItem__txt{font-size: 16px; line-height: 24px;}
+  .cdIntervItem__more{width: 32px; height: 32px; right: 20px; bottom: 20px;}
+  .cdIntervItem__more img{width:17px; height: 17px;}
+}
+
+@media all and (min-width:1280px){
+  .cdIntervItem__tit{font-size: 22px; line-height: 26px;}
+}

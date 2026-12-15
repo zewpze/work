@@ -1,0 +1,422 @@
+/* 방학특강 사전예약 css */
+
+.vacaCrsSec .comSbBnr-tp1__bg img{display: flex;}
+
+.vacaCrsSec .ctTable-tp1{margin-top: 30px;}
+.vacaCrsSec .ctTable__topHead{overflow-x: hidden;}
+
+/* .ctTableRow 내부에서 4번째 자식이 다음 줄로 가며 100% 차지하게 설정 */
+.vacaCrsSec .ctTable-tp1.ctTable__topHead--col3 .ctTableRow > *:nth-child(4) {
+  grid-column: 1 / -1; /* 첫 번째 열부터 마지막 열까지 전체 확장 */
+  width: 100%;         /* 부모 너비 기준 100% 채우기 */
+}
+.vacaCrsSec .ctTable-tp1.ctTable__topHead .ctTableRow__td{
+  padding-top: 19px !important; padding-bottom: 18px !important;
+  display: flex; align-items: center;
+}
+.vacaCrsSec .ctTable-tp1.ctTable__topHead .ctTableRow__td:not(:last-of-type){border-bottom: unset;}
+.vacaCrsSec .ctTable-tp1.ctTable__topHead .ctTableRow__td:has(.vacaCrsSec__btnGrp){padding-right: unset;}
+.vacaCrsSec .ctTable-tp1.ctTable__topHead .ctTableRow__td:has(.vacaCrsSec__tblWrap){
+  padding-top: 0 !important; padding-bottom: 20px !important;
+}
+.vacaCrsSec__btnGrp{display: flex; align-items: center; gap: 12px;}
+.vacaCrsSec__btnBig,
+.vacaCrsSec__btnSm{
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; color: #fff; border-radius: 9px;
+}
+.vacaCrsSec__btnBig{background-color: var(--clr_blue_mn);}
+.vacaCrsSec__btnSm{
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; color: #fff;
+  background-color: var(--clr_black_exMid);; border-radius: 9px;
+}
+.vacaCrsSec__tblWrap{overflow-x: auto; width: 100%;} 
+.vacaCrsSec__tblWrap::-webkit-scrollbar{height: 1.5px; cursor: pointer;}
+.vacaCrsSec__tblWrap::-webkit-scrollbar-thumb{
+  background-color: var(--clr_black_exMid); border-radius: 10px; cursor: pointer;
+}
+.vacaCrsSec__tblWrap::-webkit-scrollbar-track{background-color: var(--mix_clr_dkr);}
+
+.vacaCrsSec__tblWrap .ctTableRow{display:contents !important;}
+
+@-moz-document url-prefix() {
+  /* firefox 브라우져 css 별도 적용 */
+  .vacaCrsSec__tblWrap{
+    scrollbar-color: #cacaca; /* 스크롤바 색상 (thumb, track) */
+    scrollbar-width: thin; /* 스크롤바 너비 (auto, thin, none) */
+  }
+}
+.vacaCrsSec__tbl{
+  border-radius: 9px; background-color: var(--clr_smGray);
+  margin-bottom: 5px;
+}
+.vacaCrsSec__tbl th,
+.vacaCrsSec__tbl td{text-align: center; color: var(--clr_black_mid);}
+
+.vacaCrsSec__tbl th{font-weight: 700; padding-bottom: 18px; padding-top: 25px;}
+.vacaCrsSec__tbl td{font-weight: 500; padding-bottom: 20px;}
+.vacaCrsSec__tbl th:first-child,
+.vacaCrsSec__tbl td:first-child{padding-left: 30px;}
+
+.vacaCrsSec__tbl th:last-child,
+.vacaCrsSec__tbl td:last-child{padding-right: 30px;}
+
+.vacaCrsSec__tbl td:last-child *{text-align: right;}
+.vacaCrsSec__tbl tr:last-child td{padding-bottom:23px !important;}
+
+/* 방특 사전예약 pop up */
+.preReservPop__cont{
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  height: 100%;
+}
+.preReservPop__top{
+  padding-bottom: 10px;
+  border-bottom: 1px solid #d9d9d9;
+  display: flex; align-items: flex-end; justify-content: space-between;
+}
+.preReservPop__tit{font-weight: 700; color: var(--clr_black_mid);}
+.preReservPop__statusGrp{display: flex; align-items: center; column-gap: 15px;}
+.preReservPop__status{
+  font-weight: 700; font-size: clamp(12px, 2vw, 14px); color: #fff;
+  padding: clamp(3px, 2vw, 4px) clamp(8px, 2vw, 10px);
+  border-radius: 6px; background-color: #F24C3D;
+  display: flex; align-items: center; justify-content: center;
+}
+.preReservPop__count{display: flex; align-items: center; column-gap: 8px;}
+.preReservPop__count span{font-weight: 700; font-size: clamp(14px, 2vw, 17px); }
+.preReservPop__count span:first-child{color: var(--clr_black_exMid);}
+.preReservPop__count span:last-child{color: var(--clr_black_mid);}
+
+.preReservPop__bott{
+  margin-top: 20px;
+  display: grid; grid-template-columns: repeat(1, 1fr);
+  column-gap: 20px; row-gap: 30px;
+}
+.preReservPop__dtlGrpWrap{
+  overflow: hidden;
+  background-color: var(--clr_smGray); border-radius: 9px;
+  max-height: 600px;
+}
+.preReservPop__dtlGrp{
+  display: flex; flex-direction: column; row-gap: 20px;
+  overflow-y: auto; height: 100%;
+}
+.preReservPop__dtlGrp::-webkit-scrollbar{width: 2px;}
+.preReservPop__dtlGrp::-webkit-scrollbar-track {background: var(--mix_clr_dkr);}
+.preReservPop__dtlGrp::-webkit-scrollbar-thumb {background-color: var(--clr_black_exMid);}
+.preReservPop__dtlWrap{display: flex; flex-direction: column; row-gap: 6px;}
+.preReservPop__dtlTit,
+.preReservPop__dtlTxt{font-weight: 700; color: var(--clr_black_mid);}
+.preReservPop__dtlTxt:last-child{margin-bottom: unset;}
+.preReservPop__dtlTxt span{font-weight: 700;}
+
+.preReservPop__wrtGrp{display: flex; flex-direction: column; row-gap: 20px; position: relative;}
+.preReservPop__wrtWrap{display: flex; flex-direction: column; row-gap: 8px;}
+.preReservPop__wrtWrap input[type="text"],
+.preReservPop__wrtWrap input[type="tel"],
+.preReservPop__frmWrt{
+  border: var(--mix_brdr_btrDkr);
+  border-radius: 9px;
+  background-color: #FFFFFF;
+  outline: none;
+  font-weight: 700; color: var(--clr_black_mid); font-family: inherit;
+  width: 100%;
+}
+.preReservPop__wrtWrap input[type="text"]::placeholder,
+.preReservPop__wrtWrap input[type="tel"]::placeholder,
+.preReservPop__frmWrtBox textarea::placeholder{color: var(--clr_black_exMid);}
+.preReservPop__wrtTit{font-weight: 700; color: var(--clr_black_mid);}
+
+.preReservPop__frmWrtBox,.preReservPop__agrGrp{
+  border: var(--mix_brdr_btrDkr); border-radius: 9px; background-color: #FFFFFF;
+  outline: none; font-family: inherit; width: 100%;
+}
+.preReservPop__frmWrtBox{height: 167px;}
+textarea.preReservPop__frmWrt{
+  resize: none;
+  word-break: keep-all; width: 100%; height: 100%; 
+  box-sizing: border-box; border: none;
+}
+textarea.preReservPop__frmWrt::-webkit-scrollbar{width: 2px;}
+textarea.preReservPop__frmWrt::-webkit-scrollbar-track {background: var(--mix_clr_dkr);}
+textarea.preReservPop__frmWrt::-webkit-scrollbar-thumb {background-color: var(--clr_black_exMid);}
+
+.preReservPop__apply{
+  height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  margin: auto;
+  background-color: var(--clr_blue_mn); border-radius: 9px;
+  font-weight: 700; color: #fff;
+}
+
+.preReservPop__agrTop{
+  display: flex; align-items: center; justify-content: space-between;
+  position: relative;
+}
+.preReservPop__agrLabel{font-weight: 700; color: var(--clr_black_mid);}
+.preReservPop__agrLabel span{color: var(--clr_blue_mn);}
+.preReservPop__cheinp{display: none;}
+.preReservPop__cheinp + .preReservPop__agrLabel{
+  cursor: pointer;
+  position: absolute; top: 50%; transform: translateY(-50%);
+  background-image: url(/assets/_img/com/check_icon_gray.svg);
+  background-repeat: no-repeat; background-position: center; background-size:cover;
+}
+.preReservPop__cheinp:checked + .preReservPop__agrLabel::after{
+  content:''; width: 22px; height: 22px;
+  background-image: url(/assets/_img/com/check_icon_blue.svg);
+  position: absolute; left: 0; top:0;
+  background-repeat: no-repeat; background-position: center; background-size: cover;
+}
+.preReservPop__agrCont{
+  font-weight: 700; color: var(--clr_black_exMid);
+  border-top: var(--mix_brdr_btrDkr); line-height: 21px;
+}
+.preReserv_agrDtl_open{
+  position: absolute; right: 62px; text-decoration: underline; 
+  font-weight: 700; color: var(--clr_black_exMid);
+}
+#preReserv_agrDtl {
+  position: fixed; top: 0; left: 0; z-index: 9999;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex; align-items: center; justify-content: center;
+}
+.preReserv_agrDtl__cont{
+  width: 91.5%; max-width: 630px;
+  background-color: #fff; position: relative;  
+}
+.preReserv_agrDtl__txt{font-weight: 500; color: var(--clr_black_exMid); margin-bottom: 12px;}
+.preReserv_agrDtl__txt:last-child{margin-bottom: unset;}
+.preReserv_agrDtl__txt span{font-weight: 700;}
+.preReserv_agrDtl_close{
+  background-image: url(/assets/_img/com/comOffBtn.svg) !important;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: 14px 14px !important;
+  width: 14px !important;
+  height: 14px !important;
+  width: 14px;
+  position: absolute;
+  top: -23px !important;
+  right: 0 !important;
+  filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(7490%) hue-rotate(227deg) brightness(101%) contrast(101%);
+}
+
+
+
+@media (max-width: 767px) {
+  .vacaCrsSec__btnGrp{flex-direction: column; row-gap: 5px;}
+  .vacaCrsSec__btnBig{font-size: 12px;}
+  .vacaCrsSec__btnSm{font-size: 11px;}
+  .vacaCrsSec__btnBig,
+  .vacaCrsSec__btnSm{ padding: 7px 10px 6px 10px; border-radius: 6px; width: 100%;}
+
+  .vacaCrsSec__tbl--flex{display: flex; flex-direction: column; row-gap: 2px;}
+  .vacaCrsSec__tbl th,
+  .vacaCrsSec__tbl td{padding-right: 30px;}
+
+  .vacaCrsSec__tbl th{font-size: 13px;}
+  .vacaCrsSec__tbl td{font-size: 14px;}
+
+  .vacaCrsSec__tbl th{padding-top: 20px;}
+  .vacaCrsSec__tbl td{padding-bottom: 15px;}
+
+  .vacaCrsSec__tbl th:first-child,
+  .vacaCrsSec__tbl td:first-child{padding-left: 15px;}
+
+  .vacaCrsSec__tbl th:last-child,
+  .vacaCrsSec__tbl td:last-child{padding-right: 15px;}
+  .vacaCrsSec__tbl tr:last-child td{padding-bottom:15px !important;}
+
+  /* 방특 사전예약 pop up */
+  .preReservPop.modal.comModal1{padding: 20px;}
+  .preReservPop__tit{font-size: 16px;}
+  .preReservPop__dtlGrpWrap{padding: 12px;}
+  .preReservPop__dtlTit,
+  .preReservPop__dtlTxt,
+  .preReservPop__wrtTit{font-size: 13px;}
+  .preReservPop__dtlTxt{line-height: 21px;}
+  .preReservPop__wrtWrap input[type="text"],
+  .preReservPop__wrtWrap input[type="tel"]{height: 36px; padding: 0 12px;}
+
+  .preReservPop__wrtWrap input[type="text"],
+  .preReservPop__wrtWrap input[type="tel"],
+  .preReservPop__frmWrt,
+  .preReservPop__agrLabel,
+  .preReservPop__agrCont,
+  .preReservPop__wrtWrap input[type="text"]::placeholder,
+  .preReservPop__wrtWrap input[type="tel"]::placeholder,
+  .preReservPop__frmWrtBox textarea::placeholder{font-size: 14px;}
+
+  .preReservPop__frmWrtBox{height: 210px;}
+  .preReservPop__frmWrtBox,
+  .preReservPop__frmWrt{padding: 6px;}
+
+  .preReservPop__frmWrt,
+  .preReservPop__frmWrtBox textarea::placeholder{line-height: 21px;}
+
+  .preReservPop__apply{width: 100px; font-size: 13px;}
+
+  .preReservPop__agrTop{padding: 8px 12px;}
+  .preReservPop__cheinp + .preReservPop__agrLabel{width: 18px; height: 18px; right: 12px;}
+  .preReservPop__cheinp:checked + .preReservPop__agrLabel::after{width: 18px; height: 18px;}
+  .preReserv_agrDtl_open{font-size: 12px; right: 45px;}
+
+  .preReservPop__agrCont{padding: 10px 12px 12px 12px; line-height: 21px;}
+
+  .preReserv_agrDtl__cont{border-radius: 12px; padding: 15px;}
+  .preReserv_agrDtl__txt{font-size: 13px; line-height: 17px; margin-bottom: 10px;}
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .vacaCrsSec__btnBig{font-size: 14px;}
+  .vacaCrsSec__btnSm{font-size: 13px;}
+  .vacaCrsSec__btnBig,
+  .vacaCrsSec__btnSm{padding: 7px 15px;}
+
+  .vacaCrsSec__tbl th,
+  .vacaCrsSec__tbl td{padding-right: 50px;}
+
+  .vacaCrsSec__tbl th{font-size: 14px;}
+  .vacaCrsSec__tbl td{font-size: 15px;}
+
+  
+  .vacaCrsSec__tbl th:first-child,
+  .vacaCrsSec__tbl td:first-child{padding-left: 25px;}
+  
+  .vacaCrsSec__tbl th:last-child,
+  .vacaCrsSec__tbl td:last-child{padding-right: 25px;}
+  
+
+  /* 방특 사전예약 pop up */
+  .preReservPop.modal.comModal1{padding: 30px;}
+  .preReservPop__tit{font-size: 18px;}
+  .preReservPop__dtlGrpWrap{padding: 16px;}
+  .preReservPop__dtlTit,
+  .preReservPop__dtlTxt,
+  .preReservPop__wrtTit{font-size: 15px;}
+  .preReservPop__dtlTxt{line-height: 24px;}
+  .preReservPop__wrtWrap input[type="text"],
+  .preReservPop__wrtWrap input[type="tel"]{height: 40px; padding: 0 16px;}
+
+  .preReservPop__wrtWrap input[type="text"],
+  .preReservPop__wrtWrap input[type="tel"],
+  .preReservPop__frmWrt,
+  .preReservPop__agrLabel,
+  .preReservPop__agrCont,
+  .preReservPop__wrtWrap input[type="text"]::placeholder,
+  .preReservPop__wrtWrap input[type="tel"]::placeholder,
+  .preReservPop__frmWrtBox textarea::placeholder{font-size: 15px;}
+
+  .preReservPop__frmWrtBox{padding: 8px;}
+  .preReservPop__frmWrt{padding: 5px 8px;}
+
+  .preReservPop__frmWrt,
+  .preReservPop__frmWrtBox textarea::placeholder{line-height: 23px;}
+
+  .preReservPop__apply{width: 120px; font-size: 14px;}
+
+  .preReservPop__agrTop{padding: 11px 16px;}
+  .preReserv_agrDtl_open{font-size: 13px;}
+  .preReservPop__cheinp + .preReservPop__agrLabel{right: 16px; width: 20px; height: 20px;}
+  .preReservPop__cheinp:checked + .preReservPop__agrLabel::after{width: 20px; height: 20px;}
+
+  .preReservPop__agrCont{padding: 12px 16px 14px 16px; line-height: 23px;}
+
+  .preReserv_agrDtl__cont{border-radius: 15px; padding: 18px;}
+  .preReserv_agrDtl__txt{font-size: 14px; line-height: 21px;}
+}
+
+
+@media (min-width: 900px) {
+  .preReservPop__bott{grid-template-columns: repeat(2, 1fr); height: calc(100% - 59px);}
+  .preReservPop__dtlGrpWrap{padding: 16px; padding-right: 10px;}
+  .preReservPop__dtlGrp{padding-right: 6px;}
+}
+
+
+@media (min-width: 1024px) {
+  .vacaCrsSec__btnBig{font-size: 15px; height: 34px;}
+  .vacaCrsSec__btnSm{font-size: 14px; height: 32px;}
+  .vacaCrsSec__btnBig,
+  .vacaCrsSec__btnSm{line-height:18px; padding: 8px 15px;}
+
+  .vacaCrsSec__tbl th,
+  .vacaCrsSec__tbl td{padding-right: 80px;}
+
+  .vacaCrsSec__tbl th{font-size: 16px;}
+  .vacaCrsSec__tbl td{font-size: 17px;}
+
+
+  /* 방특 사전예약 pop up */
+  .preReservPop.modal.comModal1{padding: 40px;}
+  .preReservPop__tit{font-size: 23px;}
+  .preReservPop__dtlGrpWrap{padding: 18px; padding-right: 10px;}
+  .preReservPop__dtlGrp{padding-right: 8px;}
+  .preReservPop__dtlTit,
+  .preReservPop__dtlTxt,
+  .preReservPop__wrtTit{font-size: 16px;}
+  .preReservPop__dtlTxt{line-height: 27px;}
+  .preReservPop__wrtWrap input[type="text"],
+  .preReservPop__wrtWrap input[type="tel"]{height: 42px; padding: 0 18px;}
+
+  .preReservPop__wrtWrap input[type="text"],
+  .preReservPop__wrtWrap input[type="tel"],
+  .preReservPop__frmWrt,
+  .preReservPop__agrLabel,
+  .preReservPop__agrCont,
+  .preReservPop__wrtWrap input[type="text"]::placeholder,
+  .preReservPop__wrtWrap input[type="tel"]::placeholder,
+  .preReservPop__frmWrtBox textarea::placeholder{font-size: 16px;}
+
+  .preReservPop__frmWrtBox{padding: 9px;}
+  .preReservPop__frmWrt{padding: 5px 9px;}
+
+  .preReservPop__frmWrt,
+  .preReservPop__frmWrtBox textarea::placeholder{line-height: 24px;}
+
+  .preReservPop__apply{width: 140px; height: 40px; font-size: 15px;}
+
+  .preReservPop__agrTop{padding: 11px 18px;}
+  .preReserv_agrDtl_open{font-size: 14px;}
+  .preReservPop__cheinp + .preReservPop__agrLabel{width:22px; height: 22px; right: 18px;}
+  .preReservPop__cheinp:checked + .preReservPop__agrLabel::after{width:22px; height: 22px;}
+
+  .preReservPop__agrCont{padding: 12px 18px 15px 18px; line-height: 25px;}
+
+  .preReserv_agrDtl__cont{border-radius: 18px; padding: 25px;}
+  .preReserv_agrDtl__txt{font-size: 16px; line-height: 25px;}
+}
+
+
+@media (min-width: 1280px) {
+  .vacaCrsSec__tbl th,
+  .vacaCrsSec__tbl td{padding-right: 100px;}
+
+  /* 방특 사전예약 pop up */
+  .preReservPop__dtlGrpWrap{padding: 20px; padding-right: 10px;}
+  .preReservPop__dtlGrp{padding-right: 10px;}
+  .preReservPop__dtlTit,
+  .preReservPop__dtlTxt,
+  .preReservPop__wrtTit{font-size: 16px;}
+  .preReservPop__wrtWrap input[type="text"],
+  .preReservPop__wrtWrap input[type="tel"]{padding: 0 20px;}
+
+  .preReservPop__frmWrtBox{padding: 10px;}
+  .preReservPop__frmWrt{padding: 5px 10px;}
+
+  .preReservPop__agrTop{padding: 11px 20px;}
+  .preReservPop__cheinp + .preReservPop__agrLabel{right: 20px;}
+
+  .preReservPop__agrCont{padding: 12px 20px 15px 20px;}
+}
+
+
+@media (min-width: 1400px) {
+  .vacaCrsSec__tbl th,
+  .vacaCrsSec__tbl td{padding-right: 140px;}
+}

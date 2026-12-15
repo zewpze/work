@@ -1,0 +1,98 @@
+/* 강사 박스*/
+.instIntroGrpWrap{margin-top: 40px; width: 100%;}
+.srchFiltWrap + .instIntroGrpWrap{margin-top: 40px !important;}
+.instIntroGrp{display: grid; column-gap: 20px; row-gap: 50px;}
+.instIntro {
+  background-color: var(--clr_smGray); border-radius: 20px;
+  display: flex; flex-direction: column; justify-content: space-between; align-items: normal;
+  cursor: pointer; width: 100%; min-width: 0;
+}
+.instIntro__row1{ display: flex; justify-content: space-between; margin-bottom: 23px;}
+.instIntro__row1TitCate{
+  font-size: 15px; font-weight: 700; text-align: center;
+  color: var(--clr_blue_mn); border: var(--brdr_blue); border-radius: 30px;
+  width: fit-content; height: clamp(29px, 2vw, 32px);
+  margin-bottom: 12px; padding: 0px 14px;
+  display: flex; align-items: center; justify-content: center;
+}
+.instIntro__row1TitName{font-weight: 700; color: var(--clr_black_mid); white-space: nowrap;}
+.instIntro__row1Img{width: clamp(80px, 2vw, 90px); height: clamp(80px, 2vw, 90px); overflow: hidden; border-radius: 50%;}
+
+.instIntro__row2{display: flex; flex-direction: column; row-gap: 8px; margin-bottom: 20px;}
+.instIntro__row2Cont {
+  display: flex; align-items: center; column-gap: 8px;
+  font-size: 16px; line-height: 22px;
+}
+.instIntro__row2Cont--pres{font-weight: 700;}
+.instIntro__row2Cont--prev{font-weight: 500;}
+.instIntro__row2Cont span:first-child {
+  background-color: white; border-radius: 6px; 
+  font-size: clamp(12px, 2vw, 15px); font-weight: 500; color: var(--clr_blue_mn); text-align: center;
+  width: 26px; height: 26px;
+  display: flex; align-items: center; justify-content: center;
+}
+.instIntro__row2Cont span:last-child{
+  display: block; white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis; flex: 1;
+  font-size: clamp(14px, 2vw, 17px);
+}
+
+.instIntro__row3{ border-top: 1px solid #D9D9D9; padding-top: 20px; margin-bottom: 23px;}
+.instIntro__row3Tit{
+  font-size:  (15px, 2vw, 17px); font-weight: 500; color: var(--clr_blue_mn);
+  margin-bottom: 6px;
+}
+
+.instIntro__row3Txt{
+  font-size:  clamp(14px, 2vw, 16px); font-weight: 500; color: var(--clr_black_mid);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2; /* 라인수 */
+  -webkit-box-orient: vertical;
+  word-wrap:break-word;
+  line-height: 1.5em;
+  height: 2.8em;
+}
+.instIntro__row4{display: flex; justify-content: center;}
+
+
+@media (max-width: 639px) { .instIntroGrp{grid-template-columns: repeat(1, 1fr)}}
+
+@media (min-width: 640px) and (max-width: 767px) {
+  .instIntroGrp{grid-template-columns: repeat(2, 1fr);}
+}
+
+@media (max-width: 767px) {
+  /* 강사 박스*/
+  .instIntroGrpWrap{margin-top: 30px;}
+  .instIntro {padding: 15px;}
+  .instIntro__row1TitCate{font-size: 13px; height: auto; padding: 5px 12px;}
+  .instIntro__row1TitName{font-size: 20px;}
+  .instIntro__row2Cont span:first-child{width: 22px; height: 22px; font-size: 12px;}
+  .instIntro__row2Cont span:last-child{font-size: 14px;}
+  .instIntro__row3Tit{font-size: 15px;}
+  .instIntro__row3Txt {font-size: 14px;}
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* 강사 박스*/
+  .instIntroGrp{grid-template-columns: repeat(2, 1fr);}
+
+  .instIntro{padding: 18px;}
+  .instIntro__row1TitName{font-size: 24px;}
+}
+
+@media all and (min-width:1024px) {
+  /* 강사 박스*/
+  .instIntroGrp{grid-template-columns: repeat(3, 1fr);}
+  .instIntro{padding: 20px;}
+  .instIntro__row1TitName{font-size: clamp(26px, 2vw, 30px);}
+  .instIntro__row1Img{width: clamp(95px, 2vw, 104px); height: clamp(95px, 2vw, 104px);}
+
+  .instIntro__row2Cont {height: 26px;}
+}
+
+@media all and (min-width:1280px) {
+  .instIntroGrp{grid-template-columns: repeat(4, 1fr);}
+}

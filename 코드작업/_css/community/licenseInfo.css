@@ -1,0 +1,271 @@
+
+/* 
+font-size 사이즈 설정
+13px - 14px - 16px
+14px - 16px - 18px
+16px - 18px - 20px - 22~23px
+*/
+
+
+/* ----- bg 설정 ----- */
+.licInfoSec__licTab2 .licInfoSec__comBnr{background-color: var(--crs_tp_IT);   }
+.licInfoSec__licTab3 .licInfoSec__comBnr{background-color: var(--crs_tp_UIUX); }
+.licInfoSec__licTab4 .licInfoSec__comBnr{background-color: var(--crs_tp_edit); }
+.licInfoSec__licTab5 .licInfoSec__comBnr{background-color: var(--crs_tp_arch); }
+.licInfoSec__licTab6 .licInfoSec__comBnr{background-color: var(--crs_tp_video);}
+.licInfoSec__licTab7 .licInfoSec__comBnr{background-color: var(--crs_tp_acct); }
+/* ------------------------------- */
+
+
+/* ----- 공통 설정 ----- */
+.licInfoSec .comTab03Wrap{margin-bottom: 50px;}
+.licInfoSec__comCont{display: grid; grid-template-columns: repeat(2, 1fr);}
+.licInfoSec__comItem{
+  border-radius: 9px; overflow: hidden; word-break: keep-all;
+  display: flex; flex-direction: column;
+}
+.licInfoSec__comBnr{position: relative; height: 180px; display: flex; align-items: center; justify-content: flex-start;}
+.licInfoSec__comBnrTxtGrp{
+  position: absolute; top: 50%;
+  transform: translateY(-50%);
+  display: flex; flex-direction: column; row-gap: 15px;
+}
+.licInfoSec__comBnrTit{font-weight: 700; color: #fff;}
+.licInfoSec__comBnrTxt{font-weight: 500; color: #fff;}
+.licInfoSec__comBnrTxt span{display: block;}
+.licInfoSec__comBnrBg{display: none;}
+
+.licInfoSec__comLst{
+  border-right: var(--mix_brdr_btrDkr); border-left: var(--mix_brdr_btrDkr);
+  border-bottom: var(--mix_brdr_btrDkr); border-radius: 0 0 9px 9px;
+  display: flex; flex-direction: column; row-gap: 28px; flex: 1;
+}
+.licInfoSec__comLst > li{display: flex; flex-direction: column; row-gap: 8px;}
+.licInfoSec__comLstTit{font-weight: 700; color: var(--clr_black_mn);}
+.licInfoSec__comLstTxt{font-weight: 500; color: var(--clr_black_exMid);}
+.licInfoSec__comLstTxt--split{display: flex; align-items: center; gap: 21px;}
+.licInfoSec__comLstTxt--split span{position: relative;}
+.licInfoSec__comLstTxt--split span::after{
+  content: ''; width: 1px; height: 18px;
+  background-color: #D9D9D9;
+  position: absolute; top: 50%; right: -11px; transform: translateY(-50%);
+}
+.licInfoSec__comLstTxt--split span:last-child::after{content: none;}
+.licInfoSec__comLstTxt--blue{font-weight: 700; color: var(--clr_blue_mn);}
+.licInfoSec__comLstTxt--black{color: var(--clr_black_mn);}
+.licInfoSec__comDtl{display: flex; flex-direction: column; row-gap: 20px;}
+.licInfoSec__comDtl > li{display: flex; align-items: flex-start; column-gap: 10px;}
+.licInfoSec__comDtl > li .licInfoSec__comLstTxt:last-child{
+  display: flex; flex-direction: column; row-gap: 3px;
+}
+.licInfoSec__comToGo{margin: 0 auto;}
+/* ------------------------------- */
+
+/* ----- 자격증 일정 ----- */
+/* licInfoSec__tbl02 */
+.licInfoSec__tblGrpWrap{display: flex; flex-direction: column; row-gap: 50px;}
+
+
+.licInfoSec__tblScrl{
+  width: calc(100% + 2px);
+  margin-left: -1px;
+  padding: 1px;
+  padding-bottom: 5px;
+  margin-bottom: 15px; 
+  overflow-x: auto;
+}
+.licInfoSec__tblScrl:only-child,
+.licInfoSec__tblScrl:last-child{margin-bottom: unset;}
+.licInfoSec__tblScrl::-webkit-scrollbar{height: 2px; border-radius: 3px;}
+.licInfoSec__tblScrl::-webkit-scrollbar-track {background: var(--mix_clr_dkr);}
+.licInfoSec__tblScrl::-webkit-scrollbar-thumb {background-color: var(--clr_black_exMid);}
+.licInfoSec__tbl{
+  box-shadow: 0 0px 0px 1px #D9D9D9; overflow: hidden; border-radius: 9px;
+  min-width: 450px;
+}
+
+.licInfoSec__tbl--bgWht,
+td.licInfoSec__tbl--bgWht{background-color: #fff !important;}
+.licInfoSec__tbl--bgGray,
+.licInfoSec__tbl--bgGray td:not(.licInfoSec__tbl--bgWht){background-color: var(--clr_smGray) !important;}
+.licInfoSec__tbl--clrRed{color: #FF402E;}
+.licInfoSec__tbl--clrGray{color: var(--clr_black_exMid);}
+
+.licInfoSec__tbl thead th{height: 60px;}
+
+.licInfoSec__tbl thead th,
+.licInfoSec__tbl tbody th,
+.licInfoSec__tbl tbody td{
+  border-bottom: 1px solid #D9D9D9;
+  border-right: 1px solid #D9D9D9;
+  padding: 6px 8px; word-break: keep-all; text-align: center;
+}
+
+.licInfoSec__tbl thead th,
+.licInfoSec__tbl tbody th{
+  font-weight: 700; color: var(--clr_blue_mn);
+  background-color: #E5F2FF; 
+}
+.licInfoSec__tbl tbody td{
+  font-weight: 500; color: var(--clr_black_mid); height: 50px;
+  background-color: #fff;
+}
+.licInfoSec__tbl thead th:last-child,
+.licInfoSec__tbl tbody td:last-child:not(:only-child){border-right: unset;}
+.licInfoSec__tbl tbody tr:last-child > *{border-bottom: unset;}
+.licInfoSec__tblTxt_flex{
+  display: flex; flex-direction: column; row-gap: 12px;
+}
+.licInfoSec__tblTxt_split{
+  display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: center;
+  column-gap: 17px; row-gap: 11px;
+}
+.licInfoSec__tblTxt_split > span{position: relative;}
+.licInfoSec__tblTxt_split > span::after{
+  content: ''; width: 1px; height: 16px; background-color: #D9D9D9;
+  position: absolute;
+  top: 50%; right: -9px; transform: translateY(-50%);
+}
+.licInfoSec__tblTxt_split > span:last-child::after{
+  content: none;
+}
+.licInfoSec__tblSbTxtGrp{
+  margin-bottom: 20px; margin-top: 20px;
+  display: flex; flex-direction: column; row-gap: 12px;
+}
+.licInfoSec__tblSbTxt{font-weight: 500; color: var(--clr_black_exMid);}
+.licInfoSec__tblSbTxt:has(span){
+  display: flex; align-items: center;
+  column-gap: 21px; row-gap: 10px;
+  flex-wrap: wrap;
+}
+.licInfoSec__tblSbTxt span{position: relative;}
+.licInfoSec__tblSbTxt span::after{
+  content: ''; width: 1px; height: 16px; background-color: #d9d9d9;
+  position: absolute; top: 50%; right: -11px; transform: translateY(-50%);
+}
+.licInfoSec__tblSbTxt span:last-child::after{content: none;}
+
+.licInfoSec__tblBtnGrp{
+  margin-top: 20px;
+  display: flex; justify-content: flex-end; column-gap: 12px;
+}
+
+.licInfoSec__tbl02 thead th[colspan="3"],
+.licInfoSec__tbl03 thead th[colspan="3"],
+.licInfoSec__tbl04 thead tr:first-child th{height: 40px;}
+
+.licInfoSec__tbl06 tbody td,
+.licInfoSec__tbl09 tbody td,
+.licInfoSec__tbl11 tbody td,
+.licInfoSec__tbl13 tbody td,
+.licInfoSec__tbl15 tbody td,
+.licInfoSec__tbl17 tbody td,
+.licInfoSec__tbl19 tbody td{height: 120px;}
+
+.licInfoSec__tbl03 .licInfoSec__tbl--bgGray{height: 100px;}
+
+.licInfoSec__tbl07 {min-width: unset;}
+.licInfoSec__tbl07 tbody td[rowspan="2"],
+.licInfoSec__tbl08 tbody td[rowspan="8"],
+.licInfoSec__tbl10 tbody td[rowspan="6"],
+.licInfoSec__tbl12 tbody td[rowspan="6"],
+.licInfoSec__tbl14 tbody td[rowspan="12"],
+.licInfoSec__tbl16 tbody td[rowspan="4"],
+.licInfoSec__tbl18 tbody td[rowspan="12"]{border-bottom: unset;}
+/* ------------------------------- */
+
+
+@media (max-width: 767px) {
+  /* ----- 공통 설정 ----- */
+  .licInfoSec .comTab03Wrap{margin-bottom: 40px;}
+  .licInfoSec__comCont{grid-template-columns: repeat(1, 1fr); row-gap: 30px;}
+  .licInfoSec__comBnrTxtGrp{row-gap: 12px; left: 15px;}
+  .licInfoSec__comBnrTit{font-size: 16px; line-height: 24px;}
+  .licInfoSec__comBnrTxt{font-size: 14px; line-height: 21px;}
+
+  .licInfoSec__comLst{row-gap: 20px; padding: 15px;}
+  .licInfoSec__comLstTit,
+  .licInfoSec__comLstTxt{font-size: 14px;}
+  .licInfoSec__comLstTxt{line-height: 21px;}
+  .licInfoSec__comDtl{row-gap: 15px;}
+
+  .licInfoSec__comToGo{margin-top: 40px;}
+  /* ------------------------------- */
+
+  /* ----- 자격증 일정 ----- */
+  .licInfoSec__tblSbTxt{font-size: 13px; line-height: 19px;}
+  .licInfoSec__tbl thead th{height: 50px;}
+  .licInfoSec__tbl tbody td{height: 45px;}
+  .licInfoSec__tbl thead th,
+  .licInfoSec__tbl tbody th,
+  .licInfoSec__tbl tbody td{font-size: 13px; padding: 10px 8px;}
+  .licInfoSec__tbl tbody th span{display: block;}
+  .licInfoSec__tblTxt_flex{row-gap: 8px;}
+  .licInfoSec__tblTxt_split{flex-direction: column; row-gap: 8px;}
+  .licInfoSec__tblTxt_split > span::after{content: none;}
+  /* ------------------------------- */
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* ----- 공통 설정 ----- */
+  .licInfoSec__comCont{row-gap: 40px; column-gap: clamp(15px, 2vw, 20px);}
+  .licInfoSec__comBnrTxtGrp{left: 15px;}
+  .licInfoSec__comBnrTit{font-size: 18px; line-height: 25px;}
+  .licInfoSec__comBnrTxt{font-size: 15px; line-height: 22px;}
+
+  .licInfoSec__comLst{padding: 15px;}
+  .licInfoSec__comLstTit,
+  .licInfoSec__comLstTxt{font-size: 16px;}
+  .licInfoSec__comLstTxt{line-height: 24px;}
+
+  .licInfoSec__comToGo{margin-top: 60px;}
+  /* ------------------------------- */
+  
+  /* ----- 자격증 일정 ----- */
+  .licInfoSec__tblSbTxt{font-size: 14px; line-height: 19px;}
+  .licInfoSec__tbl thead th,
+  .licInfoSec__tbl tbody th,
+  .licInfoSec__tbl tbody td{font-size: 14px;}
+  .licInfoSec__tblTxt_flex{row-gap: 8px;}
+  .licInfoSec__tblTxt_split{flex-direction: column; row-gap: 8px;}
+  .licInfoSec__tblTxt_split > span::after{content: none;}
+}
+
+@media (min-width: 1024px) {
+  /* ----- 공통 설정 ----- */
+  .licInfoSec__comCont{row-gap: 50px; column-gap: clamp(20px, 2vw, 30px);}
+  .licInfoSec__comBnr{height: 220px;}
+  .licInfoSec__comBnrTxtGrp{left: 20px;}
+  .licInfoSec__comBnrTit{font-size: 20px; line-height: 25px;}
+  .licInfoSec__comBnrTxt{font-size: 17px; line-height: 25px;}
+  .licInfoSec__comBnrBg{display: flex; justify-content: flex-end;}
+  .licInfoSec__comBnrBg img{width: 85%;}
+
+  .licInfoSec__comLst{padding: 20px;}
+  .licInfoSec__comLstTit,
+  .licInfoSec__comLstTxt{font-size: 18px;}
+  .licInfoSec__comLstTxt{line-height: 26px;}
+
+  .licInfoSec__comToGo{margin-top: 80px;}
+  /* ------------------------------- */
+  
+  /* ----- 자격증 일정 ----- */
+  .licInfoSec__tblSbTxt{font-size: 16px; line-height: 19px;}
+  .licInfoSec__tbl thead th,
+  .licInfoSec__tbl tbody th,
+  .licInfoSec__tbl tbody td{font-size: 16px;}
+  /* ------------------------------- */
+}
+
+@media (min-width: 1280px) {
+  /* ----- 공통 설정 ----- */
+  .licInfoSec__comBnr{height: 240px;}
+  .licInfoSec__comBnrTxtGrp{left: 25px;}
+  .licInfoSec__comBnrTit{font-size: 23px;}
+  .licInfoSec__comBnrBg img{width: 100%;}
+
+  .licInfoSec__comLst{padding: 25px;}
+  /* ------------------------------- */
+}

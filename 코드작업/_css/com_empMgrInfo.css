@@ -1,0 +1,97 @@
+/* 
+---------------------------------------------------------------------
+
+★ 파일 안내 ★
+
+취업지원실 연락처 영역에 사용되는 공통 css입니다.
+(예: https://renew.greenart.co.kr/jobcenter/jobSupport)
+
+---------------------------------------------------------------------
+*/
+/* ======= 취업지원실 정보 ======= */
+.comEmpMgrInfo{margin-top: 60px;}
+.comEmpMgrInfo__lstWrap{display: grid;}
+.comEmpMgrInfo__lst{border-bottom: var(--mix_brdr_btrDkr);	border-right: var(--mix_brdr_btrDkr);}
+.comEmpMgrInfo__th,
+.comEmpMgrInfo__td{display: flex; align-items: center; justify-content: flex-start;}
+.comEmpMgrInfo__th{
+	background-color: var(--clr_smWhite); height: 51px;
+	gap: 17px; color: var(--clr_black_mid);
+}
+.comEmpMgrInfo__th span:first-child{position: relative; font-weight: 700;}
+.comEmpMgrInfo__th span:first-child::after{
+	content:''; width: 1px; height: 18px;
+	background-color: #d9d9d9;
+	position: absolute; top: 50%; right: -9px; transform: translateY(-50%);
+}
+.comEmpMgrInfo__td{
+	background-color: #fff; height: 48px;
+	font-weight: 500; color: var(--clr_black_exMid);
+}
+
+
+@media (max-width: 479px) {
+	.comEmpMgrInfo__lstWrap{grid-template-columns: repeat(1, 1fr);}
+	.comEmpMgrInfo__lstWrap > .comEmpMgrInfo__lst:nth-child(-n+1) {
+		border-top: var(--mix_brdr_btrDkr);}
+	.comEmpMgrInfo__lstWrap > .comEmpMgrInfo__lst:nth-child(1n+1) {
+		border-left: var(--mix_brdr_btrDkr);}
+}
+
+
+@media (min-width: 480px) and (max-width: 767px) {
+	.comEmpMgrInfo__lstWrap{grid-template-columns: repeat(2, 1fr);}
+	.comEmpMgrInfo__lstWrap > .comEmpMgrInfo__lst:nth-child(-n+2) {
+		border-top: var(--mix_brdr_btrDkr);}
+	.comEmpMgrInfo__lstWrap > .comEmpMgrInfo__lst:nth-child(2n+1) {
+		border-left: var(--mix_brdr_btrDkr);}
+}
+@media (max-width: 767px) {
+	.comEmpMgrInfo{margin-top: 40px;}
+	.comEmpMgrInfo__th, .comEmpMgrInfo__td{padding: 0 12px;}
+	.comEmpMgrInfo__th{gap: 15px; height:48px;}
+	.comEmpMgrInfo__th span{font-size: 14px; line-height: 19px;}
+	.comEmpMgrInfo__td{font-size: 15px; line-height: 19px; height: 45px;}
+/* --------------------------- */
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+	.comEmpMgrInfo__lstWrap{grid-template-columns: repeat(3, 1fr);}
+	.comEmpMgrInfo__lstWrap > .comEmpMgrInfo__lst:nth-child(-n+3) {
+	border-top: var(--mix_brdr_btrDkr);}
+	.comEmpMgrInfo__lstWrap > .comEmpMgrInfo__lst:nth-child(3n+1) {
+	border-left: var(--mix_brdr_btrDkr);}
+	.comEmpMgrInfo__th, .comEmpMgrInfo__td{padding: 0 15px;}
+	.comEmpMgrInfo__th span{font-size: 15px; line-height: 20px;}
+	.comEmpMgrInfo__td{font-size: 17px; line-height: 21px;}
+	/* --------------------------- */
+}
+@media (min-width: 1024px) {
+	.comEmpMgrInfo__th, .comEmpMgrInfo__td{padding: 0 20px;}
+	.comEmpMgrInfo__th span{font-size: 16px; line-height: 21px;}
+	.comEmpMgrInfo__td{font-size: 18px; line-height: 22px;}
+	/* --------------------------- */
+}
+
+@media (min-width: 1024px) and (max-width: 1199px) {
+	.comEmpMgrInfo__lstWrap{grid-template-columns: repeat(3, 1fr);}
+	.comEmpMgrInfo__lstWrap > .comEmpMgrInfo__lst:nth-child(-n+3) {
+		border-top: var(--mix_brdr_btrDkr);}
+	.comEmpMgrInfo__lstWrap > .comEmpMgrInfo__lst:nth-child(3n+1) {
+		border-left: var(--mix_brdr_btrDkr);}
+}
+
+@media all and (min-width: 1200px){
+	.comEmpMgrInfo__lstWrap{grid-template-columns: repeat(4, 1fr);}
+	.comEmpMgrInfo__lstWrap > .comEmpMgrInfo__lst:nth-child(-n+4) {
+		border-top: var(--mix_brdr_btrDkr);}
+	.comEmpMgrInfo__lstWrap > .comEmpMgrInfo__lst:nth-child(4n+1) {
+		border-left: var(--mix_brdr_btrDkr);}
+	.comEmpMgrInfo__th span{font-size: 18px; line-height: 21px;}
+	.comEmpMgrInfo__td{font-size: 20px; line-height: 24px;}
+	/* --------------------------- */
+}
+
+@media all and (min-width: 1400px){
+	.comEmpMgrInfo__th, .comEmpMgrInfo__td{padding: 0 30px;}
+	
+}

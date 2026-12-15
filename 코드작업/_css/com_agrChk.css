@@ -1,0 +1,59 @@
+/* 
+---------------------------------------------------------------------
+★ 파일 안내 ★
+
+- 문의 폼 하단에 동의 체크 영역에 적용됩니다.
+- 적용 페이지 : 회원가입, sns로그인, 온라인결제 
+
+[기타]
+max-width:1080px; → 박스 최대 너비 : 530px / max-width:1280px; → 박스 최대 너비 : 630px 
+---------------------------------------------------------------------
+*/
+
+/* ----- 개인정보처리방침 ----- */
+.privacyDtlPop{text-decoration: underline;}
+/* --------------------------- */
+
+/* -------이용약관 동의------- */
+.agrChkFlds{margin-top: 30px;}
+.agrChklstGrp{display: flex; flex-direction: column; row-gap: 18px;}
+.agrChklst{color: var(--clr_black_mn);}
+.agrChklst--flex{display: flex; align-items: center; justify-content: space-between;}
+.agrChklst label{display: flex; align-items: center; justify-content: flex-start; gap: 12px;}
+.agrChklst label input{cursor: pointer;}
+.agrChklst label .agrChklst__tit{font-weight: 400;}
+.agrChklst--blue{color: var(--clr_blue_mn);}
+.agrChklst--bold label .agrChklst__tit{font-weight: 700;}
+.agrChklst--cont{
+  display:flex; flex-direction: column; row-gap: 10px;
+  margin-top: 10px; padding: 20px;
+  color: var(--clr_black_ex); font-weight: 400;
+  background-color: var(--clr_smWhite);
+  border: var(--mix_brdr_btrDkr); border-radius: 9px;
+}
+.agrChklst--cont p{font-size: 14px; line-height: 19px;}
+.agrChklst--dtl{
+  display: flex; align-items: center; gap: 5px;
+  color: inherit; font-size: 14px; color: #888;
+}
+.agrChklst--dtl span{height: 12px; display: flex;}
+.agrChklst--dtl span img{height: 100%; object-fit: cover;}
+
+@media (max-width: 767px) {
+  /* 이용약관 동의 */
+  .agrChklstGrp{row-gap: 16px;}
+  .agrChklst label .agrChklst__tit{font-size: 14px; margin-top:unset;}
+  .agrChklst--cont{padding: 15px;}
+  .agrChklst--cont p{font-size: 13px; line-height: 18px;}
+  .agrChklst--dtl{font-size: 12px;}
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+ /* 이용약관 동의 */
+  .agrChklst label .agrChklst__tit{font-size: 15px;}
+}
+
+@media all and (min-width:1024px) {
+  /* 이용약관 동의 */
+  .agrChklst label .agrChklst__tit{font-size: 16px; height: 20px;}
+}

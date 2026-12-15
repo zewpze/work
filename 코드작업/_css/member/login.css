@@ -1,0 +1,227 @@
+.loginSec{height: 100%; min-height: 100vh; display: flex; align-items: flex-start; justify-content: center;}
+.loginSec .comWrap{max-width: 420px; margin-top: 10vh; margin-bottom: 10vh;}
+.loginSec__logo{display: flex; align-items: center; justify-content: center;}
+.loginSec__logo img{width: auto; height: 100%; }
+.loginSec--find .loginSec__logo,
+.loginSec--result .loginSec__logo{margin-bottom: 30px;}
+.loginSec .comTab02Scroll{margin-bottom: 50px;}
+.loginSec .comTab02 {gap: unset !important; width: 100%;}
+.loginSec .comTab02__lst{flex: 1; text-align: center;}
+.loginSec .comTab02__lst.lstActive, .loginSec.comTab02__lst:has(a):hover{color: var(--clr_black_mid);}
+.loginSec__wrtGrp{display: flex; flex-direction: column; row-gap: 18px;}
+.loginSec__wrt{
+  border-bottom: var(--mix_brdr_btrDkr);
+  display: flex; align-items: center; justify-content: flex-start;
+}
+.loginSec__wrt input[type="text"],
+.loginSec__wrt input[type="password"],
+.loginSec__wrt input[type="email"],
+.loginSec__wrt input[type="tel"]{
+  width:calc(100% - 25px);
+  border: unset !important; border-radius: unset !important; background-color: unset;
+  font-size: 16px; font-weight: 700; line-height: 19px; color: var(--clr_black_mid);
+  padding: unset; height: 43px;
+}
+.loginSec__wrt input[type="text"]::placeholder,
+.loginSec__wrt input[type="password"]::placeholder,
+.loginSec__wrt input[type="email"]::placeholder,
+.loginSec__wrt input[type="tel"]::placeholder{
+  font-size: inherit; font-weight: 500; color: var(--clr_black_exMid) !important;
+  padding: unset; height: 43px;
+}
+.loginSec__wrt input:-webkit-autofill,
+.loginSec__wrt input:-webkit-autofill:hover, 
+.loginSec__wrt input:-webkit-autofill:focus,
+.loginSec__wrt input:-webkit-autofill:active {
+  font-weight: 700 !important;
+}
+.component .loginSec__saveId input[type="checkbox"]{width: 16px; height: 16px;}
+.loginSec_pwdTog{
+  background-image: url(../_img/login/wrt_show.svg);
+  background-repeat: no-repeat;
+  width: 21px; height: 14px;  
+}
+.loginSec_pwdTog[aria-pressed="true"]{
+  background-image: url(../_img/login/wrt_hide.svg);
+  background-repeat: no-repeat;
+  width: 21px; height: 16px;
+}
+.loginSec__saveId{
+  font-size: 12px !important; font-weight: 500; line-height: 14px; color: var(--clr_black_exMid);
+  display: flex !important; align-items: center !important; justify-content: flex-end !important; gap: 4px !important; 
+  margin-top: 12px; margin-left: auto;
+}
+.loginSec:has(.loginSec__saveId) .loginSec__actBtn{margin-top: 22px;}
+.loginSec__actBtn{
+  width: 100%; height: 52px;
+  border-radius: 9px; background-color: #D2D2D2;
+  font-weight: 700; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  margin-top: 50px;
+}
+.loginSec__actBtn--blue{background-color: var(--clr_blue_mn);}
+.loginSec__acntLst{
+  margin-top: 40px; margin-bottom: 40px;
+  display: flex; align-items: center; justify-content: center; 
+}
+.loginSec__acnt{font-size: 14px; font-weight: 500; line-height: 17px; color: var(--clr_black_exMid); position: relative;}
+.loginSec__acnt::after{
+  content: ''; width: 1px; height: 10px;
+  background-color: #D2D2D2;
+  position: absolute; top: 50%; transform: translateY(-50%);
+}
+.loginSec__acnt:last-child::after{content:none;}
+.loginSec__snsLst{display: flex; flex-direction: column; row-gap: 8px;}
+.loginSec__sns a{
+  width: 100%; height: 52px;
+  background-color: #fff; border: var(--mix_brdr_btrDkr); border-radius: 9px;
+  display: flex; align-items: center; justify-content: center; padding-left: 1px;
+  position: relative;
+}
+.loginSec__snsImg{
+  display: flex;
+  position: absolute; top: 50%; left: 20px; transform: translateY(-50%);
+}
+.loginSec__sns:nth-child(1) .loginSec__snsImg{width: 18.07px;}
+.loginSec__sns:nth-child(2) .loginSec__snsImg{width: 17px;}
+.loginSec__sns:nth-child(3) .loginSec__snsImg,
+.loginSec__sns:nth-child(4) .loginSec__snsImg{width: 18px;}
+
+.loginSec__snsImg{}
+.loginSec__snsImg img{}
+
+/* 이메일 찾기 &  비밀번호 찾기 */
+.loginSec__titGrp{text-align: center;}
+.loginSec__mnTit{font-weight: 700; color: var(--clr_black_mid);}
+.loginSec__sbTxt{font-weight: 500; color: var(--clr_black_exMid);}
+.loginSec__info{
+  display: flex; align-items: flex-start; justify-content: flex-start; gap: 10px; margin-top: 28px;
+} 
+.loginSec__infoImg{width: 18px; height: 18px; display: flex;}
+.loginSec__infoImg--blue{filter: brightness(0) saturate(100%) invert(50%) sepia(70%) saturate(6589%) hue-rotate(197deg) brightness(102%) contrast(106%);}
+.loginSec__infoTxt{
+  font-size: 14px; font-weight: 500; line-height: 21px; color: var(--clr_black_mid);
+  display: flex; gap: 15px;
+}
+
+
+/* 찾기 결과 페이지 */
+.loginSec--result .loginSec__titGrp{margin-bottom: 30px;}
+.loginSec__resultGrp{
+  border: var(--mix_brdr_btrDkr); border-radius: 9px; margin-bottom: 60px;
+  display: flex; flex-direction: column;
+}
+
+.loginSec__resultGrp--pw{}
+.loginSec__result{
+  display: flex;
+  font-weight: 500; color: var(--clr_black_mid);
+  padding: 30px;
+  border-bottom: var(--mix_brdr_btrDkr);
+}
+.loginSec__result:only-child,
+.loginSec__result:last-child{border-bottom: unset;}
+.loginSec__result--blue{color: var(--clr_blue_mn);}
+.loginSec__resultAct{
+  display: flex; align-items: center; gap: 12px;
+}
+.loginSec__resultActBtn{
+  width: 100%;
+  height: 52px;
+  border-radius: 9px;
+  background-color: #D2D2D2;
+  font-weight: 700;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.loginSec__result--title {
+  display: inline-block;
+  margin-right: 10px;
+  padding-right: 10px;
+  width: 100px;
+  text-align: right;
+  font-weight: 700;
+  border-right: 1px solid #ccc;
+}
+.loginSec__resultActBtn--blue{background-color: var(--clr_blue_mn);}
+
+@media (max-width: 767px) {
+  .loginSec .comWrap{max-width: 339px;}
+  .logoMain .loginSec__logo{height: 30px;}
+  .loginSec__logo{height: 16px; margin-bottom: 45px;}
+  .loginSec .comTab02Scroll{margin-bottom: 40px;}
+  .loginSec:has(.loginSec__saveId) .loginSec__actBtn{margin-top: 32px;}
+  .loginSec__wrtGrp{row-gap: 17px;}
+  .loginSec__wrt input[type="text"],
+  .loginSec__wrt input[type="password"],
+  .loginSec__wrt input[type="email"],
+  .loginSec__wrt input[type="tel"]{font-size: 15px; height: 34px;}
+  .loginSec__actBtn{height: 50px; font-size: 15px; line-height: 18px; margin-top: 60px;}
+  .loginSec__acntLst{margin-top: 35px; margin-bottom: 35px; gap: 45px;}
+  .loginSec__acnt{font-size: 13px; line-height: 16px;}
+  .loginSec__acnt::after{right: -21px;}
+  .loginSec__snsLst{row-gap: 6px;}
+  .loginSec__sns a{height: 50px; font-size: 14px; line-height: 17px;}
+
+  /* 이메일 찾기 &  비밀번호 찾기 */
+  .loginSec__titGrp{margin-bottom: 33px;}
+  .loginSec__mnTit{font-size: 17px; line-height: 20px; margin-bottom: 8px;}
+  .loginSec__sbTxt{font-size: 13px; line-height: 16px;}
+  .loginSec__infoTxt{font-size: 13px; line-height: 20px;}
+
+  /* 찾기 결과 페이지 */
+  .loginSec__resultGrp{margin-bottom: 40px;}
+  .loginSec__result{display: block; padding: 20px; font-size: 14px; line-height: 19px; text-align: center;}
+  .loginSec__result--title {
+    display: block;
+    margin: 0 0 5px 0;
+    padding: 0;
+    width: initial;
+    text-align: center;
+    border: none;
+  }
+  .loginSec__resultActBtn{height: 50px; font-size: 15px; line-height: 18px;}
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .logoMain .loginSec__logo{height: 35px;}
+  .loginSec__logo{margin-bottom: 60px; height: 20px;}
+  .loginSec__actBtn{font-size: 16px; line-height: 19px;}
+  .loginSec__acntLst{gap: 55px;}
+  .loginSec__acnt::after{right: -26px;}
+  .loginSec__sns a{font-size: 14px; line-height: 17px;}
+
+  /* 이메일 찾기 &  비밀번호 찾기 */
+  .loginSec__titGrp{margin-bottom: 40px;}
+  .loginSec__mnTit{font-size: 20px; line-height: 24px; margin-bottom: 10px;}
+  .loginSec__sbTxt{font-size: 15px; line-height: 18px;}
+
+  /* 찾기 결과 페이지 */
+  .loginSec__result{font-size: 15px; line-height: 21px;}
+  .loginSec__resultAct {gap: 6px;}
+  .loginSec__resultActBtn{font-size: 16px; line-height: 19px;}
+}
+
+@media (min-width: 1024px) {
+  /* .loginSec .comWrap{margin-top:15vh; margin-bottom:15vh;} */
+  .logoMain .loginSec__logo{height: 40px;}
+  .loginSec__logo{margin-bottom: 80px; height: 23px;}
+  .loginSec--find .loginSec__logo,
+  .loginSec--result .loginSec__logo{margin-bottom: 40px;}
+  .loginSec__actBtn{font-size: 17px; line-height: 20px;}
+  .loginSec__acntLst{gap: 55px;}
+  .loginSec__acnt::after{right: -31px;}
+  .loginSec__sns a{font-size: 16px; line-height: 19px;}
+
+  /* 이메일 찾기 &  비밀번호 찾기 */
+  .loginSec__titGrp{margin-bottom: 47px;}
+  .loginSec__mnTit{font-size: 22px; line-height: 26px; margin-bottom: 12px;}
+  .loginSec__sbTxt{font-size: 15px; line-height: 18px;}
+
+  /* 찾기 결과 페이지 */
+  .loginSec__result{font-size: 17px; line-height: 27px;}
+  .loginSec__resultGrp--email .loginSec__result{line-height: 20px;}
+  .loginSec__resultActBtn{font-size: 17px; line-height: 20px;}
+}

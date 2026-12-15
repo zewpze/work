@@ -1,0 +1,247 @@
+/* 
+---------------------------------------------------------------------
+
+★ 파일 안내 ★
+
+grnCrs_v2 별도 css 파일입니다.
+
+---------------------------------------------------------------------
+*/
+
+/* ----- section1 (과정안내) -----*/
+.studentListBoxGrp th{padding: 10px;}
+.studentListBoxGrp td{padding: 10px;}
+.studentListBoxGrp tr{border-bottom: var(--mix_brdr_btrDkr); }
+.studentListBoxGrp tr:last-child{border-bottom: unset;}
+.studentListBoxGrp tr:only-child{border-top: var(--mix_brdr_btrDkr); border-bottom: var(--mix_brdr_btrDkr); }
+/* ---------------------------------------------------- */
+
+/* 수정필요 */
+/* ----- section4 (이유) -----*/
+.section4{text-align: center; background-color: var(--clr_smWhite); }
+
+.section4__lstGrp{display: grid; grid-template-columns: repeat(1, 1fr); column-gap: 4%; max-width: 500px; margin: 0 auto;}
+
+.section4__lst > div{
+	width: 80%; position: relative; height: 0; padding-bottom: 80%;
+	margin-left: 10%;
+	transform: translateY(70px); transition: all ease .6; opacity: 0;
+}
+.section4__lst > div:before{width: 60%;padding-bottom: 60%; left: 20%;content: '';position: absolute;height: 0;display: block;  background: linear-gradient( 45deg,  #9C9CD8, #9DC2DF );z-index: -100; top: 20%; }
+.section4__lst > div:after{width: 66%; padding-bottom: 60%; left: 13%;content: '';position: absolute;height: 0;display: block; z-index: -100; border-bottom: 2px dotted #3C8FC6; border-left: 2px dotted #3C8FC6; margin-top: 20px; top: 20%;}
+.section4__lst > div span{float: left; width: 100%; height: 50%; display: block; margin-bottom: -50px; }
+.section4__lst > div{position: relative; }
+.section4__lst > div div{position: absolute; top: 50%; margin-top: -55px; width: 100%; }
+.section4__lst > div h6{text-align: center; font-size: 32px; color: #fff/*2B678F*/; border-bottom: 2px dotted #fff; margin-bottom: 15px; display: inline-block; padding: 0 10px 15px; }
+.section4__lst > div h5{text-align: center; font-size: 17px; font-weight: 500; color: #004F9F; width: 60%; margin: 0 auto; line-height: 1.3;}
+.section4__lst span{width: 2px; height: 68px; border-right: 2px dotted #3C8FC6; display: block; margin: -22px auto 28px; }
+.section4__lst p{
+	width: 90%;
+	color: var(--clr_black_mn);
+	font-weight: 500; 
+	transform: translateY(70px); transition: all ease .6s; opacity: 0; margin: 0 auto; text-align: left;
+}
+/* ---------------------------------------------------- */
+
+/* -----.section5v2_(커리큘럼) ----- */
+.section5v2{text-align: center; background-color: #fff;}
+.section5v2 h3{text-align: left; margin-bottom: 40px; }
+.section5v2 h3 > p{font-size: 13px; color: #c33; margin-top: 35px; font-weight: normal; }
+.curMoreBtn{
+  font-weight: 500; line-height: 21px;
+  margin:0 auto;
+  border: 3px solid transparent;
+  border-left: 3.1px solid transparent;
+  background-image:
+  linear-gradient(to right, #6F00E7 0%, #FF4040 100%), linear-gradient(to right, #6F00E7 0%, #FF4040 100%);
+  background-origin: border-box;
+  background-clip: content-box, border-box;
+  border-radius: 31px;
+  display:flex; align-items: center; justify-content: center;
+  overflow: hidden; box-sizing: border-box; position: relative;
+}
+.curMoreBtn::before{
+  display: block;
+  content: ''; width: 100%; height:100%;
+  position: absolute; left: 0px; bottom:0px; z-index:2;
+  box-shadow: inset -300px 0px 0px #FAFAFA;
+  -webkit-transition: all 0.4s cubic-bezier(.5, .24, 0, 1);
+  transition: all 0.5s cubic-bezier(.5, .24, 0, 1)
+}
+.curMoreBtn_inner{
+  width: 100%; height: 100%;
+  position: absolute; top: 0; margin: 0; z-index: 2;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+}
+.curMoreBtn_inner span{letter-spacing: 0.5px; color: #333; -webkit-text-fill-color: #333;}
+
+.section5v2 .curMoreBtn .curMoreBtn_inner span:after{content: '커리큘럼 전체보기';}
+.section5v2 .curMoreBtn.on .curMoreBtn_inner span:after{content: '커리큘럼 간략히';}
+.section5v2 .curMoreBtn > img{margin: 0 auto; display: block; margin-bottom: 10px; }
+
+.section5v2 .currSldBox {display: flex; flex-direction: row;}
+.section5v2 .currSldBox__dtl{flex: 1;}
+.section5v2 .currSldBox__dtl .swiper-slide{
+	border: var(--mix_brdr_btrDkr); background-color: #fff; border-radius: 18px; overflow: hidden; height: fit-content;
+}
+.section5v2 .currSldBox__dtl .ratioBox.imgBox{--ratio:var(--ratio_course);}
+.section5v2 .currSldBox__dtl .textBox{
+	text-align: left;
+	background-color: var(--clr_smWhite);
+	border-top: var(--mix_brdr_btrDkr);
+}
+.section5v2 .currSldBox__dtl .textBox > div{margin-bottom: 10px; }
+.section5v2 .currSldBox__dtl .textBox h5{
+	font-size: 18px; font-weight: bold; color: var(--clr_black_exLgt);
+	display: flex; align-items: baseline; gap:4px; margin-bottom: 5px;
+}
+.section5v2 .currSldBox__dtl .textBox h5 > span{font-size: 20px; font-weight: bold; color: var(--clr_blue_mn);}
+.section5v2 .currSldBox__dtl .textBox p{
+	border-top: var(--mix_brdr_btrDkr); font-size: 15px; font-weight: 400; line-height: 23px; padding-top: 10px;
+	color: var(--clr_black_ex);
+	overflow: hidden;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+}
+.section5v2 .currSldBox__dtl .textBox h6{
+	display: inline; font-size: 15px; font-weight: 500; line-height: 1.5;
+	color: var(--clr_black_mn);
+}
+.section5v2 .currSldBox__dtl .textBox span{font-size: 15px; font-weight: 500;}
+
+.section5v2 .currSldBox__thumb .swiper-slide{
+	cursor: pointer; display: flex; flex-direction: column; align-items: flex-start; gap: 5px;
+}
+.section5v2 .currSldBox__thumb .textBox{font-weight: bold; color: var(--clr_black_exLgt);}
+.section5v2 .currSldBox__thumb .textBox > span{color: var(--clr_blue_mn);}
+
+.section5v2 .currSldBox__thumb{width: 16%; max-width: 176.4px; height: 100%}
+.section5v2 .currSldBox__thumb{width: 100%;	height: 100%;}
+.section5v2 .currSldBox__thumb .swiper-slide{height: fit-content !important;}
+
+.section5v2 .currSldBox__thumb .swiper-slide .ratioBox.thumbsImg{
+	--ratio: var(--ratio_course);
+}
+.section5v2 .currSldBox__thumb .swiper-slide .thumbsImg{
+	width: 100%; height: 100%; display: block;
+	background-position: center center; background-repeat: no-repeat; background-size: cover; 
+	border-radius: 10px;
+	border:var(--mix_brdr_btrDkr);
+}
+.section5v2 .thumbsBtnBox{
+	display: flex; align-items: center; justify-content: center;
+	gap: 15px; margin-top: -5px;
+}
+.section5v2 .thumbsBtnBox:has(.thumbs-next.swiper-button-disabled),
+.section5v2 .thumbsBtnBox:has(.thumbs-prev.swiper-button-disabled){margin: unset;}
+.section5v2 .thumbs-next.swiper-button-disabled,
+.section5v2 .thumbs-prev.swiper-button-disabled{display: none;}
+.section5v2 .thumbs-next,
+.section5v2 .thumbs-prev{
+	width: 30px; height: 32px; 
+	background-color: rgba(0 0 0 / 50%);
+	border-radius: 8px;
+	display: flex; align-items: center; justify-content: center;
+}
+.section5v2 .thumbs-next{transform: rotate(90deg); padding-left: 2px;}
+.section5v2 .thumbs-prev{transform: rotate(270deg);	padding-left: 2px;}
+.section5v2 .thumbs-next span,
+.section5v2 .thumbs-prev span{height: 14px; display: flex;}
+.section5v2 .thumbs-next span img,
+.section5v2 .thumbs-prev span img{filter: brightness(0) saturate(100%) invert(100%) sepia(3%) saturate(5%) hue-rotate(305deg) brightness(115%) contrast(100%);} 
+
+.section5v2 .currDtlBox{display: none; text-align: left; margin-top: 80px;}
+.section5v2 .currDtlBox__lstLine{
+	height: 25px; width: 100%; margin:40px auto;
+	display: flex; align-items: center; justify-content: center; gap: 15px;
+}
+.section5v2 .currDtlBox__lstLine > img{
+	filter: brightness(0) saturate(100%) invert(29%) sepia(99%) saturate(1938%) hue-rotate(197deg) brightness(103%) contrast(107%);
+}
+.section5v2 .currDtlBox__lstLine > span{border-bottom: 1px dotted #5fafff; width: 100%; display: block;}
+.section5v2 .currDtlBox__lstCont{display: flex; align-items: flex-start; flex-direction: row;}
+.section5v2 .currDtlBox__lstCont .textBox{
+	font-weight: 700; color: var(--clr_black_exLgt);
+	margin-right:20px;
+	width: 18%; min-width: 130px; text-align: center; 
+}
+.section5v2 .currDtlBox__lstCont .textBox > span{color: var(--clr_blue_mn); }
+.section5v2 .currDtlBox__lstCont .dtlBox{flex: 1; margin-top: 5px;}
+.section5v2 .currDtlBox__lstCont .dtlBox > div{margin-bottom: 10px; }
+.section5v2 .currDtlBox__lstCont .dtlBox > div > h6{font-size: 15px; line-height: 21px; color: var(--clr_black_mn); }
+.section5v2 .currDtlBox__lstCont .dtlBox > div > span{font-size: 16px; color: #333; display: inline-block; vertical-align: middle; }
+.section5v2 .currDtlBox__lstCont .dtlBox > p{color: var(--clr_black_ex)}
+/* ---------------------------------------------------- */
+
+/* 수정필요 */
+@media all and (min-width: 768px){
+	/* ----- section4 (이유) -----*/
+	.section4__lstGrp{grid-template-columns: repeat(3, 1fr); max-width: unset; column-gap: 10px;}
+	.section4__lst > div{width: 100%; padding-bottom: 100%; margin-left: unset; }
+	.section4__lst span{height: 55px; width: 4px; margin: -20px auto 15px; }
+	/* ---------------------------------------------------- */
+}
+
+
+@media (max-width: 767px) {
+	/* ----- section4 (이유) -----*/
+	.section4__lst p{font-size: 14px; line-height: 22px;}
+
+	/* -----.section5v2_(커리큘럼) ----- */
+	.section5v2 .currSldBox{flex-direction: column; row-gap: 40px;}
+	.section5v2 .currSldBox__dtl{width: 100%; flex: unset;}
+	.section5v2 .currSldBox__dtl .textBox{padding: 15px;}
+	.section5v2 .currSldBox__dtl .textBox p{font-size: 14px; line-height: 22px;}
+	.section5v2 .currSldBox__thumb{
+		width: 100%; max-width: unset; padding-top: unset; padding-bottom: unset; height: auto;
+	}
+	.section5v2 .currSldBox__thumb .textBox{font-size: 14px;}
+	.section5v2 .currSldBox__thumb .textBox > span{font-size: 15px;}
+	.section5v2 .thumbs-next,
+	.section5v2 .thumbs-prev{display: none;}
+  .section5v2 .curMoreBtn{width: 170px; height: 49px; font-size: 15px; margin-top: 60px;}
+
+	.section5v2 .currDtlBox{margin-top: 50px;}
+	.section5v2 .currDtlBox__lstCont{flex-direction: column; row-gap: 10px;}
+	.section5v2 .currDtlBox__lstCont .textBox{font-size: 18px; text-align: left;}
+	.section5v2 .currDtlBox__lstCont .textBox span{font-size: 20px;}
+	.section5v2 .currDtlBox__lstCont .dtlBox > p{font-size: 14px; line-height: 21px;}
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+	/* ----- section4 (이유) -----*/
+	.section4__lst p{font-size: 15px; line-height: 23px;}
+
+	/* -----.section5v2_(커리큘럼) ----- */
+	.section5v2 .currSldBox{column-gap: 20px;}
+	.section5v2 .currSldBox__dtl .textBox{padding: 20px;}
+	.section5v2 .currSldBox__thumb .swiper-slide{min-height: 80px;}
+	.section5v2 .currSldBox__thumb .textBox{font-size: 16px;}
+	.section5v2 .currSldBox__thumb .textBox > span{font-size: 17px;}
+  .section5v2 .curMoreBtn{width: 190px; height: 52px; font-size: 16px; margin-top: 60px;}
+
+	.section5v2 .currDtlBox__lstCont .textBox{font-size: 20px;}
+	.section5v2 .currDtlBox__lstCont .textBox span{font-size: 22px;}
+	.section5v2 .currDtlBox__lstCont .dtlBox > p{font-size: 15px; line-height: 22px;}
+}
+
+@media all and (min-width: 1024px){
+	/* ----- section4 (이유) -----*/
+	.section4__lstGrp{column-gap: 4%;}
+	.section4__lst p{font-size: 16px; line-height: 24px;}
+	/* ---------------------------------------------------- */
+
+	/* -----.section5v2_(커리큘럼) ----- */
+	.section5v2 .currSldBox{column-gap: 40px;}
+	.section5v2 .currSldBox__dtl .textBox{padding: 25px;}
+	.section5v2 .currSldBox__thumb .textBox{font-size: 18px;}
+	.section5v2 .currSldBox__thumb .textBox > span{font-size: 20px;}
+  .section5v2 .curMoreBtn{width: 230px; height: 60px; font-size: 18px; margin-top: 50px;}
+	.section5v2 .curMoreBtn_innerImg{width: 17.99px; height: 17.99px;}
+
+	.section5v2 .currDtlBox__lstCont .textBox{font-size: 26px;}
+	.section5v2 .currDtlBox__lstCont .textBox span{font-size: 30px;}
+	.section5v2 .currDtlBox__lstCont .dtlBox > p{font-size: 16px; line-height: 24px;}
+	.section5v2 .currDtlBox__lstCont .dtlBox > div > h6{font-size: 16px; line-height: 24px;}
+}
