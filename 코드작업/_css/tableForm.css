@@ -288,7 +288,7 @@ left 헤드 col N개  = ctTable__leftHead--colN
 .faqSec .ctTable-tp1.ctTable__topHead--col4{
   grid-template-columns: minmax(auto, auto) minmax(auto, auto) minmax(auto, auto) minmax(180px, 1fr);
 }
-.faqSec .ctTable__topHead .ctTableRow__tit .ctTableRow__td{padding-top: 33px; padding-bottom: 33px;}
+.faqSec .ctTable__topHead .ctTableRow__tit .ctTableRow__td{padding-top: 33px; padding-bottom: 33px; align-content: center; font-size: 16px;}
 .faqSec .ctTableRow__txt--mark-blue{margin-right: 0; font-weight: 500;}
 .faqSec .ctTableRow__txt--toggle{display: flex; justify-content: space-between; align-items: center;}
 .faqSec .ctTableRow__txt--img{width: 16px; transform: rotate(180deg); margin-right: 30px; transition: transform .3s ease;}
@@ -357,7 +357,7 @@ left 헤드 col N개  = ctTable__leftHead--colN
 
   /* FAQ */
   .faqSec .ctTable__topHead .ctTableRow__tit .ctTableRow__td{align-content: center; white-space: normal; word-break: keep-all;}
-  .faqSec .ctTableRow__answer .ctTableRow__txt{font-size: 14px;}
+  .faqSec .ctTableRow__answer .ctTableRow__txt{font-size: 13px;}
   /* --------------------------- */
 
   /* ----- 페이지 별도 설정 type2 (top 헤드) ----- */
@@ -441,7 +441,8 @@ left 헤드 col N개  = ctTable__leftHead--colN
     minmax(auto, auto) minmax(auto, auto) minmax(350px, 1fr) minmax(auto, auto) minmax(auto, auto);
   }
 
-
+  /* FAQ */
+  .faqSec .ctTableRow__answer .ctTableRow__txt{font-size: 13px; line-height: 18px;}
   /* ---------------------------- */
 
   /* ----- 페이지 별도 설정 type2 (top 헤드) ----- */
