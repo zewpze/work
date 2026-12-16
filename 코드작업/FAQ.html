@@ -56,28 +56,28 @@
           </div>
         </form>
         <ul class="ctTable ctTable-tp1 ctTable__topHead ctTable__topHead--col4">
-          <li class="ctTableRow">
+          <li class="ctTableRow ctTableRow__type">
             <div class="ctTableRow__th">NO</div>
             <div class="ctTableRow__th">카테고리</div>
             <div class="ctTableRow__th">지점</div>
             <div class="ctTableRow__th">제목</div>
           </li>
           <!-- 반복 시작 -->
-          <li class="ctTableRow">
-            <div class="ctTableRow__td">
+          <li class="ctTableRow ctTableRow__tit">
+            <div class="ctTableRow__td ctTableRow__td--number">
               <p class="ctTableRow__txt">51</p>
             </div>
-            <div class="ctTableRow__td">
+            <div class="ctTableRow__td ctTableRow__td--category">
               <p class="ctTableRow__txt"><span class="ctTableRow__txt--mark-blue">카드 발급/관리</span></p>
             </div>
-            <div class="ctTableRow__td">
+            <div class="ctTableRow__td ctTableRow__td--spot">
               <p class="ctTableRow__txt">전체</p>
             </div>
-            <div class="ctTableRow__td">
+            <div class="ctTableRow__td ctTableRow__td--title">
               <button type="button" class="ctTableRow__txt txt_l ctTableRow__txt--toggle" aria-expanded="false" aria-controls="faqAnswer51"><span>공무원이나 사립학교 교직원도 카드 발급되나요?</span><img src="_img/arrowR.svg" alt="" class="ctTableRow__txt--img"></button>
             </div>
           </li>
-          <li class="ctTableRow ctTableRow--answer" id="faqAnswer51">
+          <li class="ctTableRow ctTableRow--answer">
             <div class="ctTableRow__td ctTableRow__td--answer">
               <div class="ctTableRow__answer">
                 <p class="ctTableRow__txt">답변 내용이 들어갑니다.</p>
@@ -86,17 +86,40 @@
           </li>
           <!-- 반복 끝 -->
           <!-- 반복: 질문 행 + 답변 행 한 쌍 -->
-          <li class="ctTableRow">
-            <div class="ctTableRow__td">
+          <li class="ctTableRow ctTableRow__tit">
+            <div class="ctTableRow__td ctTableRow__td--number">
               <p class="ctTableRow__txt">51</p>
             </div>
-            <div class="ctTableRow__td">
+            <div class="ctTableRow__td ctTableRow__td--category">
+              <p class="ctTableRow__txt"><span class="ctTableRow__txt--mark-blue">국비지원 & 국민내일배움카드</span></p>
+            </div>
+            <div class="ctTableRow__td ctTableRow__td--spot">
+              <p class="ctTableRow__txt">대전(중앙로)</p>
+            </div>
+            <div class="ctTableRow__td ctTableRow__td--title">
+              <button type="button" class="ctTableRow__txt txt_l ctTableRow__txt--toggle" aria-expanded="false"><span>내일배움카드 발급 방법 알려주세요. (카드 신청은 어디서 하나요?)</span><img src="_img/arrowR.svg" alt="" class="ctTableRow__txt--img"></button>
+            </div>
+          </li>
+          <li class="ctTableRow ctTableRow--answer">
+            <div class="ctTableRow__td ctTableRow__td--answer">
+              <div class="ctTableRow__answer">
+                <p class="ctTableRow__txt">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Architecto voluptatem quos suscipit ipsam dicta, eos, corporis quibusdam velit hic possimus cumque. Vitae excepturi nesciunt vel, explicabo officia harum!</p>
+              </div>
+            </div>
+          </li>
+          <!-- 반복 끝 -->
+          <!-- 반복: 질문 행 + 답변 행 한 쌍 -->
+          <li class="ctTableRow ctTableRow__tit">
+            <div class="ctTableRow__td ctTableRow__td--number">
+              <p class="ctTableRow__txt">51</p>
+            </div>
+            <div class="ctTableRow__td ctTableRow__td--category">
               <p class="ctTableRow__txt"><span class="ctTableRow__txt--mark-blue">카드 발급/관리</span></p>
             </div>
-            <div class="ctTableRow__td">
+            <div class="ctTableRow__td ctTableRow__td--spot">
               <p class="ctTableRow__txt">전체</p>
             </div>
-            <div class="ctTableRow__td">
+            <div class="ctTableRow__td ctTableRow__td--title">
               <button type="button" class="ctTableRow__txt txt_l ctTableRow__txt--toggle" aria-expanded="false"><span>공무원이나 사립학교 교직원도 카드 발급되나요?</span><img src="_img/arrowR.svg" alt="" class="ctTableRow__txt--img"></button>
             </div>
           </li>
@@ -119,6 +142,7 @@
         var isOpen = $btn.attr('aria-expanded') === 'true';
 
         $btn.toggleClass('on', !isOpen).attr('aria-expanded', String(!isOpen));
+        $btn.closest('.ctTableRow').toggleClass('on', !isOpen);
         $answer.toggleClass('on', !isOpen);
       });
     </script>

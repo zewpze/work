@@ -286,21 +286,24 @@ left 헤드 col N개  = ctTable__leftHead--colN
 
 /* FAQ */
 .faqSec .ctTable-tp1.ctTable__topHead--col4{
-  grid-template-columns:
-  minmax(auto, auto) minmax(auto, 185px) minmax(auto, auto) minmax(180px, 1fr);
+  grid-template-columns: minmax(auto, auto) minmax(auto, auto) minmax(auto, auto) minmax(180px, 1fr);
 }
+.faqSec .ctTable__topHead .ctTableRow__tit .ctTableRow__td{padding-top: 33px; padding-bottom: 33px;}
 .faqSec .ctTableRow__txt--mark-blue{margin-right: 0; font-weight: 500;}
 .faqSec .ctTableRow__txt--toggle{display: flex; justify-content: space-between; align-items: center;}
 .faqSec .ctTableRow__txt--img{width: 9px; transform: rotate(90deg); margin-right: 30px; transition: transform .3s ease;}
 .faqSec .ctTableRow__txt--toggle.on .ctTableRow__txt--img{ transform: rotate(-90deg);}
 .faqSec .ctTable__topHead .ctTableRow--answer .ctTableRow__td--answer{
-  grid-column: 1 / -1; display: grid; grid-template-rows: 0fr;
+  grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; grid-template-rows: 0fr;
   padding: 0; white-space: normal; text-align: left;
   background: var(--clr_smGray); border-bottom: 0;
   transition: grid-template-rows .3s ease;
 }
-.faqSec .ctTableRow__answer{min-height: 0; overflow: hidden; visibility: hidden; transition: visibility 0s .3s;}
-.faqSec .ctTableRow__answer .ctTableRow__txt{padding: 40px; color: var(--clr_black_ex); font-size: 15px; line-height: 21px;}
+.faqSec .ctTableRow__answer{grid-column: 1 / -1; min-height: 0; overflow: hidden; visibility: hidden; transition: visibility 0s .3s;}
+@supports (grid-template-columns: subgrid){
+  .faqSec .ctTableRow__answer{grid-column: 4 / -1;}
+}
+.faqSec .ctTableRow__answer .ctTableRow__txt{padding: 40px 40px 40px 0; color: var(--clr_black_ex); font-size: 15px; line-height: 21px;}
 .faqSec .ctTable__topHead .ctTableRow--answer.on .ctTableRow__td--answer{grid-template-rows: 1fr;}
 .faqSec .ctTableRow--answer.on .ctTableRow__answer{visibility: visible; transition-delay: 0s;}
 /* --------------------------- */
@@ -342,7 +345,9 @@ left 헤드 col N개  = ctTable__leftHead--colN
     minmax(auto, auto) minmax(auto, auto) minmax(180px, 1fr) minmax(auto, auto) minmax(auto, auto);
   }
 
-
+  /* FAQ */
+  .faqSec .ctTable__topHead .ctTableRow__tit .ctTableRow__td{align-content: center; white-space: normal; word-break: keep-all;}
+  .faqSec .ctTableRow__answer .ctTableRow__txt{font-size: 15px;}
   /* --------------------------- */
 
   /* ----- 페이지 별도 설정 type2 (top 헤드) ----- */
@@ -556,7 +561,25 @@ left 헤드 col N개  = ctTable__leftHead--colN
   }
 }
 
-
+@media (min-width: 320px) and (max-width: 420px){
+  /* ----- 페이지 별도 설정 type1 ----- */
+  /* FAQ */
+  .faqSec .ctTable-tp1.ctTable__topHead--col4{grid-template-columns: minmax(0, 1fr);}
+  .faqSec .ctTableRow__type{display: none !important;}
+  .faqSec .ctTable__topHead .ctTableRow__tit{position: relative; display: flex !important; flex-wrap: wrap; align-items: center; row-gap: 6px; padding: 20px 0 22px; border-bottom: var(--mix_brdr_btrDkr);}
+  .faqSec .ctTableRow__type + .ctTableRow__tit{border-top: 1px solid var(--clr_black_exLgt);}
+  .faqSec .ctTable__topHead .ctTableRow__tit .ctTableRow__td{padding: 0; border-bottom: 0;}
+  .faqSec .ctTableRow__td--number{display: none !important;}
+  .faqSec .ctTableRow__td--spot{display: flex; align-items: center; color: var(--clr_black_exMid);}
+  .faqSec .ctTableRow__td--spot::before{content: "|"; margin: 0 8px; color: var(--mix_clr_dkr);}
+  .faqSec .ctTableRow__td--title{flex-basis: 100%;}
+  .faqSec .ctTableRow__txt--toggle{white-space: normal; word-break: keep-all; text-align: left; padding-right: 30px;}
+  .faqSec .ctTableRow__txt--img{position: absolute; top: 50%; right: 5px; margin: 0; transform: translateY(-50%) rotate(90deg);}
+  .faqSec .ctTableRow__txt--toggle.on .ctTableRow__txt--img{transform: translateY(-50%) rotate(-90deg);}
+  .faqSec .ctTableRow__answer{grid-column: 1 / -1;}
+  .faqSec .ctTableRow__answer .ctTableRow__txt{padding: 20px; font-size: 13px;}
+  .faqSec .ctTable__topHead .ctTableRow__tit.on{border-bottom-color: transparent;}
+}
 
 @media (min-width: 540px) {
   /* ----- 페이지 별도 설정 type2 ----- */
