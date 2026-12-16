@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="406" viewBox="0 0 310 203">
+  <!-- 작업용 임시 이미지 (실제 이미지로 교체 필요) -->
+  <rect width="310" height="203" fill="#e9ecef"/>
+  <path d="M138 86h34v26h-34z" fill="none" stroke="#adb5bd" stroke-width="2"/>
+  <path d="M140 110l9-10 6 6 5-4 10 8" fill="none" stroke="#adb5bd" stroke-width="2"/>
+  <circle cx="163" cy="93" r="3" fill="#adb5bd"/>
+  <text x="155" y="132" fill="#868e96" font-family="sans-serif" font-size="12" text-anchor="middle">310 × 203</text>
+</svg>
