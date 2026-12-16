@@ -4,19 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>작업중</title>
-  <link rel="stylesheet" href="_css/header.css">
-  <link rel="stylesheet" href="_css/footer.css">
-  <link rel="stylesheet" href="_css/sub.css">
-  <link rel="stylesheet" href="_css/common.css">
-  <link rel="stylesheet" href="_css/component.css">
-  <link rel="stylesheet" href="_css/component_sel.css">
-  <link rel="stylesheet" href="_css/tableForm.css">
-  <link rel="stylesheet" href="_css/com_agrChk.css">
-  <link rel="stylesheet" href="_css/swiper-bundle.min.css" media="screen,projection">
-  <link rel="stylesheet" href="_css/pretendardvariable.css">
-  <link rel="stylesheet" href="_css/jquery.modal.min.css">
-  <link rel="stylesheet" href="_css/jquery-ui.min.css">
-  <link rel="stylesheet" href="_css/NotoSans.css">
+  <!-- 공통 head (htmlTop.php 대체) -->
+  <script src="_js/htmlInclude.js" data-src="htmlTop.html"></script>
+
+  <!-- 페이지 전용 css/js -->
   <link type="text/css" rel="stylesheet" href="_css/curriculum/grnCrs_v4.css" media="screen,projection">
   <link type="text/css" rel="stylesheet" href="_css/curriculum/grnCrs_v3v4.css" media="screen,projection">
   <link type="text/css" rel="stylesheet" href="_css/curriculum/grnCrs_tutor.css" media="screen,projection">
@@ -27,16 +18,6 @@
   <link type="text/css" rel="stylesheet" href="_css/com_logoSld.css" media="screen,projection">
   <link type="text/css" rel="stylesheet" href="_css/campus/instIntroPop.css" media="screen,projection">
   <link type="text/css" rel="stylesheet" href="_css/aos.css" media="screen,projection">
-  <script>
-		const csrfName = 'csrf_tk_greenHP';
-		const csrfHash = 'e58336817ba4ff43a1e4698b05bf105a';
-	</script>
-  <script src="_js/jquery-3.7.0.min.js"></script>
-  <script src="_js/jquery.modal.min.js"></script>
-  <script src="_js/common.js?v=1795487329"></script>
-  <script src="_js/header.js?v=1796188726"></script>
-  <script type="text/javascript" src="_js/swiper-bundle.min.js"></script>
-  <script src="https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
   <script type="text/javascript" src="_js/aos.js"></script>
 </head>
 <body>
@@ -694,8 +675,7 @@
         update(); cleanups.push(() => cancelAnimationFrame(pending));
       }
 
-
-      // SECTION 03: AI 레벨 선택 / 화살표
+// SECTION 03: AI 레벨 선택 / 화살표
       function initLevel() {
         root.querySelectorAll('.ilbanLevel').forEach(sec => {
           const current = +sec.dataset.cur || 1, panels = [...sec.querySelectorAll('.ilbanLevel__panel')], stages = [...sec.querySelectorAll('.ilbanLevel__stage')], stage = sec.querySelector('.ilbanLevel__stages');

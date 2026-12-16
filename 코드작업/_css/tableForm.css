@@ -292,9 +292,17 @@ left 헤드 col N개  = ctTable__leftHead--colN
 .faqSec .ctTableRow__txt--mark-blue{margin-right: 0; font-weight: 500;}
 .faqSec .ctTableRow__txt--toggle{display: flex; justify-content: space-between; align-items: center;}
 .faqSec .ctTableRow__txt--img{width: 9px; transform: rotate(90deg); margin-right: 30px; transition: transform .3s ease;}
-.faqSec .ctTableRow__txt--toggle.on{display: flex; justify-content: space-between; align-items: center;}
-.faqSec .ctTableRow__txt--toggle.on .ctTableRow__txt--img{transform: rotate(-90deg);}
-.faqSec .ctTableRow__td--answer{display: block; width: 100vw;}
+.faqSec .ctTableRow__txt--toggle.on .ctTableRow__txt--img{ transform: rotate(-90deg);}
+.faqSec .ctTable__topHead .ctTableRow--answer .ctTableRow__td--answer{
+  grid-column: 1 / -1; display: grid; grid-template-rows: 0fr;
+  padding: 0; white-space: normal; text-align: left;
+  background: var(--clr_smGray); border-bottom: 0;
+  transition: grid-template-rows .3s ease;
+}
+.faqSec .ctTableRow__answer{min-height: 0; overflow: hidden; visibility: hidden; transition: visibility 0s .3s;}
+.faqSec .ctTableRow__answer .ctTableRow__txt{padding: 40px; color: var(--clr_black_ex); font-size: 15px; line-height: 21px;}
+.faqSec .ctTable__topHead .ctTableRow--answer.on .ctTableRow__td--answer{grid-template-rows: 1fr;}
+.faqSec .ctTableRow--answer.on .ctTableRow__answer{visibility: visible; transition-delay: 0s;}
 /* --------------------------- */
 
 

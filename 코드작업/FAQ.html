@@ -4,19 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>작업중</title>
-  <link rel="stylesheet" href="_css/header.css">
-  <link rel="stylesheet" href="_css/footer.css">
-  <link rel="stylesheet" href="_css/sub.css">
-  <link rel="stylesheet" href="_css/common.css">
-  <link rel="stylesheet" href="_css/component.css">
-  <link rel="stylesheet" href="_css/component_sel.css">
-  <link rel="stylesheet" href="_css/tableForm.css">
-  <link rel="stylesheet" href="_css/com_agrChk.css">
-  <link rel="stylesheet" href="_css/swiper-bundle.min.css" media="screen,projection">
-  <link rel="stylesheet" href="_css/pretendardvariable.css">
-  <link rel="stylesheet" href="_css/jquery.modal.min.css">
-  <link rel="stylesheet" href="_css/jquery-ui.min.css">
-  <link rel="stylesheet" href="_css/NotoSans.css">
+  <!-- 공통 head (htmlTop.php 대체) -->
+  <script src="_js/htmlInclude.js" data-src="htmlTop.html"></script>
+
+  <!-- 페이지 전용 css/js -->
   <link type="text/css" rel="stylesheet" href="_css/curriculum/grnCrs_v4.css" media="screen,projection">
   <link type="text/css" rel="stylesheet" href="_css/curriculum/grnCrs_v3v4.css" media="screen,projection">
   <link type="text/css" rel="stylesheet" href="_css/curriculum/grnCrs_tutor.css" media="screen,projection">
@@ -26,16 +17,6 @@
   <link type="text/css" rel="stylesheet" href="_css/com_logoSld.css" media="screen,projection">
   <link type="text/css" rel="stylesheet" href="_css/campus/instIntroPop.css" media="screen,projection">
   <link type="text/css" rel="stylesheet" href="_css/aos.css" media="screen,projection">
-  <script>
-		const csrfName = 'csrf_tk_greenHP';
-		const csrfHash = 'e58336817ba4ff43a1e4698b05bf105a';
-	</script>
-  <script src="_js/jquery-3.7.0.min.js"></script>
-  <script src="_js/jquery.modal.min.js"></script>
-  <script src="_js/common.js?v=1795487329"></script>
-  <script src="_js/header.js?v=1796188726"></script>
-  <script type="text/javascript" src="_js/swiper-bundle.min.js"></script>
-  <script src="https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
   <script type="text/javascript" src="_js/aos.js"></script>
 </head>
 <body>
@@ -81,6 +62,7 @@
             <div class="ctTableRow__th">지점</div>
             <div class="ctTableRow__th">제목</div>
           </li>
+          <!-- 반복 시작 -->
           <li class="ctTableRow">
             <div class="ctTableRow__td">
               <p class="ctTableRow__txt">51</p>
@@ -92,13 +74,54 @@
               <p class="ctTableRow__txt">전체</p>
             </div>
             <div class="ctTableRow__td">
-              <button type="button" class="ctTableRow__txt txt_l ctTableRow__txt--toggle"><span>공무원이나 사립학교 교직원도 카드 발급되나요?</span><img src="_img/arrowR.svg" alt="" class="ctTableRow__txt--img"></button>
+              <button type="button" class="ctTableRow__txt txt_l ctTableRow__txt--toggle" aria-expanded="false" aria-controls="faqAnswer51"><span>공무원이나 사립학교 교직원도 카드 발급되나요?</span><img src="_img/arrowR.svg" alt="" class="ctTableRow__txt--img"></button>
             </div>
           </li>
+          <li class="ctTableRow ctTableRow--answer" id="faqAnswer51">
+            <div class="ctTableRow__td ctTableRow__td--answer">
+              <div class="ctTableRow__answer">
+                <p class="ctTableRow__txt">답변 내용이 들어갑니다.</p>
+              </div>
+            </div>
+          </li>
+          <!-- 반복 끝 -->
+          <!-- 반복: 질문 행 + 답변 행 한 쌍 -->
+          <li class="ctTableRow">
+            <div class="ctTableRow__td">
+              <p class="ctTableRow__txt">51</p>
+            </div>
+            <div class="ctTableRow__td">
+              <p class="ctTableRow__txt"><span class="ctTableRow__txt--mark-blue">카드 발급/관리</span></p>
+            </div>
+            <div class="ctTableRow__td">
+              <p class="ctTableRow__txt">전체</p>
+            </div>
+            <div class="ctTableRow__td">
+              <button type="button" class="ctTableRow__txt txt_l ctTableRow__txt--toggle" aria-expanded="false"><span>공무원이나 사립학교 교직원도 카드 발급되나요?</span><img src="_img/arrowR.svg" alt="" class="ctTableRow__txt--img"></button>
+            </div>
+          </li>
+          <li class="ctTableRow ctTableRow--answer">
+            <div class="ctTableRow__td ctTableRow__td--answer">
+              <div class="ctTableRow__answer">
+                <p class="ctTableRow__txt">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Architecto voluptatem quos suscipit ipsam dicta, eos, corporis quibusdam velit hic possimus cumque. Vitae excepturi nesciunt vel, explicabo officia harum!</p>
+              </div>
+            </div>
+          </li>
+          <!-- 반복 끝 -->
         </ul>
         <!-- 페이지네이션 자리 -->
       </div>
     </section>
+    <script>
+      $(document).on('click', '.faqSec .ctTableRow__txt--toggle', function () {
+        var $btn = $(this);
+        var $answer = $btn.closest('.ctTableRow').next('.ctTableRow--answer');
+        var isOpen = $btn.attr('aria-expanded') === 'true';
+
+        $btn.toggleClass('on', !isOpen).attr('aria-expanded', String(!isOpen));
+        $answer.toggleClass('on', !isOpen);
+      });
+    </script>
     <!-- 작업영역 -->
 
   </div>
