@@ -587,6 +587,7 @@ left 헤드 col N개  = ctTable__leftHead--colN
   .faqSec .ctTableRow__td--spot .ctTableRow__txt{color: var(--clr_black_exMid);}
   .faqSec .ctTableRow__td--spot::before{content: "|"; margin: 0 8px; color: var(--mix_clr_dkr);}
   .faqSec .ctTableRow__td--title{flex-basis: 100%;}
+  .faqSec .ctTableRow__txt--mark-blue{margin-right: 0; font-weight: 500;}
   .faqSec .ctTableRow__txt--toggle{white-space: normal; word-break: keep-all; text-align: left; padding-right: 30px; line-height: 18.2px;}
   .faqSec .ctTableRow__txt--toggle span {line-height: 18.2px;}
   .faqSec .ctTableRow__txt--img{position: absolute; top: 50%; right: 5px; margin: 0; transform: translateY(-50%) rotate(180deg);}
