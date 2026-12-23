@@ -65,34 +65,8 @@
 			<tr><td>재직자</td><td>영상편집제작(프리미어,에펙)과 유튜브 썸네일 제작과정</td><td>303,420</td></tr>
 			<tr><td>재직자</td><td>에프터이펙트(에펙,유튜브편집) 광고영상편집과정</td><td>219,140</td></tr>
 			<tr><td>재직자</td><td>영상편집(포토샵,프리미어)과 유튜브동영상 제작과정</td><td>219,140</td></tr>
-
-			<?$this->load->view('_inc/table/refund_policy');?>
 			</tbody>
 		</table>
 	</div>
 	<div class="closeBtnBG"><a href="#close"  class="payTableCloseBtn">닫기</a></div>
 </div>
-<script>
-$(".payTableDiv").show();
-$(".payTableDiv").addClass('zIndex999');
-$(".payTableBG").addClass('payTableAddClass');
-$('html, body').css({
-	'overflow': 'hidden',
-	'height': '100%'
-});
-$('#element').on('scroll touchmove mousewheel', function(event) {
-	event.preventDefault();
-	event.stopPropagation();
-	return false;
-});
-$(".payTableCloseBtn").on('click', function() {
-	$(".payTableDiv").hide();
-	$(".payTableDiv").removeClass('zIndex999');
-	$(".payTableBG").removeClass('payTableAddClass');
-	$('html, body').css({
-		'overflow': 'auto',
-		'height': 'auto'
-	});
-	$('#element').off('scroll touchmove mousewheel');
-});
-</script>
