@@ -4,11 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Document</title>
+  <script src="_js/jquery-3.7.0.min.js"></script>
+  <script src="_js/common.js"></script>
   <style>
     @keyframes sealShine {
-      0% {background-position: 100% 0; box-shadow: 0 0 0 rgba(255, 225, 225, 0);}
-      25% {box-shadow: 0 0 10px 3px rgba(236, 221, 192, 0.3);}
-      50%, 100% {background-position: 0 0; box-shadow: 0 0 0 rgba(255, 225, 225, 0);}
+      0%        { box-shadow: 0 0 0 rgba(255, 225, 225, 0); background-position: 100% 0; }
+      25%       { box-shadow: 0 0 10px 3px rgba(236, 221, 192, 0.3); }
+      50%, 100% { box-shadow: 0 0 0 rgba(255, 225, 225, 0); background-position: 0 0; }
+    }
+    @keyframes yearLetterOpen {
+      0%   { top: 200%; }
+      100% { top: 0; }
     }
     
     .yearEndNewW {
@@ -17,20 +23,78 @@
       width: 100vw; height: 100vh;
       background: rgba(0, 0, 0, .5);
       box-sizing: border-box;
+      z-index: 99;
     }
-    .yearEndNewConW {position: absolute; width: 600px; height: 720px; box-shadow: 0px 12px 32px 0 rgba(0, 0, 0, 0.25); border-radius: 10px; overflow: hidden;}
-    .yearEndNewCon {position: relative; width: 100%; height: 100%;}
-    .yearEndNewImg::after {content: ""; position: absolute; top: 476px; left: 254.5px; width: 99px; height: 99px; border-radius: 50%; background: linear-gradient(125deg, rgba(255, 255, 255, 0) 45%, rgba(255, 247, 217, 0.55) 50%, rgba(255, 255, 255, 0) 56%) no-repeat 100% 0 / 300% 100%; pointer-events: none; animation: sealShine 2.5s ease-in-out infinite;}
-    .yearEndNewImg img {width: 100%; height: 100%; object-fit: cover;}
-    .yearEndNewImg button {position: absolute; bottom: 88px; left: 50%; transform: translateX(-50%); padding: 8px 16px; background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(201, 161, 91, 0.7); color: #F3E3BF; font-size: 13px; cursor: pointer; border-radius: 25px;}
-    .yearEndNewTxt {position: absolute; top: 200%; padding: 40px; width: calc(100% - 80px); height: 100%; box-sizing: border-box;}
-    .yearEndNewTxt p {width: 100%; padding: 36px; overflow-y: auto; background: yellow;}
-    .yearEndNewClose {position: absolute; bottom: 0; display: flex; justify-content: space-between; align-items: center; padding: 10px; width: 100%; height: 62px; background: #1E1E1E; border-top: 1px solid #3A3A3A; width: 100%; box-sizing: border-box; z-index: 1;}
-    .yearEndNewClose #yearEndNewChk {-webkit-appearance: none; -moz-appearance: none; appearance: none; width: 18px; height: 18px; margin: 0 8px 0 0; border: 1px solid #BBBBBB; border-radius: 4px; background: transparent; box-sizing: border-box; vertical-align: middle; cursor: pointer;}
-    .yearEndNewClose #yearEndNewChk:checked {border-color: #C9A15B; background: #C9A15B url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5l2.5 2.5L10 3.5' fill='none' stroke='%232A2A2A' stroke-width='2'/%3E%3C/svg%3E") no-repeat center / 12px 12px;}
-    .yearEndNewClose label {color: #BBBBBB; font-size: 13px; vertical-align: middle; cursor: pointer;}
-    .yearEndNewClose button {padding: 8px 20px; border-radius: 6px; text-align: center; font-size: 14; background: #C9A15B; color: #2A2A2A; border: none; transition: all .2s ease; cursor: pointer;}
+    .yearEndNewConW {
+      position: absolute;
+      width: 600px; height: 720px;
+      border-radius: 10px;
+      box-shadow: 0px 12px 32px 0 rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+    }
+    .yearEndNewCon { position: relative; width: 100%; height: 100%; }
+    .yearEndNewImg::after {
+      content: "";
+      position: absolute; top: 476px; left: 254.5px;
+      width: 99px; height: 99px;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0) 45%, rgba(255, 247, 217, 0.55) 50%, rgba(255, 255, 255, 0) 56%) no-repeat 100% 0 / 300% 100%;
+      border-radius: 50%; 
+      animation: sealShine 2.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .yearEndNewImg img { width: 100%; height: 100%; object-fit: cover; }
+    .yearEndNewImg button {
+      position: absolute; bottom: 88px; left: 50%; transform: translateX(-50%);
+      padding: 8px 16px;
+      background: rgba(0, 0, 0, 0.45); color: #F3E3BF;
+      border: 1px solid rgba(201, 161, 91, 0.7); border-radius: 25px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .yearEndNewTxt {
+      position: absolute; top: 200%;
+      padding: 40px;
+      width: 90%; height: 90%;
+      box-sizing: border-box;
+    }
+    .yearEndNewTxt.on { animation: yearLetterOpen .8s ease forwards; }
+    .yearEndNewTxt p { width: 100%; height: 100%; margin: 0; padding: 36px; background: #F8F4EC; border-radius: 10px 10px 0 0; overflow-y: auto; z-index: 2; }
+    .yearEndNewClose {
+      position: absolute; bottom: 0;
+      display: flex; justify-content: space-between; align-items: center;
+      width: 100%; height: 62px;
+      padding: 10px;
+      background: #1E1E1E; border-top: 1px solid #3A3A3A; width: 100%;
+      box-sizing: border-box;
+      z-index: 3;
+    }
+    .yearEndNewClose #yearEndNewChk {
+      -webkit-appearance: none; -moz-appearance: none; appearance: none;
+      vertical-align: middle;
+      width: 18px; height: 18px;
+      margin: 0 8px 0 0;
+      background: transparent;
+      border: 1px solid #BBBBBB; border-radius: 4px;
+      box-sizing: border-box;
+      cursor: pointer;
+    }
+    .yearEndNewClose #yearEndNewChk:checked {
+      border-color: #C9A15B; background: #C9A15B
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5l2.5 2.5L10 3.5' fill='none' stroke='%232A2A2A' stroke-width='2'/%3E%3C/svg%3E") no-repeat center / 12px 12px;
+    }
+    .yearEndNewClose label { vertical-align: middle; color: #BBBBBB; font-size: 13px; cursor: pointer; }
+    .yearEndNewClose button {
+      padding: 8px 20px;
+      background: #C9A15B; color: #2A2A2A;
+      border: none; border-radius: 6px;
+      text-align: center; font-size: 14px;
+      transition: all .2s ease;
+      cursor: pointer;
+    }
     .yearEndNewClose button:hover {background: #B8913F;}
+    .yearEndNewTxt span,
+    .yearEndNewTxt strong {color: #C9A15B;}
+    .yearEndNewTxt--tit {color: #2A2A2A;}
 
 
   </style>
@@ -40,30 +104,33 @@
     <div class="yearEndNewConW">
       <div class="yearEndNewCon">
         <div class="yearEndNewImg">
-          <img src="../업무지시/26-27_종무식+시무식/종무식.jpg" alt="With sincere thanks">
+          <img src="../업무지시/26-27_종무식+시무식/2026Close.jpg" alt="With sincere thanks">
           <button type="button">봉투를 눌러 열어보세요</button>
         </div>
         <div class="yearEndNewTxt">
           <p>
-            사랑하는 ㈜지아이티아카데미  임직원 여러분,
-            어느덧 2026년 한 해를 마무리하는 시점에 와 있습니다.
-            올 한 해 어려운 경영환경과 급변하는 교육시장 속에서도 각자의 자리에서 최선을 다해주신 임직원 여러분께 진심으로 감사드립니다.
-            현장에서 훈련생들의 꿈과 성장을 위해 노력해 주신 교강사 여러분, 교육 운영과 취업지원, 상담 및 행정업무를 담당해 주신 직원 여러분, 그리고 각 지점과 본사의 발전을 위해 힘써주신 모든 분의 열정과 헌신에 깊이 감사드립니다.
-            2026년은 우리에게 많은 변화와 도전이 있었던 한 해였습니다. 인공지능 기술의 발전과 교육환경의 변화, 치열해지는 시장 경쟁 속에서 새로운 가능성을 찾고 더 나은 미래를 준비하기 위해 노력해 왔습니다.
-            특히 합병은 우리 회사의 지속 가능한 성장과 미래 경쟁력 강화를 위한 중요한 전환점입니다.
-            합병은 단순히 조직과 사업을 하나로 통합하는 것을 넘어, 서로의 강점과 축적된 경험, 전문성 및 운영 노하우를 결합하여 더 큰 경쟁력과 시너지를 창출하기 위한 과정입니다.
-            조직의 변화 과정에서 임직원 여러분의 여러 고민과 어려움이 있을 수 있다는 점도 충분히 인식하고 있습니다. 앞으로 조직의 안정과 화합을 중요하게 생각하며, 상호 존중과 신뢰를 바탕으로 하나의 목표를 향해 함께 성장할 수 있도록 노력하겠습니다.
-            다가오는 2027년에는 경영 내실화, 조직 통합을 통한 시너지 창출, 교육 경쟁력 강화 및 사업 다각화를 바탕으로 새로운 도약을 준비하고자 합니다.
-            기존 직업훈련사업의 경쟁력을 강화하는 동시에 K-뉴딜 아카데미, AI 교육, 기업 맞춤형 교육 등 다양한 신규 사업을 적극적으로 추진하여 미래 성장동력을 확보해 나가겠습니다.
+            <span>THANK YOU, 2026</span><br>
+            <strong class="yearEndNewTxt--tit">2026 송년인사</strong><br>
+            <span class="yearEndNewTxt--bar"></span><br>
+            <strong>사랑하는 ㈜지아이티아카데미 임직원 여러분,</strong><br>
+            어느덧 2026년 한 해를 마무리하는 시점에 와 있습니다.<br>
+            올 한 해 어려운 경영환경과 급변하는 교육시장 속에서도 각자의 자리에서 최선을 다해주신 임직원 여러분께 진심으로 감사드립니다.<br>
+            현장에서 훈련생들의 꿈과 성장을 위해 노력해 주신 교강사 여러분, 교육 운영과 취업지원, 상담 및 행정업무를 담당해 주신 직원 여러분, 그리고 각 지점과 본사의 발전을 위해 힘써주신 모든 분의 열정과 헌신에 깊이 감사드립니다.<br>
+            2026년은 우리에게 많은 변화와 도전이 있었던 한 해였습니다. 인공지능 기술의 발전과 교육환경의 변화, 치열해지는 시장 경쟁 속에서 새로운 가능성을 찾고 더 나은 미래를 준비하기 위해 노력해 왔습니다.<br>
+            특히 합병은 우리 회사의 지속 가능한 성장과 미래 경쟁력 강화를 위한 중요한 전환점입니다.<br>
+            합병은 단순히 조직과 사업을 하나로 통합하는 것을 넘어, 서로의 강점과 축적된 경험, 전문성 및 운영 노하우를 결합하여 더 큰 경쟁력과 시너지를 창출하기 위한 과정입니다.<br>
+            조직의 변화 과정에서 임직원 여러분의 여러 고민과 어려움이 있을 수 있다는 점도 충분히 인식하고 있습니다. 앞으로 조직의 안정과 화합을 중요하게 생각하며, 상호 존중과 신뢰를 바탕으로 하나의 목표를 향해 함께 성장할 수 있도록 노력하겠습니다.<br>
+            다가오는 2027년에는 경영 내실화, 조직 통합을 통한 시너지 창출, 교육 경쟁력 강화 및 사업 다각화를 바탕으로 새로운 도약을 준비하고자 합니다.<br>
+            기존 직업훈련사업의 경쟁력을 강화하는 동시에 K-뉴딜 아카데미, AI 교육, 기업 맞춤형 교육 등 다양한 신규 사업을 적극적으로 추진하여 미래 성장동력을 확보해 나가겠습니다.<br>
             변화를 두려워하지 않고 새로운 기회를 만들어가며, 회사의 성장이 임직원 여러분의 성장과 발전으로 이어질 수 있도록 최선을 다하겠습니다.
-            회사의 가장 큰 경쟁력이자 소중한 자산은 바로 임직원 여러분입니다. 어려운 환경과 변화 속에서도 책임감을 가지고 각자의 역할을 다해주신 여러분의 노력과 헌신에 다시 한번 감사드립니다.
-            남은 연말에는 바쁜 일상에서 잠시 벗어나 사랑하는 가족들과 따뜻하고 행복한 시간을 보내시기 바랍니다.
-            다가오는 2027년에는 우리 모두가 더욱 단단한 조직으로 하나 되어 새로운 가능성과 더 큰 성장을 만들어갈 수 있기를 기대합니다.
-            2026년 한 해 정말 수고 많으셨습니다.
-            함께해 주셔서 진심으로 감사합니다.
-            임직원 여러분과 가정에 건강과 행복이 가득하시기를 기원합니다.
-            새해 복 많이 받으십시오.
-            2026년 12월
+            회사의 가장 큰 경쟁력이자 소중한 자산은 바로 임직원 여러분입니다. 어려운 환경과 변화 속에서도 책임감을 가지고 각자의 역할을 다해주신 여러분의 노력과 헌신에 다시 한번 감사드립니다.<br>
+            남은 연말에는 바쁜 일상에서 잠시 벗어나 사랑하는 가족들과 따뜻하고 행복한 시간을 보내시기 바랍니다.<br>
+            다가오는 2027년에는 우리 모두가 더욱 단단한 조직으로 하나 되어 새로운 가능성과 더 큰 성장을 만들어갈 수 있기를 기대합니다.<br>
+            2026년 한 해 정말 수고 많으셨습니다.<br>
+            함께해 주셔서 진심으로 감사합니다.<br>
+            임직원 여러분과 가정에 건강과 행복이 가득하시기를 기원합니다.<br>
+            새해 복 많이 받으십시오.<br>
+            2026년 12월<br>
             ㈜지아이티아카데미 대표이사 드림
           </p>
         </div>
@@ -89,6 +156,9 @@
       }
       $popup.hide();
     });
+    $popup.find('.yearEndNewImg button').on('click', function() {
+        $popup.find('.yearEndNewTxt').addClass('on');
+      });
   });
   </script>
 </body>
